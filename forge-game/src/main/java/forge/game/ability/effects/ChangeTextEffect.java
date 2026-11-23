@@ -16,6 +16,7 @@ import forge.game.card.Card;
 import forge.game.event.GameEventCardStatsChanged;
 import forge.game.spellability.SpellAbility;
 import forge.util.Localizer;
+import forge.util.Lang;
 import forge.util.TextUtil;
 
 public class ChangeTextEffect extends SpellAbilityEffect {
@@ -27,6 +28,11 @@ public class ChangeTextEffect extends SpellAbilityEffect {
     public void resolve(final SpellAbility sa) {
         final Card source = sa.getHostCard();
         final Game game = source.getGame();
+
+        if ("True".equals(sa.getParam("RemoveRulesText"))) {
+            removeRulesText(sa, game);
+            return;
+        }
 
         if (sa.hasParam("ReplaceSpellAbility")) {
             replaceSpellAbility(sa, game);
@@ -137,6 +143,31 @@ public class ChangeTextEffect extends SpellAbilityEffect {
         }
     }
 
+    private void removeRulesText(final SpellAbility sa, final Game game) {
+        if (!"Permanent".equals(sa.getParam("Duration"))
+                || sa.hasParam("ReplaceSpellAbility") || sa.hasParam("ChangeColorWord")
+                || sa.hasParam("ChangeTypeWord")) {
+            throw new IllegalArgumentException("RemoveRulesText requires Duration$ Permanent and cannot be combined with other text changes.");
+        }
+        final long timestamp = game.getNextTimestamp();
+        for (final SpellAbility target : sa.getTargets().getTargetSpells()) {
+            final SpellAbilityStackInstance instance = game.getStack().getInstanceMatchingSpellAbilityID(target);
+            if (instance == null || !sa.canTargetSpellAbility(instance.getSpellAbility())) {
+                continue;
+            }
+            final Card card = instance.getSpellAbility().getHostCard();
+            // Replace the rules text in layer 3; granted abilities are applied afterwards.
+            // Keep the resolving spell and its casting choices intact.
+            card.addChangedCardTraitsByText(List.of(), List.of(), List.of(), List.of(), timestamp, 0);
+            card.addChangedCardKeywordsByText(List.of(), timestamp, 0, true);
+            card.updateChangedText();
+            card.updateStateForView();
+            game.fireEvent(new GameEventCardStatsChanged(card));
+        }
+        game.getAction().checkStaticAbilities();
+        game.updateStackForView();
+    }
+
     private void replaceSpellAbility(final SpellAbility sa, final Game game) {
         final String replacementSVar = sa.getParam("ReplaceSpellAbility");
         final String replacementScript = sa.getSVar(replacementSVar);
@@ -179,6 +210,10 @@ public class ChangeTextEffect extends SpellAbilityEffect {
      */
     @Override
     protected String getStackDescription(final SpellAbility sa) {
+
+        if ("True".equals(sa.getParam("RemoveRulesText"))) {
+            return Lang.joinHomogenous(getCardsfromTargets(sa)) + " loses all text.";
+        }
 
         if (sa.hasParam("ReplaceSpellAbility")) {
             final StringBuilder sb = new StringBuilder();
