@@ -487,7 +487,8 @@ Type=CUSTOM_SET
 480 R Dredge the Realms
 481 U Enigma Charm
 482 R Enigma Construct
-
+483 M Enigma Designer
+484 U Enigma Twins
 485 R Envoy of Nazalia
 486 M Eratia, Winged Saint
 
