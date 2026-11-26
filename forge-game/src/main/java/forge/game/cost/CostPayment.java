@@ -306,6 +306,7 @@ public class CostPayment extends ManaConversionMatrix {
         }
 
         costParts = CausalityCostHelper.exileLast(costParts, ability);
+        decisionMaker.setPaymentContext(costParts, false);
         final Game game =
                 decisionMaker.getPlayer().getGame();
 
@@ -395,6 +396,7 @@ public class CostPayment extends ManaConversionMatrix {
         ).getCostPartsWithZeroMana(), ability);
 
         // Set all of the decisions before attempting to pay anything
+        decisionMaker.setPaymentContext(parts, !decisionMaker.paysRightAfterDecision());
         final Game game = decisionMaker.getPlayer().getGame();
 
         boolean success = false;

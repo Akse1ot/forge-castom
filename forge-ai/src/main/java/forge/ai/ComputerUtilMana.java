@@ -82,6 +82,29 @@ public class ComputerUtilMana {
         cost = new ManaCostBeingPaid(cost);
         return payManaCost(cost, sa, ai, true, true, effect) != null;
     }
+
+    static boolean canPayManaCostForAlternatives(final ManaCostBeingPaid cost, final SpellAbility sa,
+            final Player ai, final boolean effect, final CardCollectionView sources, final int reservedLife) {
+        final ManaCostBeingPaid trial = new ManaCostBeingPaid(cost);
+        final List<SpellAbility> payment = payManaCost(trial, sa, ai, true, true, effect, sources);
+        if (payment == null) {
+            return false;
+        }
+        // Conservatively reserve life for every Phyrexian shard; the trial does not report which used life.
+        int life = reservedLife;
+        for (ManaCostShard shard : cost.getUnpaidShards()) {
+            if (shard.isPhyrexian() || (shard.isBlack() && ai.hasKeyword("PayLifeInsteadOf:B"))) {
+                life += 2;
+            }
+        }
+        for (SpellAbility manaAbility : payment) {
+            life += getLifeCost(manaAbility);
+        }
+        final int lifeLost = life + tapDamage(ai, payment);
+        return ai.canPayLife(life, effect, sa)
+                && (lifeLost == 0 || ai.cantLoseForZeroOrLessLife()
+                || ai.getLife() - lifeLost >= ComputerUtilCost.lifeToKeep(sa, 1));
+    }
     public static boolean canPayManaCost(final SpellAbility sa, final Player ai, final int extraMana, final boolean effect) {
         return canPayManaCost(sa.getPayCosts(), sa, ai, extraMana, effect);
     }
@@ -2022,6 +2045,15 @@ public class ComputerUtilMana {
      * @return ManaCost
      */
     public static ManaCostBeingPaid calculateManaCost(final Cost cost, final SpellAbility sa, final Player payer, final boolean test, final int extraMana, final boolean effect) {
+        return calculateManaCost(cost, sa, payer, test, extraMana, effect, false);
+    }
+
+    // CostPayment has already applied additional costs/raises to its parts. Reductions still apply per mana payment.
+    static ManaCostBeingPaid calculateManaCostForPayment(final Cost cost, final SpellAbility sa, final Player payer, final boolean effect) {
+        return calculateManaCost(cost, sa, payer, true, 0, effect, true);
+    }
+
+    private static ManaCostBeingPaid calculateManaCost(final Cost cost, final SpellAbility sa, final Player payer, final boolean test, final int extraMana, final boolean effect, final boolean adjusted) {
         Card host = sa.getHostCard();
         Zone castFromBackup = null;
         if (test && sa.isSpell() && !host.isInZone(ZoneType.Stack)) {
@@ -2031,7 +2063,7 @@ public class ComputerUtilMana {
 
         Cost payCosts;
         if (test) {
-            payCosts = CostAdjustment.adjust(cost, sa, effect);
+            payCosts = adjusted ? cost : CostAdjustment.adjust(cost, sa, effect);
             // prevent asking Human when only predicting
             if (!payer.getController().isAI()) {
                 sa.setMaxWaterbend(null);

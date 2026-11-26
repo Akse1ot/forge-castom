@@ -19,6 +19,8 @@ public abstract class CostDecisionMakerBase implements ICostVisitor<PaymentDecis
     }
 
     public Player getPlayer() { return player; }
+    /** Supplies the actual, adjusted parts, before any payment decisions are made. */
+    public void setPaymentContext(java.util.List<CostPart> parts, boolean deferred) { }
     public abstract boolean paysRightAfterDecision();
     public boolean isEffect() {
         return effect;

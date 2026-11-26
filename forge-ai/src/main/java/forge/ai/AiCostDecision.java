@@ -103,6 +103,11 @@ public class AiCostDecision extends CostDecisionMakerBase {
                 }
 
                 nested.add(pd);
+                if (part instanceof CostTap) {
+                    tapped.add(source);
+                } else if (part instanceof CostReturn || part instanceof CostExile || part instanceof CostPutCardToLib) {
+                    alternativeZoneChanges.addAll(pd.cards);
+                }
 
                 if (ability.hasParam(
                         CostPayment.PAY_GENERIC_WITH_RETURN)) {
@@ -123,47 +128,90 @@ public class AiCostDecision extends CostDecisionMakerBase {
         }
     }
 
+    private final AlternativeCostAi alternatives = new AlternativeCostAi();
+    private final CardCollection alternativeZoneChanges = new CardCollection();
+    private boolean paymentContextSet;
+    private boolean paymentTapsSource;
+    private int alternativeDepth;
+
+    @Override
+    public void setPaymentContext(final List<CostPart> parts, final boolean deferred) {
+        alternatives.prepare(parts, deferred);
+        alternativeZoneChanges.clear();
+        paymentTapsSource = parts.stream().anyMatch(part -> part instanceof CostTap);
+        paymentContextSet = true;
+    }
+
+    private record AlternativeState(CardCollection discarded, CardCollection tapped,
+                                    CardCollection sacrificed, CardCollection zoneChanges, List<CostPart> budget) { }
+
+    private AlternativeState alternativeState() {
+        return new AlternativeState(new CardCollection(discarded), new CardCollection(tapped),
+                new CardCollection(sacrificed), new CardCollection(alternativeZoneChanges), alternatives.snapshot());
+    }
+
+    private void restoreAlternativeState(final AlternativeState state) {
+        discarded.clear();
+        discarded.addAll(state.discarded());
+        tapped.clear();
+        tapped.addAll(state.tapped());
+        sacrificed.clear();
+        sacrificed.addAll(state.sacrificed());
+        alternativeZoneChanges.clear();
+        alternativeZoneChanges.addAll(state.zoneChanges());
+        alternatives.restore(state.budget());
+    }
+
+    private List<PaymentDecision> tryAlternative(final Cost branch) {
+        if (!branch.canPay(ability, player, isEffect())) {
+            return null;
+        }
+        alternatives.add(branch);
+        final List<PaymentDecision> decisions;
+        alternativeDepth++;
+        try {
+            decisions = collectNestedDecisions(branch);
+        } finally {
+            alternativeDepth--;
+        }
+        final CardCollection excluded = new CardCollection(tapped);
+        excluded.addAll(sacrificed);
+        excluded.addAll(alternativeZoneChanges);
+        if (paymentTapsSource) {
+            excluded.add(source);
+        }
+        return decisions != null && alternatives.canPay(player, ability, isEffect(), excluded) ? decisions : null;
+    }
+
     @Override
     public PaymentDecision visit(final CostOr cost) {
-        final boolean canLeft = cost.getLeftCost().canPay(ability, player, isEffect());
-        final boolean canRight = cost.getRightCost().canPay(ability, player, isEffect());
-
-        if (!canLeft && !canRight) {
+        if (!paymentContextSet) {
+            setPaymentContext(CostAdjustment.adjust(ability.getPayCosts(), ability, isEffect()).getCostPartsWithZeroMana(), true);
+        }
+        final AlternativeState original = alternativeState();
+        final List<PaymentDecision> left;
+        final List<PaymentDecision> right;
+        final AlternativeState leftState;
+        final AlternativeState rightState;
+        try {
+            left = tryAlternative(cost.getLeftCost());
+            leftState = alternativeState();
+            restoreAlternativeState(original);
+            right = tryAlternative(cost.getRightCost());
+            rightState = alternativeState();
+        } finally {
+            restoreAlternativeState(original);
+        }
+        if (left == null && right == null) {
             return null;
         }
-
-        List<PaymentDecision> leftNested = null;
-        List<PaymentDecision> rightNested = null;
-
-        if (canLeft) {
-            leftNested = collectNestedDecisions(cost.getLeftCost());
+        final boolean chooseRight = left == null || (right != null
+                && AlternativeCostAi.preferRight(cost.getLeftCost(), left, cost.getRightCost(), right, ability, player, isEffect()));
+        restoreAlternativeState(chooseRight ? rightState : leftState);
+        if (!alternatives.isDeferred() && alternativeDepth == 0) {
+            alternatives.restore(original.budget());
         }
-        if (canRight) {
-            rightNested = collectNestedDecisions(cost.getRightCost());
-        }
-
-        if (leftNested == null && rightNested == null) {
-            return null;
-        }
-        if (leftNested != null && rightNested == null) {
-            return PaymentDecision.orBranch("Left", leftNested);
-        }
-        if (leftNested == null) {
-            return PaymentDecision.orBranch("Right", rightNested);
-        }
-
-        boolean rightIsSac = false;
-        for (CostPart part : cost.getRightCost().getCostParts()) {
-            if (part instanceof CostSacrifice) {
-                rightIsSac = true;
-                break;
-            }
-        }
-        if (rightIsSac) {
-            return PaymentDecision.orBranch("Right", rightNested);
-        }
-
-        return PaymentDecision.orBranch("Left", leftNested);
+        return PaymentDecision.orBranch(chooseRight ? "Right" : "Left", chooseRight ? right : left);
     }
 
     @Override
@@ -592,11 +640,17 @@ public class AiCostDecision extends CostDecisionMakerBase {
 
     @Override
     public PaymentDecision visit(CostPartMana cost) {
+        if (alternativeDepth == 0) {
+            alternatives.decided(cost);
+        }
         return PaymentDecision.number(0);
     }
 
     @Override
     public PaymentDecision visit(CostPayLife cost) {
+        if (alternativeDepth == 0) {
+            alternatives.decided(cost);
+        }
         int c = cost.getAbilityAmount(ability);
         if (!player.canPayLife(c, isEffect(), ability)) {
             return null;
