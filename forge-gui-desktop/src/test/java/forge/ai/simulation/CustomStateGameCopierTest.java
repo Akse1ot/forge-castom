@@ -25,6 +25,43 @@ import static org.testng.Assert.*;
 
 public class CustomStateGameCopierTest extends AITest {
     @DataProvider
+    public Object[][] transferableEffectCopies() {
+        return new Object[][] {{false, false}, {false, true}, {true, false}, {true, true}};
+    }
+
+    @Test(dataProvider = "transferableEffectCopies")
+    public void transferredInitiativeAndMonarchSurviveRepeatedCopies(boolean snapshot, boolean monarch) {
+        Game original = initAndCreateGame();
+        Player a = original.getPlayers().get(0);
+        Player b = original.getPlayers().get(1);
+        String effectName = monarch ? "The Monarch" : "The Initiative";
+        for (Player holder : new Player[] {a, b, a, b}) {
+            if (monarch) {
+                original.getAction().becomeMonarch(holder, "CN2");
+            } else {
+                original.getAction().takeInitiative(holder, "CLB");
+            }
+            for (int repeat = 0; repeat < 2; repeat++) {
+                GameCopier copier = copy(original, snapshot);
+                Game first = copier.find(a).getGame();
+                assertTransferredEffect(first, holder.getId(), effectName, monarch);
+                Game second = copy(first, snapshot).find(first.getPlayer(a.getId())).getGame();
+                assertTransferredEffect(second, holder.getId(), effectName, monarch);
+            }
+            assertTransferredEffect(original, holder.getId(), effectName, monarch);
+        }
+    }
+
+    private void assertTransferredEffect(Game game, int holderId, String effectName, boolean monarch) {
+        Player holder = game.getPlayer(holderId);
+        assertSame(monarch ? game.getMonarch() : game.getHasInitiative(), holder);
+        assertEquals(game.getCardsIn(ZoneType.Command).stream()
+                .filter(c -> c.getName().equals(effectName)).count(), 1L);
+        assertEquals(holder.getCardsIn(ZoneType.Command).stream()
+                .filter(c -> c.getName().equals(effectName)).count(), 1L);
+    }
+
+    @DataProvider
     public Object[][] copyBackends() {
         return new Object[][] {{false}, {true}};
     }
