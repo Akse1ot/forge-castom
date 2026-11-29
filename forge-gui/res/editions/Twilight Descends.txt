@@ -493,6 +493,7 @@ Type=CUSTOM_SET
 486 M Eratia, Winged Saint
 
 488 R Eternal Anguish
+490 R Eyra's Advance
 
 493 R Fantasy Dragon
 494 R Fantasy Lurker
