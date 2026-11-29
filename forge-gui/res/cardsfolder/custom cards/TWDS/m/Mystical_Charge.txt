@@ -4,5 +4,5 @@ Types:Sorcery
 A:SP$ PutCounterAll | ValidCards$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on each creature you control.
 A:AB$ Draw | Cost$ 2 G G ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | PrecostDesc$ Renew — | NumCards$ 1 | SubAbility$ DBCounters | SpellDescription$ Draw a card. Put a +1/+1 counter on each creature you control. Activate only as a sorcery.
 SVar:DBCounters:DB$ PutCounterAll | ValidCards$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ 1
-DeckHas:Ability$Counters|Graveyard
+DeckHas:Ability$Counters|Graveyard|Renew
 Oracle:Put a +1/+1 counter on each creature you control.\nRenew — {2}{G}{G}, Exile this card from your graveyard: Draw a card. Put a +1/+1 counter on each creature you control. Activate only as a sorcery.

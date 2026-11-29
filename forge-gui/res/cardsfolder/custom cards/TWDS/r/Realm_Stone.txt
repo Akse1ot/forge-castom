@@ -1,0 +1,13 @@
+Name:Realm Stone
+ManaCost:1 G U
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When CARDNAME enters, mill four cards.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 4
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ ChangeZone | Cost$ G U T Sac<1/CARDNAME> | Origin$ Graveyard | Destination$ Exile | Hidden$ True | DefinedPlayer$ You | ChangeType$ Card.YouOwn+hasAbilityLabelRenew | ChangeNum$ 3 | ForgetOtherRemembered$ True | RememberChanged$ True | NoReveal$ True | SelectPrompt$ Select up to three cards with renew from your graveyard | SubAbility$ DBDraw | StackDescription$ SpellDescription | SpellDescription$ You may exile up to three cards with renew from your graveyard. If you do, draw a card for each card exiled this way.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$ValidExile Card.IsRemembered
+DeckHas:Ability$Mill|Graveyard|Sacrifice|Mana.Colorless
+DeckHints:Ability$Renew
+Oracle:When this artifact enters, mill four cards.\n{T}: Add {C}.\n{G}{U}, {T}, Sacrifice this artifact: You may exile up to three cards with renew from your graveyard. If you do, draw a card for each card exiled this way.

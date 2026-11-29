@@ -1,0 +1,8 @@
+Name:Peer Through the Realms
+ManaCost:G U
+Types:Sorcery
+A:SP$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLand | SpellDescription$ Draw a card.
+A:AB$ Draw | PrecostDesc$ Renew — | Cost$ 3 G U ExileFromGrave<1/CARDNAME/this card> | ActivationZone$ Graveyard | SorcerySpeed$ True | Defined$ You | NumCards$ 2 | SubAbility$ DBLand | SpellDescription$ Draw two cards. You may put a land card from your hand onto the battlefield tapped. Activate only as a sorcery.
+SVar:DBLand:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | Optional$ You | ChangeType$ Land | ChangeNum$ 1 | Tapped$ True | SpellDescription$ You may put a land card from your hand onto the battlefield tapped.
+DeckHas:Ability$Graveyard|Renew
+Oracle:Draw a card. You may put a land card from your hand onto the battlefield tapped.\nRenew — {3}{G}{U}, Exile this card from your graveyard: Draw two cards. You may put a land card from your hand onto the battlefield tapped. Activate only as a sorcery.

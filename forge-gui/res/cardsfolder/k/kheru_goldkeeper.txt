@@ -7,6 +7,6 @@ T:Mode$ ChangesZoneAll | Origin$ Graveyard | Destination$ Any | ValidCards$ Card
 SVar:TrigToken:DB$ Token | TokenScript$ c_a_treasure_sac
 A:AB$ TargetOnly | PrecostDesc$ Renew — | Cost$ 2 B G U ExileFromGrave<1/CARDNAME/this card> | ActivationZone$ Graveyard | ValidTgts$ Creature | SorcerySpeed$ True | SubAbility$ DBCounter | SpellDescription$ Put two +1/+1 counters and a flying counter on target creature. Activate only as a sorcery.
 SVar:DBCounter:DB$ PutCounterAll | ValidCards$ Creature.targetedBy | CounterType$ P1P1 | CounterNum$ 2 | CounterType2$ Flying | CounterNum2$ 1
-DeckHas:Ability$Graveyard|Counters
+DeckHas:Ability$Graveyard|Counters|Renew
 DeckHints:Ability$Graveyard
 Oracle:Flying\nWhenever one or more cards leave your graveyard during your turn, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")\nRenew — {2}{B}{G}{U}, Exile this card from your graveyard: Put two +1/+1 counters and a flying counter on target creature. Activate only as a sorcery.
