@@ -5,15 +5,19 @@ import forge.StaticData;
 import forge.ai.AITest;
 import forge.ai.ComputerUtil;
 import forge.ai.LobbyPlayerAi;
+import forge.ai.PlayerControllerAi;
 import forge.ai.simulation.GameSimulator;
 import forge.card.CardEdition;
 import forge.card.CardRarity;
 import forge.card.CardRules;
+import forge.card.DeckHints;
 import forge.card.GamePieceType;
 import forge.card.MagicColor;
 import forge.deck.Deck;
 import forge.game.Game;
+import forge.game.GameEntity;
 import forge.game.GameRules;
+import forge.game.GameSnapshot;
 import forge.game.GameStage;
 import forge.game.GameType;
 import forge.game.Match;
@@ -21,22 +25,31 @@ import forge.game.ability.AbilityFactory;
 import forge.game.ability.AbilityKey;
 import forge.game.ability.AbilityUtils;
 import forge.game.card.Card;
+import forge.game.card.CardCollectionView;
+import forge.game.card.CounterEnumType;
 import forge.game.mana.Mana;
 import forge.game.phase.PhaseType;
+import forge.game.player.DelayedReveal;
 import forge.game.player.Player;
+import forge.game.player.PlayerActionConfirmMode;
 import forge.game.player.RegisteredPlayer;
+import forge.game.replacement.ReplacementHandler;
 import forge.game.spellability.AbilitySub;
 import forge.game.spellability.SpellAbility;
 import forge.game.trigger.Trigger;
 import forge.game.trigger.TriggerHandler;
+import forge.game.trigger.TriggerType;
 import forge.game.zone.ZoneType;
 import forge.item.PaperCard;
+import forge.item.PaperToken;
 import forge.player.LobbyPlayerHuman;
+import forge.util.collect.FCollectionView;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static org.testng.Assert.*;
 
@@ -205,6 +218,18 @@ public class SubjugateEffectTest extends AITest {
             assertTrue(token.isRealToken());
             assertTrue(token.getPaperCard().isToken());
         }
+
+        replacement(forest, "Event$ ShuffleCreatedCards | ActiveZones$ Battlefield | Skip$ True", null);
+        SpellAbility conjure = AbilityFactory.getAbility(
+                "DB$ MakeCard | Conjure$ True | Name$ Forest | Zone$ Library", forest);
+        conjure.setActivatingPlayer(caster);
+        prepare(game);
+        AbilityUtils.resolve(conjure);
+        Card conjured = caster.getCardsIn(ZoneType.Library).get(0);
+        assertEquals(conjured.getName(), "Forest");
+        assertEquals(conjured.getGamePieceType(), GamePieceType.CARD);
+        assertFalse(conjured.isTokenCard());
+        assertEquals(caster.getNumTokenCreatedThisTurn(), 3);
     }
 
     @Test
@@ -231,6 +256,381 @@ public class SubjugateEffectTest extends AITest {
         }
         assertTrue(original.getPlayers().get(0).getCardsIn(ZoneType.Library).isEmpty());
         assertTrue(source.isInZone(ZoneType.Hand));
+    }
+
+    @Test
+    public void loadsTwdsPrintingAndCopiesAnExistingNightmareIntoSimulation() {
+        Game game = initAndCreateGame();
+        Player caster = game.getPlayers().get(0);
+        Player recipient = game.getPlayers().get(1);
+        Card host = twds("Invade the Mind", caster, ZoneType.Hand);
+        PaperToken token = StaticData.instance().getAllTokens().getToken(SCRIPT, "TWDS");
+        assertNotNull(token);
+        assertEquals(token.getEdition(), "TWDS");
+        assertTrue(token.getRules().getPath().replace('\\', '/').endsWith("/TWDS/vicious_nightmare.txt"));
+
+        SpellAbility cause = subjugate(host, 1);
+        AbilityUtils.resolve(cause);
+        Card card = recipient.getCardsIn(ZoneType.Library).get(0);
+        game.getAction().checkStateEffects(false);
+        assertNightmare(card, recipient, ZoneType.Library);
+        assertSame(card.getController(), recipient);
+        assertEquals(card.getSetCode(), "TWDS");
+        assertTrue(card.isValid("Card.token", caster, host, cause));
+        assertFalse(card.isValid("Card.!token", caster, host, cause));
+
+        Game copied = new GameSimulator(game, caster).getSimulatedGameState();
+        Card copiedCard = copied.findById(card.getId());
+        Player copiedCaster = copied.getPlayer(caster.getId());
+        Card copiedHost = copied.findById(host.getId());
+        assertNightmare(copiedCard, copied.getPlayer(recipient.getId()), ZoneType.Library);
+        assertTrue(copiedCard.isValid("Card.token", copiedCaster, copiedHost, null));
+        assertFalse(copiedCard.isValid("Card.!token", copiedCaster, copiedHost, null));
+        assertNull(copiedCard.getTokenSpawningAbility(), "Snapshots must not retain the original game's ability");
+        Game snapshot = new GameSnapshot(game).makeCopy();
+        assertNightmare(snapshot.findById(card.getId()), snapshot.getPlayer(recipient.getId()), ZoneType.Library);
+
+        Card drawn = recipient.drawCard().get(0);
+        SpellAbility spell = drawn.getSpellAbilities().stream().filter(SpellAbility::isSpell).findFirst().orElseThrow();
+        spell.setActivatingPlayer(recipient);
+        assertTrue(spell.getPayCosts().getCostMana().getMana().isNoCost());
+        assertFalse(spell.canPlay());
+        assertSame(drawn.getTokenSpawningAbility(), cause);
+    }
+
+    @DataProvider
+    public Object[][] libraryMoveReplacements() {
+        return new Object[][] {{false}, {true}};
+    }
+
+    @Test(dataProvider = "libraryMoveReplacements")
+    public void countsOnlyActualMovesAndStillShufflesAfterMovedReplacement(boolean redirect) {
+        Game game = initAndCreateGame();
+        Player caster = game.getPlayers().get(0);
+        Player recipient = game.getPlayers().get(1);
+        Card host = addCard("Forest", caster);
+        String event = "Event$ Moved | ActiveZones$ Battlefield | Origin$ None | Destination$ Library"
+                + " | ValidCard$ Card.namedVicious_Nightmare";
+        replacement(host, redirect ? event : event + " | Prevent$ True",
+                redirect ? "DB$ ChangeZone | Hidden$ True | Origin$ All | Destination$ Exile | Defined$ ReplacedCard" : null);
+        watch(host, "Mode$ Shuffled | ValidPlayer$ Opponent", 1);
+        watch(host, "Mode$ TokenCreated | ValidPlayer$ You", 10);
+        watch(host, "Mode$ Subjugated | ValidPlayer$ You | FirstTime$ True", 100);
+        Card old = addCardToZone("Island", recipient, ZoneType.Library);
+        prepare(game);
+
+        int life = caster.getLife();
+        AbilityUtils.resolve(subjugate(host, 2));
+        assertEquals(recipient.getZone(ZoneType.None).size(), 0);
+        assertEquals(recipient.getCardsIn(ZoneType.Library).size(), 1);
+        assertSame(recipient.getCardsIn(ZoneType.Library).get(0), old);
+        assertEquals(recipient.getCardsIn(ZoneType.Exile).size(), redirect ? 2 : 0);
+        for (Card card : recipient.getCardsIn(ZoneType.Exile)) {
+            assertNightmare(card, recipient, ZoneType.Exile);
+        }
+        assertEquals(caster.getNumTokenCreatedThisTurn(), redirect ? 2 : 0);
+        assertEquals(caster.getLife() - life, redirect ? 121 : 101);
+    }
+
+    @Test
+    public void replacesOnlyTheMatchingLibraryAndKeepsSubjugatedWithPrintedAmount() {
+        Game game = threePlayers(false);
+        Player caster = game.getPlayers().get(0);
+        Player protectedPlayer = game.getPlayers().get(1);
+        Player other = game.getPlayers().get(2);
+        Card host = addCard("Forest", caster);
+        Card shield = addCard("Forest", protectedPlayer);
+        replacement(shield, "Event$ ShuffleCreatedCards | ActiveZones$ Battlefield | ValidPlayer$ You"
+                + " | ValidInitiator$ Opponent | ValidCard$ Card.namedVicious_Nightmare | Skip$ True", null);
+        watch(host, "Mode$ Shuffled | ValidPlayer$ Opponent", 1);
+        Trigger trigger = TriggerHandler.parseTrigger(
+                "Mode$ Subjugated | ValidPlayer$ You | FirstTime$ True | TriggerZones$ Battlefield", host, true);
+        trigger.setOverridingAbility(AbilityFactory.getAbility("DB$ GainLife | Defined$ You | LifeAmount$ 1", host));
+        host.addTrigger(trigger);
+        prepare(game);
+
+        int life = caster.getLife();
+        AbilityUtils.resolve(subjugate(host, 0));
+        assertEquals(caster.getSubjugatedNumThisTurn(), 0);
+        AbilityUtils.resolve(subjugate(host, 2));
+        assertEquals(protectedPlayer.getCardsIn(ZoneType.Library).size(), 0);
+        assertEquals(other.getCardsIn(ZoneType.Library).size(), 2);
+        assertEquals(caster.getLife() - life, 1);
+        game.getStack().addAllTriggeredAbilitiesToStack();
+        SpellAbility first = game.getStack().peekAbility();
+        assertEquals(first.getTriggeringObject(AbilityKey.Amount), 2);
+        assertEquals(((CardCollectionView) first.getTriggeringObject(AbilityKey.Cards)).size(), 2);
+        game.getStack().resolveStack();
+
+        replacement(addCard("Forest", other), "Event$ ShuffleCreatedCards | ActiveZones$ Battlefield"
+                + " | ValidPlayer$ You | ValidInitiator$ Opponent | Skip$ True", null);
+        prepare(game);
+        AbilityUtils.resolve(subjugate(host, 3));
+        assertEquals(caster.getSubjugatedNumThisTurn(), 2);
+        assertEquals(caster.getNumTokenCreatedThisTurn(), 2);
+        assertEquals(caster.getLife() - life, 2);
+        game.getStack().addAllTriggeredAbilitiesToStack();
+        assertTrue(game.getStack().isEmpty());
+    }
+
+    @Test
+    public void anUpdatedZeroStillShufflesAndASeparateShuffleSurvivesFullReplacement() {
+        Game game = initAndCreateGame();
+        Player caster = game.getPlayers().get(0);
+        Player recipient = game.getPlayers().get(1);
+        Card host = addCard("Forest", caster);
+        String event = "Event$ ShuffleCreatedCards | ActiveZones$ Battlefield | ValidInitiator$ You";
+        replacement(host, event, "DB$ ReplaceEffect | VarName$ Amount | VarValue$ 0");
+        watch(host, "Mode$ Shuffled | ValidPlayer$ Opponent", 1);
+        prepare(game);
+        int life = caster.getLife();
+
+        AbilityUtils.resolve(subjugate(host, 2));
+        assertEquals(caster.getLife() - life, 1);
+        assertEquals(recipient.getCardsIn(ZoneType.Library).size(), 0);
+        assertEquals(caster.getNumTokenCreatedThisTurn(), 0);
+
+        Card shield = addCard("Forest", caster);
+        replacement(shield, event + " | Layer$ CantHappen | Prevent$ True", null);
+        SpellAbility separateShuffle = subjugate(host, 2);
+        separateShuffle.setSubAbility((AbilitySub) AbilityFactory.getAbility("DB$ Shuffle | Defined$ Opponent", host));
+        prepare(game);
+        AbilityUtils.resolve(separateShuffle);
+        assertEquals(caster.getLife() - life, 2);
+        assertEquals(caster.getSubjugatedNumThisTurn(), 2);
+    }
+
+    @Test
+    public void terribleEmanationsDoublesEachGroupAndBattlefieldReplacementsStaySeparate() {
+        Game game = threePlayers(false);
+        Player caster = game.getPlayers().get(0);
+        Player recipient = game.getPlayers().get(1);
+        Player other = game.getPlayers().get(2);
+        Card host = addCard("Forest", caster);
+        twds("Terrible Emanations", caster, ZoneType.Battlefield);
+        for (String card : List.of("Doubling Season", "Parallel Lives", "Anointed Procession",
+                "Chatterfang, Squirrel General", "Divine Visitation", "Xorn")) {
+            addCard(card, recipient);
+        }
+        Card cutpurse = addCard("Crafty Cutpurse", caster);
+        SpellAbility cutpurseEffect = cutpurse.getTriggers().get(0).ensureAbility();
+        cutpurseEffect.setActivatingPlayer(caster);
+        AbilityUtils.resolve(cutpurseEffect);
+        prepare(game);
+
+        AbilityUtils.resolve(subjugate(host, 2));
+        for (Player opponent : List.of(recipient, other)) {
+            assertEquals(opponent.getCardsIn(ZoneType.Library).size(), 4);
+            for (Card card : opponent.getCardsIn(ZoneType.Library)) {
+                assertNightmare(card, opponent, ZoneType.Library);
+            }
+        }
+        assertTrue(caster.getCardsIn(ZoneType.Library).isEmpty());
+
+        SpellAbility tokens = AbilityFactory.getAbility(
+                "DB$ Token | TokenScript$ w_1_1_warrior | TokenAmount$ 1", host);
+        tokens.setActivatingPlayer(other);
+        AbilityUtils.resolve(tokens);
+        assertTrue(caster.getCreaturesInPlay().stream().anyMatch(card -> card.isRealToken() && card.getType().hasSubtype("Warrior")));
+        assertEquals(other.getNumTokenCreatedThisTurn(), 1);
+
+        addCardToZone("Island", caster, ZoneType.Library);
+        caster.drawCard();
+        GameSimulator.resolveStack(game, other);
+        assertEquals(recipient.getCardsIn(ZoneType.Library).size(), 6);
+        assertEquals(other.getCardsIn(ZoneType.Library).size(), 6);
+    }
+
+    @Test
+    public void cycledTriggerDrawsForBothOpponentsBeforeCyclingResolvesWithDiscardReplacement() {
+        Game game = threePlayers(false);
+        Player caster = game.getPlayers().get(0);
+        Player recipient = game.getPlayers().get(1);
+        Player other = game.getPlayers().get(2);
+        Card host = addCard("Forest", caster);
+        addCard("Rest in Peace", caster);
+        AbilityUtils.resolve(subjugate(host, 1));
+        Card nightmare = recipient.drawCard().get(0);
+        for (Player player : game.getPlayers()) {
+            addCardToZone("Forest", player, ZoneType.Library);
+            addCardToZone("Forest", player, ZoneType.Library);
+        }
+        SpellAbility cycling = nightmare.getSpellAbilities().stream()
+                .filter(SpellAbility::isCycling).findFirst().orElseThrow();
+        cycling.setActivatingPlayer(recipient);
+        recipient.getManaPool().addMana(new Mana(MagicColor.BLUE, host, null, recipient),
+                new Mana(MagicColor.BLUE, host, null, recipient));
+        prepare(game);
+        assertTrue(ComputerUtil.handlePlayingSpellAbility(recipient, cycling, null));
+        assertNightmare(game.findById(nightmare.getId()), recipient, ZoneType.Exile);
+
+        game.getStack().addAllTriggeredAbilitiesToStack();
+        assertFalse(game.getStack().peekAbility().isCycling());
+        game.getStack().resolveStack();
+        assertEquals(caster.getCardsIn(ZoneType.Hand).size(), 1);
+        assertEquals(other.getCardsIn(ZoneType.Hand).size(), 1);
+        assertTrue(recipient.getCardsIn(ZoneType.Hand).isEmpty());
+        assertTrue(game.getStack().peekAbility().isCycling());
+        game.getStack().resolveStack();
+        assertEquals(recipient.getCardsIn(ZoneType.Hand).size(), 1);
+    }
+
+    @Test
+    public void twilightGripCanCastThePrintedNightmareForFree() {
+        Game game = initAndCreateGame();
+        Player caster = game.getPlayers().get(0);
+        Player recipient = game.getPlayers().get(1);
+        Card grip = twds("Twilight Grip", caster, ZoneType.Hand);
+        SpellAbility spell = grip.getSpellAbilities().stream().filter(SpellAbility::isSpell).findFirst().orElseThrow();
+        spell.setActivatingPlayer(caster);
+        PlayerControllerAi choosesNightmare = new PlayerControllerAi(game, caster, caster.getLobbyPlayer()) {
+            @Override
+            public <T extends GameEntity> T chooseSingleEntityForEffect(FCollectionView<T> options,
+                    DelayedReveal reveal, SpellAbility ability, String title,
+                    boolean optional, Player related, Map<String, Object> params) {
+                return options.get(0);
+            }
+
+            @Override
+            public boolean confirmAction(SpellAbility ability, PlayerActionConfirmMode mode, String message,
+                                         List<String> options, Card shown, Map<String, Object> params) {
+                return true;
+            }
+
+            @Override
+            public boolean playSaFromPlayEffect(SpellAbility ability) {
+                assertTrue(ability.isCastFromPlayEffect());
+                assertTrue(ability.getPayCosts().getTotalMana().isZero());
+                return ComputerUtil.playStack(ability, caster, game);
+            }
+        };
+        caster.runWithController(() -> AbilityUtils.resolve(spell), choosesNightmare);
+        SpellAbility freeSpell = game.getStack().peekAbility();
+        assertEquals(freeSpell.getHostCard().getName(), NAME);
+        assertSame(freeSpell.getActivatingPlayer(), caster);
+        assertSame(freeSpell.getHostCard().getOwner(), recipient);
+        assertSame(freeSpell.getHostCard().getController(), caster);
+        game.getStack().resolveStack();
+        assertEquals(recipient.getCardsIn(ZoneType.Graveyard).size(), 1);
+    }
+
+    @Test
+    public void eternalAnguishReadsDiscardHistoryAfterFurtherMovesAndInSimulation() {
+        Game game = initAndCreateGame();
+        Player caster = game.getPlayers().get(0);
+        Player recipient = game.getPlayers().get(1);
+        Card anguish = twds("Eternal Anguish", caster, ZoneType.Battlefield);
+        addCardToZone("Forest", caster, ZoneType.Library);
+        SpellAbility subjugate = subjugate(anguish, 1);
+        AbilityUtils.resolve(subjugate);
+        Card card = recipient.drawCard().get(0);
+        Card discarded = recipient.discard(card, subjugate, true, AbilityKey.newMap());
+        game.getAction().exile(discarded, subjugate, AbilityKey.newMap());
+        assertEquals(AbilityUtils.calculateAmount(anguish, "X", anguish.getTriggers().get(0)), 1);
+
+        GameSnapshot snapshot = new GameSnapshot(game);
+        for (Game copy : List.of(new GameSimulator(game, caster).getSimulatedGameState(), snapshot.makeCopy())) {
+            Card anguishCopy = copy.findById(anguish.getId());
+            assertEquals(AbilityUtils.calculateAmount(anguishCopy, "X", anguishCopy.getTriggers().get(0)), 1);
+            Card historical = copy.getPlayer(recipient.getId()).getDiscardedThisTurn().get(0);
+            assertSame(historical.getGame(), copy);
+            assertSame(historical.getOwner(), copy.getPlayer(recipient.getId()));
+        }
+
+        game.getPhaseHandler().devModeSet(PhaseType.END_OF_TURN, recipient);
+        prepare(game);
+        game.getTriggerHandler().runTrigger(TriggerType.Phase, AbilityKey.mapFromPlayer(recipient), false);
+        GameSimulator.resolveStack(game, recipient);
+        assertEquals(caster.getCardsIn(ZoneType.Hand).size(), 1);
+        assertEquals(recipient.getCardsIn(ZoneType.Library).size(), 4);
+        recipient.resetDiscardedThisTurn();
+        snapshot.restoreGameState(game);
+        assertEquals(recipient.getDiscardedThisTurn().size(), 1);
+        assertEquals(recipient.getCardsIn(ZoneType.Exile).size(), 1);
+    }
+
+    @DataProvider
+    public Object[][] discardPayoffs() {
+        return new Object[][] {
+                {"Destiny Eater"}, {"Flaying Nightmare"}, {"Light Swallower"}, {"Prophet of Bad Dreams"}
+        };
+    }
+
+    @Test(dataProvider = "discardPayoffs")
+    public void twdsDiscardPayoffsUseTheEventPlayer(String name) {
+        Game game = threePlayers(false);
+        Player caster = game.getPlayers().get(0);
+        Player owner = game.getPlayers().get(1);
+        Player discarder = game.getPlayers().get(2);
+        Card payoff = twds(name, caster, ZoneType.Battlefield);
+        Card ownerCreature = addCard("Runeclaw Bear", owner);
+        List<Card> victims = addCards("Runeclaw Bear", 2, discarder);
+        SpellAbility cause = subjugate(payoff, 1);
+        prepare(game);
+        AbilityUtils.resolve(cause);
+        Card nightmare = owner.drawCard().get(0);
+
+        // Use different owner and discarder identities to distinguish the two script definitions.
+        discarder.discard(nightmare, cause, true, AbilityKey.newMap());
+        game.getStack().addAllTriggeredAbilitiesToStack();
+        SpellAbility triggered = game.getStack().peekAbility();
+        assertSame(triggered.getTriggeringObject(AbilityKey.Player), discarder);
+        assertSame(((Card) triggered.getTriggeringObject(AbilityKey.Card)).getOwner(), owner);
+        int life = discarder.getLife();
+        int ownerLife = owner.getLife();
+        GameSimulator.resolveStack(game, discarder);
+
+        assertEquals(owner.getLife(), ownerLife);
+        assertTrue(ownerCreature.isInZone(ZoneType.Battlefield));
+        assertFalse(ownerCreature.isTapped());
+        switch (name) {
+            case "Destiny Eater" -> {
+                assertEquals(victims.stream().filter(Card::isTapped).count(), 1L);
+                assertEquals(victims.stream().mapToInt(card -> card.getCounters(CounterEnumType.STUN)).sum(), 1);
+            }
+            case "Flaying Nightmare" -> assertEquals(discarder.getLife(), life - 5);
+            case "Light Swallower" -> assertTrue(discarder.getCreaturesInPlay().isEmpty());
+            case "Prophet of Bad Dreams" -> assertEquals(discarder.getCreaturesInPlay().size(), 1);
+            default -> fail("Unexpected test card " + name);
+        }
+    }
+
+    @Test
+    public void adversaryIncludesTokenCardsInGraveyardAndKeepsBothDeckHints() {
+        Game game = initAndCreateGame();
+        Player opponent = game.getPlayers().get(0);
+        Player owner = game.getPlayers().get(1);
+        Card adversary = twds("Adversary of Life", owner, ZoneType.Battlefield);
+        Card crawling = twds("Crawling Nightmare", owner, ZoneType.Hand);
+        DeckHints has = adversary.getRules().getAiHints().getDeckHas();
+        assertTrue(has.contains(DeckHints.Type.ABILITY, "Graveyard"));
+        assertTrue(has.contains(DeckHints.Type.ABILITY, "Subjugate"));
+        DeckHints hints = crawling.getRules().getAiHints().getDeckHints();
+        assertTrue(hints.contains(DeckHints.Type.TYPE, "Instant"));
+        assertTrue(hints.contains(DeckHints.Type.TYPE, "Sorcery"));
+        assertTrue(hints.contains(DeckHints.Type.ABILITY, "Subjugate"));
+
+        SpellAbility cause = subjugate(addCard("Forest", opponent), 1);
+        AbilityUtils.resolve(cause);
+        Card nightmare = owner.drawCard().get(0);
+        prepare(game);
+        owner.discard(nightmare, cause, true, AbilityKey.newMap());
+        GameSimulator.resolveStack(game, opponent);
+        assertEquals(opponent.getCardsIn(ZoneType.Library).size(), 1);
+    }
+
+    private Card twds(String name, Player owner, ZoneType zone) {
+        Card card = addCardToZone(name, owner, zone);
+        assertEquals(card.getSetCode(), "TWDS", name);
+        return card;
+    }
+
+    private void replacement(Card host, String params, String ability) {
+        var effect = ReplacementHandler.parseReplacement(params, host, true);
+        if (ability != null) {
+            effect.setOverridingAbility(AbilityFactory.getAbility(ability, host));
+        }
+        host.addReplacementEffect(effect);
     }
 
     private Game threePlayers(boolean human) {

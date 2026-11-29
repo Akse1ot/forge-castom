@@ -48,6 +48,7 @@ public enum ReplacementType {
     Scry(ReplaceScry.class),
     SetInMotion(ReplaceSetInMotion.class),
     SearchLibrary(ReplaceSearchLibrary.class),
+    ShuffleCreatedCards(ReplaceShuffleCreatedCards.class),
     Tap(ReplaceTap.class),
     Transform(ReplaceTransform.class),
     TurnFaceUp(ReplaceTurnFaceUp.class),

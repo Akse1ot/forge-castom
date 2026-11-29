@@ -1,0 +1,11 @@
+Name:Khiara, the Bewitched
+ManaCost:3 U B
+Types:Legendary Creature Nightmare
+PT:3/4
+K:Deathtouch
+R:Event$ ShuffleCreatedCards | ActiveZones$ Battlefield | ValidInitiator$ You | ValidPlayer$ Opponent | ValidCard$ Card.namedVicious_Nightmare+token | Optional$ True | OptionalDecider$ ReplacedInitiator | ReplaceWith$ DBLoseLife | Description$ If you would shuffle a number of Vicious Nightmare tokens into an opponent's library, you may have that opponent lose that much life instead.
+SVar:DBLoseLife:DB$ LoseLife | Defined$ ReplacedPlayer | LifeAmount$ X | AILogic$ InsteadOfShuffling
+SVar:X:ReplaceCount$Amount
+DeckHints:Ability$Subjugate
+DeckNeeds:Ability$Subjugate
+Oracle:Deathtouch\nIf you would shuffle a number of Vicious Nightmare tokens into an opponent's library, you may have that opponent lose that much life instead.

@@ -3772,6 +3772,13 @@ public class AbilityUtils implements IHasForgeParams {
 
         final Game game = player.getGame();
 
+        if (l[0].startsWith("CardsDiscardedThisTurn ")) {
+            final String restriction = l[0].substring("CardsDiscardedThisTurn ".length());
+            final int count = CardLists.getValidCardCount(player.getDiscardedThisTurn(), restriction,
+                    player, source, ctb);
+            return doXMath(count, m, source, ctb);
+        }
+
         // count valid cards on the battlefield
         if (l[0].startsWith("Valid ")) {
             final String restrictions = l[0].substring(6);

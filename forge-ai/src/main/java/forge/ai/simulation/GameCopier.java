@@ -534,6 +534,7 @@ public class GameCopier {
                 newCard = CardFactory.getCard(c.getPaperCard(), newOwner, c.getId(), newGame);
             }
             newCard.setCommander(c.isCommander());
+            newCard.setTokenCard(c.isTokenCard());
             return newCard;
         }
 
@@ -547,6 +548,7 @@ public class GameCopier {
         else
             newCard = new Card(c.getId(), c.getPaperCard(), newGame);
         newCard.setGamePieceType(c.getGamePieceType());
+        newCard.setTokenCard(c.isTokenCard());
         newCard.setOwner(newOwner);
         newCard.setName(c.getName());
         newCard.setCommander(c.isCommander());

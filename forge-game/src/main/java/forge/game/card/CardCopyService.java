@@ -79,6 +79,9 @@ public class CardCopyService {
         if (toGame == copyFrom.getGame()) {
             // Only copy these things if we're not copying them into a new game
 
+            if (copyFrom.isTokenCard()) {
+                out.setTokenSpawningAbility(copyFrom.getTokenSpawningAbility());
+            }
             out.setCollectible(copyFrom.isCollectible());
 
             // this's necessary for forge.game.GameAction.unattachCardLeavingBattlefield(Card)

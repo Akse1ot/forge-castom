@@ -4,6 +4,7 @@ import com.google.common.collect.*;
 import forge.LobbyPlayer;
 import forge.StaticData;
 import forge.ai.ability.ProtectAi;
+import forge.ai.ability.ShuffleCreatedCardsAi;
 import forge.ai.ability.TormentAi;
 import forge.ai.ability.PutStickerAi;
 import forge.ai.simulation.ComboPlan;
@@ -37,6 +38,7 @@ import forge.game.phase.PhaseHandler;
 import forge.game.phase.PhaseType;
 import forge.game.player.*;
 import forge.game.replacement.ReplacementEffect;
+import forge.game.replacement.ReplacementType;
 import forge.game.spellability.*;
 import forge.game.staticability.StaticAbility;
 import forge.game.trigger.Trigger;
@@ -590,6 +592,12 @@ public class PlayerControllerAi extends PlayerController {
         }
         if (effectSA != null) {
             effectSA.setActivatingPlayer(host.getController());
+            if (replacementEffect.getMode() == ReplacementType.ShuffleCreatedCards
+                    && effectSA.getApi() == ApiType.LoseLife
+                    && "InsteadOfShuffling".equals(effectSA.getParam("AILogic"))
+                    && affected instanceof Player recipient) {
+                return ShuffleCreatedCardsAi.confirmLifeLoss(player, recipient, effectSA);
+            }
         }
         return brains.aiShouldRun(replacementEffect, effectSA, host, affected);
     }

@@ -371,10 +371,18 @@ public class ReplacementHandler {
 
             String name = Objects.requireNonNullElse(host.getRenderForUI() ? host.getCardForUi() : null, host).getTranslatedName();
             String effectDesc = TextUtil.fastReplace(replacementEffect.getDescription(), "CARDNAME", name);
-            final String question = runParams.containsKey(AbilityKey.Card)
-                ? Localizer.getInstance().getMessage("lblApplyCardReplacementEffectToCardConfirm", name, runParams.get(AbilityKey.Card).toString(), effectDesc)
-                : Localizer.getInstance().getMessage("lblApplyReplacementEffectOfCardConfirm", name, effectDesc);
             GameEntity affected = (GameEntity) runParams.get(AbilityKey.Affected);
+            final Object card = runParams.get(AbilityKey.Card);
+            final String question;
+            if (replacementEffect.getMode() == ReplacementType.ShuffleCreatedCards) {
+                final String group = runParams.get(AbilityKey.Amount) + " × "
+                        + ((Card) card).getTranslatedName() + " (" + affected + ")";
+                question = Localizer.getInstance().getMessage("lblApplyCardReplacementEffectToCardConfirm", name, group, effectDesc);
+            } else {
+                question = runParams.containsKey(AbilityKey.Card)
+                        ? Localizer.getInstance().getMessage("lblApplyCardReplacementEffectToCardConfirm", name, card.toString(), effectDesc)
+                        : Localizer.getInstance().getMessage("lblApplyReplacementEffectOfCardConfirm", name, effectDesc);
+            }
             boolean confirmed = optDecider.getController().confirmReplacementEffect(replacementEffect, effectSA, affected, question);
             if (!confirmed) {
                 return ReplacementResult.NotReplaced;

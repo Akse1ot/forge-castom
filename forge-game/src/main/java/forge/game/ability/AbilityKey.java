@@ -92,6 +92,7 @@ public enum AbilityKey {
     LastStateGraveyard("LastStateGraveyard"),
     LibraryPosition("LibraryPosition"),
     LandPlayed("LandPlayed"),
+    Initiator("Initiator"),
     LifeAmount("LifeAmount"), //TODO confirm that this and LifeGained can be merged
     LifeGained("LifeGained"),
     LoseReason("LoseReason"),

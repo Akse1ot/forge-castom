@@ -54,6 +54,40 @@ Metadata like rarity gets placed in edition definition files. These can be found
 - try to avoid writing default params to keep scripts concise
   - e.g. just `SP$ Draw` instead of `SP$ Draw | Defined$ You | NumCards$ 1`
 
+## ShuffleCreatedCards replacement
+
+`Event$ ShuffleCreatedCards` applies when an effect creates a group of special cards and shuffles that group into a library. Subjugate issues one event per opponent's library, in turn order starting with the active player, before placing any of its cards into zones. Each event represents one template in one library. Ordinary token creation, Conjure, and shuffling existing cards use their own paths.
+
+Use `ActiveZones$` to restrict the source zone. The event supports these filters and replacing objects.
+
+| Filter | Replacing object | Value |
+| - | - | - |
+| `ValidInitiator$` | `ReplacedInitiator` | Player performing the original operation |
+| `ValidPlayer$` | `ReplacedPlayer` | Owner of the destination library and the affected player |
+| `ValidCard$` | `ReplacedCard` | Prototype of one card in the group |
+| `ValidCause$` | `ReplacedCause` | Ability that caused the operation |
+| | `Destination` | `Library` |
+| | `ReplaceCount$Amount` | Current number of cards in the group |
+
+The affected player chooses the order of applicable replacements through the normal replacement procedure. An effect with `Optional$ True` uses `OptionalDecider$` to name the player who accepts or declines that effect. Use `ReplacedInitiator` to ask the initiator of this operation. A decline leaves the group available for any remaining applicable effects.
+
+`DB$ ReplaceEffect` with `VarName$ Amount` produces an `Updated` result and allows the remaining effects to inspect the new amount. The same replacement cannot apply again to that event. A terminal result replaces the group, so the cards are never created and that group's library shuffle is canceled. An `Updated` amount of zero still shuffles the library. After the group resolves, individual `Moved` effects may prevent or redirect cards while the shuffle instruction survives. A separate shuffle instruction still resolves.
+
+For example, this mandatory replacement doubles a matching group.
+
+```text
+R:Event$ ShuffleCreatedCards | ActiveZones$ Battlefield | ValidInitiator$ You | ValidPlayer$ Opponent | ValidCard$ Card.namedExample+token | ReplaceWith$ DoubleGroup
+SVar:DoubleGroup:DB$ ReplaceEffect | VarName$ Amount | VarValue$ ReplaceCount$Amount/Twice
+```
+
+This example replaces a matching group with life loss for the affected player. `DB$ LoseLife` is terminal here. `AILogic$ InsteadOfShuffling` opts into an AI comparison between life loss and shuffling the proposed cards.
+
+```text
+R:Event$ ShuffleCreatedCards | ActiveZones$ Battlefield | ValidInitiator$ You | ValidPlayer$ Opponent | ValidCard$ Card.namedExample+token | Optional$ True | OptionalDecider$ ReplacedInitiator | ReplaceWith$ LoseForGroup
+SVar:LoseForGroup:DB$ LoseLife | Defined$ ReplacedPlayer | LifeAmount$ X | AILogic$ InsteadOfShuffling
+SVar:X:ReplaceCount$Amount
+```
+
 # Keywords
 All keywords need to be prepended with "K:" to be parsed correctly. Each keyword must appear on a separate line.
 

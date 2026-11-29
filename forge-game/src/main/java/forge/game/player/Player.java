@@ -3032,6 +3032,13 @@ public class Player extends GameEntity implements Comparable<Player> {
         toPlayer.manaSpentThisTurn = manaSpentThisTurn;
         toPlayer.manaSpendingTurn = manaSpendingTurn;
         toPlayer.subjugatedThisTurn = subjugatedThisTurn;
+        toPlayer.discardedThisTurn.clear();
+        if (!discardedThisTurn.isEmpty()) {
+            final Map<Card, Card> history = new IdentityHashMap<>();
+            for (Card card : discardedThisTurn) {
+                toPlayer.discardedThisTurn.add(CardCopyService.copyLkiForGame(card, toPlayer.getGame(), history));
+            }
+        }
         // ColorSet is immutable; the pending card list must be independent and remapped.
         toPlayer.nextSpellAddColors = nextSpellAddColors;
         toPlayer.pendingResonance.clear();
