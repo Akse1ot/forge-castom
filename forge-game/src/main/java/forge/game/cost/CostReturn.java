@@ -141,4 +141,13 @@ public class CostReturn extends CostPartWithList {
         return visitor.visit(this);
     }
 
+
+    protected CostReturn(final CostReturn source) {
+        super(source);
+    }
+
+    @Override
+    protected CostReturn copyDefinition() {
+        return new CostReturn(this);
+    }
 }

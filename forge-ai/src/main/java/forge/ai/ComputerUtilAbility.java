@@ -27,6 +27,7 @@ import forge.game.keyword.Keyword;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.spellability.CostPartVariantBuilder;
+import forge.game.spellability.AlternativeCostVariantBuilder;
 import forge.game.spellability.OptionalCost;
 import forge.game.spellability.OptionalCostValue;
 import forge.game.spellability.SpellAbility;
@@ -107,7 +108,9 @@ public class ComputerUtilAbility {
         for (SpellAbility sa : originList) {
             // If this spell has alternative additional costs, add them instead of the unmodified SA itself
             sa.setActivatingPlayer(activator);
-            originListWithAddCosts.addAll(GameActionUtil.getAdditionalCostSpell(sa));
+            for (SpellAbility candidate : AlternativeCostVariantBuilder.expandAlternativeCosts(sa, activator)) {
+                originListWithAddCosts.addAll(GameActionUtil.getAdditionalCostSpell(candidate));
+            }
         }
 
         final List<SpellAbility> newAbilities = Lists.newArrayList();

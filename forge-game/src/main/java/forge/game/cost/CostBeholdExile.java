@@ -41,4 +41,13 @@ public class CostBeholdExile extends CostBehold {
     public <T> T accept(ICostVisitor<T> visitor) {
         return visitor.visit(this);
     }
+
+    protected CostBeholdExile(final CostBeholdExile source) {
+        super(source);
+    }
+
+    @Override
+    protected CostBeholdExile copyDefinition() {
+        return new CostBeholdExile(this);
+    }
 }

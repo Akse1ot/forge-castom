@@ -15,6 +15,31 @@ public final class AlternativeCostCastProcessor {
     private AlternativeCostCastProcessor() {
     }
 
+    /** Prepares a selected spell before any AI decision or payment can read its cost. */
+    public static SpellAbility process(final SpellAbility sa, final Player activator) {
+        if (AlternativeCostRuleUtil.isAltSpell(sa) && !sa.isCopied()) {
+            if (sa.getActivatingPlayer() == null) {
+                sa.setActivatingPlayer(activator);
+            }
+            process(sa);
+        }
+        return sa;
+    }
+
+    /** Cost previews must not commit post rules to a reusable, unselected source ability. */
+    public static SpellAbility prepareCopy(final SpellAbility sa, final Player activator) {
+        if (!AlternativeCostRuleUtil.isAltSpell(sa) || sa.isCopied()
+                || sa.hasParam(AlternativeCostRuleUtil.MARK_POST_PROCESSED)
+                || sa.getHostCard() == null || sa.getPayCosts() == null) {
+            return sa;
+        }
+        final Player payer = sa.getActivatingPlayer() == null ? activator : sa.getActivatingPlayer();
+        if (payer == null) {
+            return sa;
+        }
+        return process(sa.copy(sa.getHostCard(), payer, false, true), payer);
+    }
+
     public static SpellAbility process(final SpellAbility sa) {
         if (!AlternativeCostRuleUtil.isAltSpell(sa)) {
             return sa;
@@ -26,10 +51,12 @@ public final class AlternativeCostCastProcessor {
             return sa;
         }
 
-        Cost current = sa.getPayCosts().copy();
+        Cost current = sa.getPayCosts().copyForDefinition();
         if (current == null) {
             return sa;
         }
+
+        final AlternativeCostPostState beforePostRules = new AlternativeCostPostState(sa);
 
         // Step 1: full replace / replace mana
         current = applyStep1Self(sa, current);
@@ -48,6 +75,7 @@ public final class AlternativeCostCastProcessor {
         }
 
         sa.setPayCosts(current);
+        sa.setAlternativeCostPostState(beforePostRules);
         AlternativeCostRuleUtil.putPersistentParam(
                 sa,
                 AlternativeCostRuleUtil.MARK_POST_PROCESSED,

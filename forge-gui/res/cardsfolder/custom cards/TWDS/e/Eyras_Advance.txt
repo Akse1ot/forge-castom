@@ -1,0 +1,6 @@
+Name:Eyra's Advance
+ManaCost:B R
+Types:Instant
+A:SP$ Effect | Cost$ B R | StaticAbilities$ GrantMadness | RememberObjects$ ValidHand Card.YouOwn | Duration$ EndOfTurn | CopyForSimulation$ True | AILogic$ GrantMadness | SpellDescription$ Until end of turn, cards in your hand gain madness. Their madness cost is equal to their mana cost reduced by {2}.
+SVar:GrantMadness:Mode$ Continuous | EffectZone$ Command | Affected$ Card.IsRememberedIncarnation | AffectedZone$ Hand | AddKeyword$ Madness:ManaCost:2
+Oracle:Until end of turn, cards in your hand gain madness. Their madness cost is equal to their mana cost reduced by {2}.

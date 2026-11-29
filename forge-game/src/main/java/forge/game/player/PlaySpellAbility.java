@@ -35,6 +35,7 @@ import forge.game.mana.ManaCostBeingPaid;
 import forge.game.mana.ManaPool;
 import forge.game.mana.ManaRefundService;
 import forge.game.spellability.AlternativeCostCastProcessor;
+import forge.game.spellability.AlternativeCostVariantBuilder;
 import forge.game.spellability.CostPartVariantBuilder;
 import forge.game.spellability.NextSpellColorHelper;
 import forge.game.spellability.OptionalCostValue;
@@ -96,6 +97,15 @@ public class PlaySpellAbility {
             return true;
         }
 
+        final List<SpellAbility> alternatives = AlternativeCostVariantBuilder.expandAlternativeCosts(sa, p);
+        if (alternatives.size() > 1) {
+            sa = controller.getAbilityToPlay(source, alternatives);
+            if (sa == null) {
+                return false;
+            }
+        } else {
+            sa = alternatives.get(0);
+        }
         sa = AlternativeCostCastProcessor.process(sa);
 
         boolean castFaceDown = sa.isCastFaceDown();

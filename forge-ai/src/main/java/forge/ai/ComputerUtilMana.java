@@ -39,6 +39,7 @@ import forge.game.replacement.ReplacementEffect;
 import forge.game.replacement.ReplacementLayer;
 import forge.game.replacement.ReplacementType;
 import forge.game.spellability.AbilityManaPart;
+import forge.game.spellability.AlternativeCostCastProcessor;
 import forge.game.spellability.AbilitySub;
 import forge.game.spellability.SpellAbility;
 import forge.game.staticability.StaticAbility;
@@ -2045,6 +2046,12 @@ public class ComputerUtilMana {
      * @return ManaCost
      */
     public static ManaCostBeingPaid calculateManaCost(final Cost cost, final SpellAbility sa, final Player payer, final boolean test, final int extraMana, final boolean effect) {
+        if (test && cost == sa.getPayCosts()) {
+            final SpellAbility prepared = AlternativeCostCastProcessor.prepareCopy(sa, payer);
+            if (prepared != sa) {
+                return calculateManaCost(prepared.getPayCosts(), prepared, payer, test, extraMana, effect, false);
+            }
+        }
         return calculateManaCost(cost, sa, payer, test, extraMana, effect, false);
     }
 

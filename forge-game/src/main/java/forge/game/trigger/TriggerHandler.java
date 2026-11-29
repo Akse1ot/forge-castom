@@ -661,6 +661,9 @@ public class TriggerHandler {
     }
     private Iterable<Trigger> eventCandidates(final TriggerWaiting wt) {
         final TriggerType mode = wt.getMode();
+        if (mode == TriggerType.Exiled && wt.getParams().containsKey(AbilityKey.MadnessTrigger)) {
+            return MadnessTriggerContext.candidates(activeTriggers, wt.getParams());
+        }
         if ((mode != TriggerType.Sacrificed && mode != TriggerType.SacrificedOnce)
                 || !(wt.getParams().get(AbilityKey.LastStateBattlefield) instanceof CardCollectionView battlefield)) {
             return activeTriggers;

@@ -84,4 +84,16 @@ public class CostForage extends CostPartWithList {
     public <T> T accept(ICostVisitor<T> visitor) {
         return visitor.visit(this);
     }
+
+    public CostForage() {
+    }
+
+    protected CostForage(final CostForage source) {
+        super(source);
+    }
+
+    @Override
+    protected CostForage copyDefinition() {
+        return new CostForage(this);
+    }
 }

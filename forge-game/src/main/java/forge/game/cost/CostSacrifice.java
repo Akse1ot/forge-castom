@@ -181,4 +181,13 @@ public class CostSacrifice extends CostPartWithList {
         return visitor.visit(this);
     }
 
+
+    protected CostSacrifice(final CostSacrifice source) {
+        super(source);
+    }
+
+    @Override
+    protected CostSacrifice copyDefinition() {
+        return new CostSacrifice(this);
+    }
 }

@@ -238,4 +238,14 @@ public class CostPutCounter extends CostPartWithList {
        }
        return true;
    }
+
+    protected CostPutCounter(final CostPutCounter source) {
+        super(source);
+        counter = source.counter;
+    }
+
+    @Override
+    protected CostPutCounter copyDefinition() {
+        return new CostPutCounter(this);
+    }
 }

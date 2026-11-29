@@ -1102,6 +1102,7 @@ public class AiController {
     }
 
     public AiPlayDecision canPlaySa(SpellAbility sa) {
+        AlternativeCostCastProcessor.process(sa, player);
         if (hasFailedToCast(sa)) {
             return AiPlayDecision.CantPlayAi; // it could not be put on the stack earlier this turn
         }
@@ -1580,9 +1581,15 @@ public class AiController {
     }
 
     public AiPlayDecision canPlayFromEffectAI(Spell spell, boolean mandatory, boolean withoutPayingManaCost) {
+        AlternativeCostCastProcessor.process(spell, player);
+        final boolean alternative = !spell.isCopied() && spell.getAlternativeCost() != null;
+        if (alternative && !ComputerUtilCost.canPayCost(spell, player, false)) {
+            return AiPlayDecision.CantAfford;
+        }
         if (spell instanceof SpellApiBased) {
             boolean chance;
-            if (withoutPayingManaCost) {
+            // doTrigger checks costs as an effect; casting alternatives needs the spell cost adjustment above.
+            if (withoutPayingManaCost || alternative) {
                 chance = SpellApiToAi.Converter.get(spell).doTriggerNoCostWithSubs(player, spell, mandatory).willingToPlay();
             } else {
                 chance = SpellApiToAi.Converter.get(spell).doTrigger(player, spell, mandatory);
@@ -4059,6 +4066,9 @@ public class AiController {
         }
 
         ReplacementType mode = list.get(0).getMode();
+        if (list.get(0).isKeyword(Keyword.MADNESS)) {
+            return MadnessAi.chooseReplacement(list, player);
+        }
 
         if (mode.equals(ReplacementType.GainLife)) {
             List<ReplacementEffect> noGain = filterListByAiLogic(list, "NoLife");

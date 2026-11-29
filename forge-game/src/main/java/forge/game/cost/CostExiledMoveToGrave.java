@@ -94,4 +94,13 @@ public class CostExiledMoveToGrave extends CostPartWithList {
     public <T> T accept(ICostVisitor<T> visitor) {
         return visitor.visit(this);
     }
+
+    protected CostExiledMoveToGrave(final CostExiledMoveToGrave source) {
+        super(source);
+    }
+
+    @Override
+    protected CostExiledMoveToGrave copyDefinition() {
+        return new CostExiledMoveToGrave(this);
+    }
 }

@@ -193,4 +193,13 @@ public abstract class CostPartWithList extends CostPart {
         table.triggerChangesZoneAll(payer.getGame(), ability);
     }
 
+
+    /** Field initializers create independent empty final lists and a fresh zone table. */
+    protected CostPartWithList(final CostPartWithList source) {
+        super(source);
+        intrinsic = source.intrinsic;
+    }
+
+    @Override
+    protected abstract CostPartWithList copyDefinition();
 }

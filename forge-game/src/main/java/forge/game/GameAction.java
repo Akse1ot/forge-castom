@@ -991,6 +991,7 @@ public class GameAction {
         runParams.put(AbilityKey.CostStack, game.costPaymentStack);
         runParams.put(AbilityKey.IndividualCostPaymentInstance, game.costPaymentStack.peek());
 
+        forge.game.trigger.MadnessTriggerContext.capture(copied, cause, runParams);
         game.getTriggerHandler().runTrigger(TriggerType.Exiled, runParams, false);
 
         return copied;

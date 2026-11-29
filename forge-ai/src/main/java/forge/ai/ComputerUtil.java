@@ -48,6 +48,8 @@ import forge.game.replacement.ReplacementEffect;
 import forge.game.replacement.ReplacementLayer;
 import forge.game.replacement.ReplacementType;
 import forge.game.spellability.AbilitySub;
+import forge.game.spellability.AlternativeCostCastProcessor;
+import forge.game.spellability.AlternativeCostVariantBuilder;
 import forge.game.spellability.NextSpellColorHelper;
 import forge.game.spellability.ResonanceHelper;
 import forge.game.spellability.SpellAbility;
@@ -84,6 +86,10 @@ import java.util.stream.Collectors;
 public class ComputerUtil {
 
     public static boolean handlePlayingSpellAbility(final Player ai, SpellAbility sa, Consumer<SpellAbility> chooseTargets) {
+        AlternativeCostCastProcessor.process(sa, ai);
+        if (!sa.isCopied() && AlternativeCostVariantBuilder.isDerivedVariant(sa) && !sa.canPlay()) {
+            return false;
+        }
         CausalityCostHelper.Attempt causality = new CausalityCostHelper.Attempt(sa);
         boolean success = false;
         try {
@@ -99,6 +105,11 @@ public class ComputerUtil {
 
     private static boolean handlePlayingSpellAbilityPrepared(final Player ai, SpellAbility sa,
             Consumer<SpellAbility> chooseTargets, CausalityCostHelper.Attempt causality) {
+        // Check while the source is still in its original zone; it cannot itself satisfy a discard cost.
+        if (sa.isSpell() && !sa.isCopied() && sa.getAlternativeCost() != null
+                && !ComputerUtilCost.canPayCost(sa, ai, false)) {
+            return false;
+        }
         final Card source = sa.getHostCard();
         final Game game = source.getGame();
         final int waitingMark = game.getTriggerHandler().getWaitingTriggerCount();
@@ -367,6 +378,10 @@ public class ComputerUtil {
     }
 
     public static final boolean playStack(SpellAbility sa, final Player ai, final Game game) {
+        AlternativeCostCastProcessor.process(sa, ai);
+        if (!sa.isCopied() && AlternativeCostVariantBuilder.isDerivedVariant(sa) && !sa.canPlay()) {
+            return false;
+        }
         CausalityCostHelper.Attempt causality = new CausalityCostHelper.Attempt(sa);
         boolean success = false;
         try {
@@ -448,6 +463,12 @@ public class ComputerUtil {
     }
 
     public static final boolean playNoStack(final Player ai, SpellAbility sa, final Game game, final boolean effect) {
+        if (!effect) {
+            AlternativeCostCastProcessor.process(sa, ai);
+            if (!sa.isCopied() && AlternativeCostVariantBuilder.isDerivedVariant(sa) && !sa.canPlay()) {
+                return false;
+            }
+        }
         // TODO: We should really restrict what doesn't use the Stack
         if (!ComputerUtilCost.canPayCost(sa, ai, effect)) {
             return false;

@@ -8,11 +8,11 @@ import forge.game.Game;
 import forge.game.GameType;
 import forge.game.ability.AbilityUtils;
 import forge.game.card.*;
-import forge.game.cost.Cost;
 import forge.game.keyword.Keyword;
 import forge.game.player.Player;
 import forge.game.player.PlayerActionConfirmMode;
 import forge.game.spellability.Spell;
+import forge.game.spellability.PlayEffectCostHelper;
 import forge.game.spellability.FocusHelper;
 import forge.game.spellability.SpellAbility;
 import forge.game.spellability.SpellAbilityPredicates;
@@ -189,8 +189,8 @@ public class PlayAi extends SpellAbilityAi {
         List<Card> tgtCards = CardLists.filter(options, c -> {
             // TODO needs to be aligned for MDFC along with getAbilityToPlay so the knowledge
             // of which spell was the reason for the choice can be used there
-            for (SpellAbility s : AbilityUtils.getSpellsFromPlayEffect(c, ai, state, false, validSA,
-                    FocusHelper.isFocusedCastFromEffect(sa, c))) {
+            for (SpellAbility s : AbilityUtils.getSpellsFromPlayEffect(c, ai, state, !sa.hasParam("WithoutManaCost") && !sa.hasParam("PlayCost"), validSA,
+                    FocusHelper.isFocusedCastFromEffect(sa, c), false)) {
                 if (s.isLandAbility()) {
                     // might want to run some checks here but it's rare anyway
                     return true;
@@ -201,49 +201,40 @@ public class PlayAi extends SpellAbilityAi {
                     if (spell.getPayCosts().getTotalMana().getCMC() > cmcLimit)
                         continue;
                 }
-                if (sa.hasParam("WithoutManaCost")) {
-                    // Try to avoid casting instants and sorceries with X in their cost, since X will be assumed to be 0.
-                    if (!(spell instanceof SpellPermanent)) {
-                        if (spell.costHasManaX()) {
+                if (sa.hasParam("WithoutManaCost") && !(spell instanceof SpellPermanent) && spell.costHasManaX()) {
+                    continue;
+                }
+                for (SpellAbility option : PlayEffectCostHelper.prepareVariants(spell, sa)) {
+                    spell = (Spell) option;
+                    final boolean alternative = spell.getAlternativeCost() != null;
+                    if (sa.isKeyword(Keyword.MADNESS) && !spell.usesTargeting()) {
+                        // The card is already in exile and goes to the graveyard if it is not cast: the usual "is this a
+                        // good moment" heuristics have nothing left to decide, only whether the madness cost can be paid
+                        if (ComputerUtilCost.canPayCost(spell, ai, false)) {
+                            return true;
+                        }
+                        continue;
+                    }
+                    // A suspended burn or removal spell is free and stays in exile for good if it is not cast now (Rift Bolt
+                    // with only Shalai or Crystal Barricade to aim at): any legal target is better than none, so it is cast
+                    // as if it were mandatory. After the final TIME counter is removed, hasSuspend() is false;
+                    // the printed Suspend keyword remains, so detect the ready-to-cast card from its state instead
+                    // of depending on which wrapper/root ability retained the CounterRemoved trigger.
+                    final boolean lastSuspendCounterRemoved = c == sa.getHostCard() && c.isInZone(ZoneType.Exile)
+                            && c.hasKeyword(Keyword.SUSPEND)
+                            && c.getCounters(forge.game.card.CounterEnumType.TIME) == 0;
+                    final boolean lostIfNotCast = c.isInZone(ZoneType.Exile) && (c.hasSuspend() || lastSuspendCounterRemoved)
+                            && (spell.getApi() == ApiType.DealDamage || spell.getApi() == ApiType.Destroy);
+                    if (AiPlayDecision.WillPlay == ((PlayerControllerAi)ai.getController()).getAi().canPlayFromEffectAI(spell, lostIfNotCast || !(isOptional || sa.hasParam("Optional")), !alternative)) {
+                        // Before accepting, see if the spell has a valid number of targets (it should at this point).
+                        // Proceeding past this point if the spell is not correctly targeted will result
+                        // in "Failed to add to stack" error and the card disappearing from the game completely.
+                        if (!spell.isTargetNumberValid() || !ComputerUtilCost.canPayCost(spell, ai, !alternative)) {
+                            // if we won't be able to pay the cost, don't choose the card
                             continue;
                         }
+                        return true;
                     }
-
-                    spell = (Spell) spell.copyWithNoManaCost();
-                } else if (sa.hasParam("PlayCost")) {
-                    Cost abCost;
-                    if ("ManaCost".equals(sa.getParam("PlayCost"))) {
-                        abCost = new Cost(c.getManaCost(), false);
-                    } else {
-                        abCost = new Cost(sa.getParam("PlayCost"), false);
-                    }
-
-                    spell = (Spell) spell.copyWithManaCostReplaced(spell.getActivatingPlayer(), abCost);
-                }
-                if (sa.isKeyword(Keyword.MADNESS) && !spell.usesTargeting()) {
-                    // The card is already in exile and goes to the graveyard if it is not cast: the usual "is this a
-                    // good moment" heuristics have nothing left to decide, only whether the madness cost can be paid
-                    return ComputerUtilCost.canPayCost(spell, ai, true);
-                }
-                // A suspended burn or removal spell is free and stays in exile for good if it is not cast now (Rift Bolt
-                // with only Shalai or Crystal Barricade to aim at): any legal target is better than none, so it is cast
-                // as if it were mandatory. After the final TIME counter is removed, hasSuspend() is false;
-                // the printed Suspend keyword remains, so detect the ready-to-cast card from its state instead
-                // of depending on which wrapper/root ability retained the CounterRemoved trigger.
-                final boolean lastSuspendCounterRemoved = c == sa.getHostCard() && c.isInZone(ZoneType.Exile)
-                        && c.hasKeyword(Keyword.SUSPEND)
-                        && c.getCounters(forge.game.card.CounterEnumType.TIME) == 0;
-                final boolean lostIfNotCast = c.isInZone(ZoneType.Exile) && (c.hasSuspend() || lastSuspendCounterRemoved)
-                        && (spell.getApi() == ApiType.DealDamage || spell.getApi() == ApiType.Destroy);
-                if (AiPlayDecision.WillPlay == ((PlayerControllerAi)ai.getController()).getAi().canPlayFromEffectAI(spell, lostIfNotCast || !(isOptional || sa.hasParam("Optional")), true)) {
-                    // Before accepting, see if the spell has a valid number of targets (it should at this point).
-                    // Proceeding past this point if the spell is not correctly targeted will result
-                    // in "Failed to add to stack" error and the card disappearing from the game completely.
-                    if (!spell.isTargetNumberValid() || !ComputerUtilCost.canPayCost(spell, ai, true)) {
-                        // if we won't be able to pay the cost, don't choose the card
-                        return false;
-                    }
-                    return true;
                 }
             }
             return false;

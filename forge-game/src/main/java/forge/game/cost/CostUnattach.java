@@ -114,4 +114,13 @@ public class CostUnattach extends CostPartWithList {
         return visitor.visit(this);
     }
 
+
+    protected CostUnattach(final CostUnattach source) {
+        super(source);
+    }
+
+    @Override
+    protected CostUnattach copyDefinition() {
+        return new CostUnattach(this);
+    }
 }

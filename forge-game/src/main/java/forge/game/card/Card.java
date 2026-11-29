@@ -7856,7 +7856,7 @@ public class Card extends GameEntity implements Comparable<Card>, IHasSVars, ITr
         CardState oState = getOriginalState(CardStateName.Original);
         final List<SpellAbility> abilities = Lists.newArrayList();
         Consumer<SpellAbility> consumer = sa -> {
-            abilities.add(sa);
+            abilities.addAll(AlternativeCostVariantBuilder.expandAlternativeCosts(sa, player));
             //add alternative costs as additional spell abilities
             List<SpellAbility> altCost = GameActionUtil.getAlternativeCosts(sa, player, false);
             abilities.addAll(altCost);

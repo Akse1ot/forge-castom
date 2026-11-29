@@ -1,7 +1,5 @@
 package forge.game.ability.effects;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,6 +17,7 @@ import forge.game.spellability.SpellAbility;
 import forge.game.trigger.Trigger;
 import forge.game.zone.ZoneType;
 import forge.item.PaperCard;
+import forge.model.FModel;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -31,8 +30,15 @@ public class TriggerSagaChaptersTest extends AITest {
     }
 
     private Card annaliese(final Player p) throws Exception {
-        return scripted(p, Files.readAllLines(Path.of(
-                "../forge-gui/res/cardsfolder/custom cards/a/annaliese_creator_of_the_trinity.txt")));
+        final String name = "Annaliese, Creator of the Trinity";
+        final PaperCard printing = FModel.getMagicDb().getCommonCards().getCard(name, "TWDS");
+        Assert.assertNotNull(printing, "The TWDS Annaliese script must be loaded");
+        Assert.assertEquals(printing.getName(), name);
+        Assert.assertEquals(printing.getEdition(), "TWDS");
+        final Card card = Card.fromPaperCard(new PaperCard(printing.getRules(), "TEST", CardRarity.Rare), p);
+        card.setGameTimestamp(p.getGame().getNextTimestamp());
+        p.getZone(ZoneType.Battlefield).add(card);
+        return card;
     }
 
     private Card saga(final Player p, final String name, final String chapters, final String... extra) {

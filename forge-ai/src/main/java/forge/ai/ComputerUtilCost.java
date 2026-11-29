@@ -25,6 +25,7 @@ import forge.game.keyword.Keyword;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.spellability.Spell;
+import forge.game.spellability.AlternativeCostCastProcessor;
 import forge.game.spellability.SpellAbility;
 import forge.game.spellability.TargetChoices;
 import forge.game.zone.ZoneType;
@@ -599,6 +600,13 @@ public class ComputerUtilCost {
         return canPayCost(sa.getPayCosts(), sa, payer, effect);
     }
     public static boolean canPayCost(final Cost cost, final SpellAbility sa, final Player payer, final boolean effect) {
+        // Explicit partial/other costs (for example ward) are not the spell's casting cost.
+        if (cost == sa.getPayCosts()) {
+            final SpellAbility prepared = AlternativeCostCastProcessor.prepareCopy(sa, payer);
+            if (prepared != sa) {
+                return canPayCost(prepared.getPayCosts(), prepared, payer, effect);
+            }
+        }
         if (sa.getActivatingPlayer() == null) {
             sa.setActivatingPlayer(payer); // complaints on NPE had came before this line was added.
         }

@@ -409,6 +409,12 @@ Parameters:
 - `Optional$ True` - playing is optional
 - `RememberPlayed$ True` - remember the card played
 - `PlayCost$ {AbilityCost}`
+- `PlayCost$ ManaCost | PlayBaseReduceCost$ {Amount}` - form the chosen spell face's initial alternative
+  mana cost by subtracting generic mana, clamped at zero, before variants, post rules and additional
+  costs. Amount is a nonnegative integer or an amount expression evaluated on the Play permission.
+  X and all nongeneric symbols remain unchanged; a missing mana cost remains unpayable.
+  This parameter applies only with `PlayCost$ ManaCost`. Unlike `PlayReduceCost`, unused reduction
+  cannot pay for kicker, a later cost increase, chosen X or the generic payment of a two-brid hybrid symbol.
 - `WithoutManaCost$ True` - The card can be cast without its normal mana cost
 - `Controller$ {Defined}` (Default: You) - controller of the ability
 - `CopyCard$ True` - if the spell is cast from a card copy

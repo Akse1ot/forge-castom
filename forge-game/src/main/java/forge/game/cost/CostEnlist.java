@@ -111,4 +111,13 @@ public class CostEnlist extends CostPartWithTrigger {
         return CardLists.filter(active.getCreaturesInPlay(), c -> c.canTap() && !c.isSick() && !c.isAttacking());
     }
 
+
+    protected CostEnlist(final CostEnlist source) {
+        super(source);
+    }
+
+    @Override
+    protected CostEnlist copyDefinition() {
+        return new CostEnlist(this);
+    }
 }

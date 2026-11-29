@@ -10,10 +10,24 @@ import forge.game.staticability.StaticAbility;
 import forge.game.zone.ZoneType;
 
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 public final class AlternativeCostVariantBuilder {
 
     private AlternativeCostVariantBuilder() {
+    }
+
+    public static List<SpellAbility> expandAlternativeCosts(final SpellAbility candidate, final Player activator) {
+        // A candidate already selected from a prepared pool must not reopen that pool during casting.
+        if (candidate.hasParam(AlternativeCostRuleUtil.MARK_VARIANTS_EXPANDED)) {
+            return Lists.newArrayList(candidate);
+        }
+        return expandAlternativeCosts(Lists.newArrayList(candidate), candidate.getHostCard(), activator);
+    }
+
+    public static boolean isDerivedVariant(final SpellAbility candidate) {
+        return candidate != null && candidate.hasParam(AlternativeCostRuleUtil.MARK_DERIVED_VARIANT);
     }
 
     public static List<SpellAbility> expandAlternativeCosts(final List<SpellAbility> candidates,
@@ -23,14 +37,39 @@ public final class AlternativeCostVariantBuilder {
             return candidates;
         }
 
-        final List<SpellAbility> result = Lists.newArrayList(candidates);
-        final List<SpellAbility> snapshot = Lists.newArrayList(candidates);
+        final Set<String> representedPools = new HashSet<>();
+        for (final SpellAbility candidate : candidates) {
+            if (isDerivedVariant(candidate)) {
+                representedPools.add(candidate.getParam(AlternativeCostRuleUtil.MARK_VARIANTS_EXPANDED));
+            }
+        }
+        final List<SpellAbility> result = Lists.newArrayListWithCapacity(candidates.size());
+        for (final SpellAbility candidate : candidates) {
+            // Post processing belongs to the returned choices, not to the caller's input abilities.
+            final SpellAbility prepared = AlternativeCostRuleUtil.isAltSpell(candidate) && !candidate.isCopied()
+                    && !candidate.hasParam(AlternativeCostRuleUtil.MARK_VARIANTS_EXPANDED)
+                    ? candidate.copy(candidate.getHostCard(), activator, false, true)
+                    : candidate;
+            if (AlternativeCostRuleUtil.isAltSpell(prepared) && !prepared.isCopied()
+                    && !prepared.hasParam(AlternativeCostRuleUtil.MARK_VARIANTS_EXPANDED)) {
+                AlternativeCostRuleUtil.putPersistentParam(prepared,
+                        AlternativeCostRuleUtil.MARK_VARIANTS_EXPANDED, Integer.toString(prepared.getId()));
+            }
+            // process() leaves prepared inputs unchanged, so detach their working cost here.
+            if (prepared != candidate && prepared.hasParam(AlternativeCostRuleUtil.MARK_POST_PROCESSED)
+                    && prepared.getPayCosts() != null) {
+                prepared.setPayCosts(prepared.getPayCosts().copyForDefinition());
+            }
+            result.add(prepared);
+        }
+        final List<SpellAbility> snapshot = Lists.newArrayList(result);
 
         for (final SpellAbility candidate : snapshot) {
-            if (!AlternativeCostRuleUtil.isAltSpell(candidate)) {
+            if (!AlternativeCostRuleUtil.isAltSpell(candidate) || candidate.isCopied()) {
                 continue;
             }
-            if (candidate.hasParam(AlternativeCostRuleUtil.MARK_DERIVED_VARIANT)) {
+            if (candidate.hasParam(AlternativeCostRuleUtil.MARK_DERIVED_VARIANT)
+                    || representedPools.contains(candidate.getParam(AlternativeCostRuleUtil.MARK_VARIANTS_EXPANDED))) {
                 continue;
             }
 
@@ -39,6 +78,9 @@ public final class AlternativeCostVariantBuilder {
         }
 
         for (int i = 0; i < result.size(); i++) {
+            if (!AlternativeCostRuleUtil.isAltSpell(result.get(i)) || result.get(i).isCopied()) {
+                continue;
+            }
             result.set(
                     i,
                     AlternativeCostCastProcessor.process(result.get(i))
@@ -195,10 +237,17 @@ public final class AlternativeCostVariantBuilder {
             return null;
         }
 
-        final SpellAbility derived = candidate.copy(activator);
+        final SpellAbility derived = candidate.copy(candidate.getHostCard(), activator, false, true);
         if (derived == null || derived.getPayCosts() == null) {
             return null;
         }
+
+        // Replace/append/set cannot be undone by merely clearing the processed marker.
+        final AlternativeCostPostState beforePostRules = candidate.getAlternativeCostPostState();
+        if (candidate.hasParam(AlternativeCostRuleUtil.MARK_POST_PROCESSED) && beforePostRules != null) {
+            beforePostRules.restore(derived);
+        }
+        derived.setAlternativeCostPostState(null);
 
         derived.setActivatingPlayer(activator);
         AlternativeCostRuleUtil.putPersistentParam(

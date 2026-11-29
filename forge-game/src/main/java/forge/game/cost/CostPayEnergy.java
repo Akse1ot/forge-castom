@@ -100,4 +100,11 @@ public class CostPayEnergy extends CostPart {
         return visitor.visit(this);
     }
 
+
+    @Override
+    protected CostPayEnergy copyDefinition() {
+        final CostPayEnergy result = (CostPayEnergy) super.copyDefinition();
+        result.paidAmount = 0;
+        return result;
+    }
 }

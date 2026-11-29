@@ -414,4 +414,16 @@ public class CostExile extends CostPartWithList {
         return Integer.bitCount(colors);
     }
 
+
+    protected CostExile(final CostExile source) {
+        super(source);
+        from.addAll(source.from);
+        zoneRestriction = source.zoneRestriction;
+        exileTag = source.exileTag;
+    }
+
+    @Override
+    protected CostExile copyDefinition() {
+        return new CostExile(this);
+    }
 }

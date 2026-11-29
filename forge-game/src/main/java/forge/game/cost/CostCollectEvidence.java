@@ -78,4 +78,13 @@ public class CostCollectEvidence extends CostPartWithList {
         game.getTriggerHandler().runTrigger(TriggerType.CollectEvidence, AbilityKey.mapFromPlayer(payer), false);
         return moved;
     }
+
+    protected CostCollectEvidence(final CostCollectEvidence source) {
+        super(source);
+    }
+
+    @Override
+    protected CostCollectEvidence copyDefinition() {
+        return new CostCollectEvidence(this);
+    }
 }

@@ -1499,6 +1499,9 @@ public class CardFactoryUtil {
             final String manacost = k[1];
 
             StringBuilder desc = new StringBuilder("Play Madness");
+            if ("ManaCost".equals(manacost)) {
+                desc.append(" ").append(((KeywordWithCostInterface) inst).getCost().toSimpleString());
+            }
             if (!"ManaCost".equals(manacost)) {
                 desc.append(" ").append(ManaCostParser.parse(manacost));
             }
@@ -1507,6 +1510,7 @@ public class CardFactoryUtil {
             final String trigStr = "Mode$ Exiled | ValidCard$ Card.Self | Secondary$ True | TriggerDescription$ " + desc.toString();
 
             final String playMadnessStr = "DB$ Play | Defined$ Self | ValidSA$ Spell | PlayCost$ " + manacost +
+                    ("ManaCost".equals(manacost) && k.length > 2 ? " | PlayBaseReduceCost$ " + k[2] : "") +
                     " | ConditionDefined$ Self | ConditionPresent$ Card.StrictlySelf+inZoneExile" +
                     " | Optional$ True | RememberPlayed$ True";
 
@@ -2516,6 +2520,9 @@ public class CardFactoryUtil {
             final String manacost = k[1];
 
             StringBuilder desc = new StringBuilder("Madness");
+            if ("ManaCost".equals(manacost)) {
+                desc.append(" ").append(((KeywordWithCostInterface) inst).getCost().toSimpleString());
+            }
             if (!"ManaCost".equals(manacost)) {
                 desc.append(" ").append(ManaCostParser.parse(manacost));
             }

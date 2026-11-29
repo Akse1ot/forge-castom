@@ -130,4 +130,14 @@ public class CostUntapType extends CostPartWithList {
     public <T> T accept(ICostVisitor<T> visitor) {
         return visitor.visit(this);
     }
+
+    protected CostUntapType(final CostUntapType source) {
+        super(source);
+        canUntapSource = source.canUntapSource;
+    }
+
+    @Override
+    protected CostUntapType copyDefinition() {
+        return new CostUntapType(this);
+    }
 }

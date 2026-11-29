@@ -135,4 +135,13 @@ public class CostTraverse extends CostPartWithList {
     public <T> T accept(final ICostVisitor<T> visitor) {
         return visitor.visit(this);
     }
+
+    protected CostTraverse(final CostTraverse source) {
+        super(source);
+    }
+
+    @Override
+    protected CostTraverse copyDefinition() {
+        return new CostTraverse(this);
+    }
 }

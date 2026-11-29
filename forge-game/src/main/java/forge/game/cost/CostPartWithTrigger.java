@@ -45,4 +45,9 @@ public abstract class CostPartWithTrigger extends CostPartWithList {
         }
     }
     
+
+    /** A fresh payment builds its own trigger when required. */
+    protected CostPartWithTrigger(final CostPartWithTrigger source) {
+        super(source);
+    }
 }

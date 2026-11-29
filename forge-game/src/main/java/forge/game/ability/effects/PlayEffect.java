@@ -10,7 +10,6 @@ import forge.card.CardStateName;
 import forge.card.GamePieceType;
 import forge.item.PaperCardPredicates;
 import forge.util.*;
-import org.apache.commons.lang3.StringUtils;
 
 import forge.StaticData;
 import forge.card.CardRulesPredicates;
@@ -24,7 +23,6 @@ import forge.game.card.CardCollection;
 import forge.game.card.CardCollectionView;
 import forge.game.card.CardFactoryUtil;
 import forge.game.card.CardZoneTable;
-import forge.game.cost.Cost;
 import forge.game.cost.CostDiscard;
 import forge.game.cost.CostPart;
 import forge.game.cost.CostReveal;
@@ -34,7 +32,7 @@ import forge.game.player.Player;
 import forge.game.replacement.ReplacementEffect;
 import forge.game.replacement.ReplacementHandler;
 import forge.game.replacement.ReplacementLayer;
-import forge.game.spellability.AlternativeCost;
+import forge.game.spellability.PlayEffectCostHelper;
 
 import forge.game.spellability.SpellAbility;
 import forge.game.spellability.SpellAbilityPredicates;
@@ -320,10 +318,11 @@ public class PlayEffect extends SpellAbilityEffect {
                     && tgtCard.hasKeyword(Keyword.FOCUS);
 
             SpellAbility tgtSA;
+            final Map<SpellAbility, Integer> originalManaCosts = new IdentityHashMap<>();
 
             {
                 List<SpellAbility> sas = AbilityUtils.getSpellsFromPlayEffect(tgtCard, controller, state, !altCost,
-                        validSA, FocusHelper.isFocusedCastFromEffect(sa, tgtCard));
+                        validSA, FocusHelper.isFocusedCastFromEffect(sa, tgtCard), false);
 
                 if (explicitState && TargetEitherFaceUtil.isEnabled(sa)) {
                     final CardStateName spellState = state;
@@ -343,14 +342,36 @@ public class PlayEffect extends SpellAbilityEffect {
                     }
                 }
 
+                if (sa.hasParam("CastFaceDown")) {
+                    // For Illusionary Mask, establish the actual spell before applying the effect's free cost.
+                    final SpellAbility faceDown = CardFactoryUtil.abilityCastFaceDown(tgtCard.getCurrentState(), false, "Morph");
+                    faceDown.setActivatingPlayer(controller);
+                    faceDown.setCastFromPlayEffect(true);
+                    sas = List.of(faceDown);
+                }
+
+                final List<SpellAbility> prepared = new ArrayList<>();
+                for (SpellAbility candidate : sas) {
+                    if (altCost && candidate.costHasManaX() && candidate.getPayCosts().getCostMana().getXMin() > 0) {
+                        continue;
+                    }
+                    if (!altCost && candidate.isSpell() && candidate.getPayCosts().hasManaCost()
+                            && candidate.getPayCosts().getCostMana().getMana().isNoCost()) {
+                        continue;
+                    }
+                    for (SpellAbility option : PlayEffectCostHelper.prepareVariants(candidate, sa)) {
+                        prepared.add(option);
+                        originalManaCosts.put(option, candidate.getPayCosts().getTotalMana().getCMC());
+                    }
+                }
+                sas = prepared;
+
                 if (sas.isEmpty()) {
                     continue;
                 }
 
                 if (sa.hasParam("CastFaceDown")) {
-                    // For Illusionary Mask effect
-                    tgtSA = CardFactoryUtil.abilityCastFaceDown(tgtCard.getCurrentState(), false, "Morph");
-                    tgtSA.setCastFromPlayEffect(true);
+                    tgtSA = sas.get(0);
                 } else {
                     tgtSA = controller.getController().getAbilityToPlay(tgtCard, sas);
                 }
@@ -392,35 +413,7 @@ public class PlayEffect extends SpellAbilityEffect {
                 continue;
             }
 
-            final int tgtCMC = tgtSA.getPayCosts().getTotalMana().getCMC();
-
-            // illegal action, cancel early
-            if (altCost && tgtSA.costHasManaX() && tgtSA.getPayCosts().getCostMana().getXMin() > 0) {
-                continue;
-            }
-
-            if (sa.hasParam("WithoutManaCost")) {
-                tgtSA = tgtSA.copyWithNoManaCost();
-            } else if (sa.hasParam("PlayCost")) {
-                Cost abCost;
-                String cost = sa.getParam("PlayCost");
-                if (altCostManaCost) {
-                    abCost = new Cost(tgtSA.getCardState().getManaCost(), false);
-                } else if (cost.equals("SuspendCost")) {
-                    abCost = IterableUtil.find(tgtCard.getNonManaAbilities(), s -> s.isKeyword(Keyword.SUSPEND)).getPayCosts();
-                } else {
-                    if (cost.contains("ConvertedManaCost")) {
-                        final String costcmc = Integer.toString(tgtCard.getCMC());
-                        cost = cost.replace("ConvertedManaCost", costcmc);
-                    }
-                    abCost = new Cost(cost, false);
-                }
-
-                tgtSA = tgtSA.copyWithManaCostReplaced(tgtSA.getActivatingPlayer(), abCost);
-            } else if (tgtSA.getPayCosts().hasManaCost() && tgtSA.getPayCosts().getCostMana().getMana().isNoCost()) {
-                // unpayable
-                continue;
-            }
+            final int tgtCMC = originalManaCosts.getOrDefault(tgtSA, tgtSA.getPayCosts().getTotalMana().getCMC());
 
             if (!optional) {
                 // 118.8c
@@ -437,42 +430,12 @@ public class PlayEffect extends SpellAbilityEffect {
                 }
             }
 
-            if (sa.hasParam("PlayReduceCost")) {
-                // for Kefnet only can reduce colorless cost
-                String reduce = sa.getParam("PlayReduceCost");
-                tgtSA.putParam("ReduceCost", reduce);
-                if (!StringUtils.isNumeric(reduce)) {
-                    tgtSA.setSVar(reduce, sa.getSVar(reduce));
-                }
-            }
-            if (sa.hasParam("PlayRaiseCost")) {
-                String raise = sa.getParam("PlayRaiseCost");
-                tgtSA.putParam("RaiseCost", raise);
-            }
-
-            if (sa.isKeyword(Keyword.MADNESS)) {
-                tgtSA.setAlternativeCost(AlternativeCost.Madness);
-            }
-
             if (sa.hasParam("Focus") || focusIfHasFocus) {
-                tgtSA.setFocused(true);
                 tgtSA.getHostCard().setFocused(false);
-            }
-
-            if (sa.hasParam("CastTransformed")) {
-                tgtSA.putParam("CastTransformed", "True");
-            }
-
-            if (sa.hasParam("ManaConversion")) {
-                tgtSA.putParam("ManaConversion", sa.getParam("ManaConversion"));
             }
 
             if (tgtSA.usesTargeting() && !optional) {
                 tgtSA.getTargetRestrictions().setMandatory(true);
-            }
-
-            if (sa.hasParam("Named")) {
-                tgtSA.setName(sa.getName());
             }
 
             // can't be done later

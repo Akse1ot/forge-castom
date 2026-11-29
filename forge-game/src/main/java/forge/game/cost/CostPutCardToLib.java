@@ -173,4 +173,16 @@ public class CostPutCardToLib extends CostPartWithList {
     public <T> T accept(ICostVisitor<T> visitor) {
         return visitor.visit(this);
     }
+
+    protected CostPutCardToLib(final CostPutCardToLib source) {
+        super(source);
+        from = source.from;
+        sameZone = source.sameZone;
+        libPosition = source.libPosition;
+    }
+
+    @Override
+    protected CostPutCardToLib copyDefinition() {
+        return new CostPutCardToLib(this);
+    }
 }

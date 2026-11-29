@@ -20,7 +20,6 @@ import forge.game.cost.CostSacrifice;
 import forge.game.keyword.KeywordInterface;
 import forge.game.keyword.KeywordWithCost;
 import forge.game.keyword.Keyword;
-import forge.game.mana.ManaCostBeingPaid;
 import forge.game.phase.PhaseHandler;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
@@ -1716,19 +1715,22 @@ public final class ComboPlan {
 
     /** The mana value of the madness cost of the card, or -1 when it has none the AI can read. */
     static int madnessCost(final Card c) {
+        int cheapest = Integer.MAX_VALUE;
         try {
             for (final KeywordInterface ki : c.getKeywords(Keyword.MADNESS)) {
                 if (ki instanceof KeywordWithCost) {
                     final forge.game.cost.Cost cost = ((KeywordWithCost) ki).getCost();
                     if (cost != null) {
-                        return cost.getTotalMana().getCMC();
+                        if (!cost.getTotalMana().isNoCost()) {
+                            cheapest = Math.min(cheapest, cost.getTotalMana().getCMC());
+                        }
                     }
                 }
             }
         } catch (final RuntimeException e) {
             // an unreadable cost: no opinion
         }
-        return -1;
+        return cheapest == Integer.MAX_VALUE ? -1 : cheapest;
     }
 
     /** A card that throws away another card of its controller: an outlet that turns on madness (and fuels an atog). */
@@ -1845,63 +1847,9 @@ public final class ComboPlan {
         return c.isCreature() ? ComputerUtilCard.evaluateCreature(c) : 100 + 20 * c.getCMC();
     }
 
-    private static ManaCost madnessMana(final Card c) {
-        try {
-            for (final KeywordInterface ki : c.getKeywords(Keyword.MADNESS)) {
-                if (ki instanceof KeywordWithCost) {
-                    final forge.game.cost.Cost cost = ((KeywordWithCost) ki).getCost();
-                    if (cost != null) {
-                        return cost.getTotalMana();
-                    }
-                }
-            }
-        } catch (final RuntimeException e) {
-            // unreadable: no opinion
-        }
-        return null;
-    }
-
     /** The madness cost alone can be paid with the untapped sources, colours included. */
     private static boolean canCastForMadness(final Player ai, final Card c) {
-        final ManaCost m = madnessMana(c);
-        if (m == null) {
-            return false;
-        }
-        final SpellAbility sa = c.getFirstSpellAbility();
-        if (sa == null) {
-            return false;
-        }
-        sa.setActivatingPlayer(ai);
-        if (!madnessHasLegalTarget(sa)) {
-            return false;
-        }
-        if (m.isZero()) {
-            return true;
-        }
-        return forge.ai.ComputerUtilMana.canPayManaCost(new ManaCostBeingPaid(m), sa, ai, false);
-    }
-
-    /**
-     * A madness card that needs a target (a counterspell with nothing to counter, removal with nothing to hit) is
-     * exiled and then put into the graveyard when the madness trigger resolves: the cast is impossible, so it must
-     * never be thrown away for madness. Only asks; no target is chosen or left behind.
-     */
-    private static boolean madnessHasLegalTarget(final SpellAbility sa) {
-        try {
-            if (!sa.usesTargeting()) {
-                return true;
-            }
-            final forge.game.spellability.TargetRestrictions tr = sa.getTargetRestrictions();
-            if (tr == null) {
-                return true;
-            }
-            if (tr.getZone().contains(ZoneType.Stack)) {
-                return tr.getNumCandidates(sa) > 0; // hasCandidates says yes to every stack target
-            }
-            return tr.hasCandidates(sa);
-        } catch (final RuntimeException e) {
-            return true; // cannot tell: the old behaviour
-        }
+        return forge.ai.MadnessAi.bestPlayable(ai, c, null) != null;
     }
 
     private static boolean isInstantSpeed(final SpellAbility sa) {
@@ -1948,20 +1896,8 @@ public final class ComboPlan {
         final ManaCost outletMana = outlet.getPayCosts() == null ? ManaCost.NO_COST : outlet.getPayCosts().getTotalMana();
         outlet.setActivatingPlayer(ai);
         for (final Card c : ai.getCardsIn(ZoneType.Hand)) {
-            final ManaCost m = c == outlet.getHostCard() || !c.hasKeyword(Keyword.MADNESS) ? null : madnessMana(c);
-            if (m == null) {
-                continue;
-            }
-            final SpellAbility cast = c.getFirstSpellAbility();
-            if (cast != null) {
-                cast.setActivatingPlayer(ai);
-                if (!madnessHasLegalTarget(cast)) {
-                    continue; // nothing to aim it at: the card would only be lost
-                }
-            }
-            final ManaCostBeingPaid total = new ManaCostBeingPaid(outletMana);
-            total.addManaCost(m);
-            if (forge.ai.ComputerUtilMana.canPayManaCost(total, outlet, ai, false)) {
+            if (c != outlet.getHostCard() && c.hasKeyword(Keyword.MADNESS)
+                    && forge.ai.MadnessAi.bestPlayable(ai, c, outletMana) != null) {
                 out.add(c);
             }
         }

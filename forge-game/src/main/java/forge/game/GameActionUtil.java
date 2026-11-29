@@ -87,6 +87,11 @@ public final class GameActionUtil {
      *         the provided {@link SpellAbility}.
      */
     public static List<SpellAbility> getAlternativeCosts(final SpellAbility sa, final Player activator, boolean altCostOnly) {
+        return getAlternativeCosts(sa, activator, altCostOnly, true);
+    }
+
+    public static List<SpellAbility> getAlternativeCosts(final SpellAbility sa, final Player activator,
+                                                       boolean altCostOnly, boolean expandVariants) {
         final List<SpellAbility> alternatives = Lists.newArrayList();
 
         Card source = sa.getHostCard();
@@ -305,6 +310,9 @@ public final class GameActionUtil {
             alternatives.addAll(StaticAbilityAlternativeCost.alternativeCosts(sa, source, activator));
         }
 
+        if (!expandVariants) {
+            return alternatives;
+        }
         return CostPartVariantBuilder.expand(
                 AlternativeCostVariantBuilder.expandAlternativeCosts(
                         alternatives,

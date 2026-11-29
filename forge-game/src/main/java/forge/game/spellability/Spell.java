@@ -74,6 +74,11 @@ public abstract class Spell extends SpellAbility implements java.io.Serializable
     }
 
     public Card canPlayFromHost() {
+        return canPlayFromHost(true);
+    }
+
+    /** Effect candidates may still need their permitted cost and framework variants before checking resources. */
+    public Card canPlayFromHost(final boolean checkCost) {
         Card card = this.getHostCard();
         if (!FocusHelper.matchesCastCondition(this)) {
             return null;
@@ -113,7 +118,7 @@ public abstract class Spell extends SpellAbility implements java.io.Serializable
             return null;
         }
 
-        if (!activator.getController().isFullControl(FullControlFlag.AllowPaymentStartWithMissingResources) &&
+        if (checkCost && !activator.getController().isFullControl(FullControlFlag.AllowPaymentStartWithMissingResources) &&
                 !CostPayment.canPayAdditionalCosts(this.getPayCosts(), this, false)) {
             return null;
         }

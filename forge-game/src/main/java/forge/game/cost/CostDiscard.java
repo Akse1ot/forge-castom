@@ -249,4 +249,13 @@ public class CostDiscard extends CostPartWithList {
             payer.getGame().getTriggerHandler().runTrigger(TriggerType.DiscardedAll, runParams, false);
         }
     }
+
+    protected CostDiscard(final CostDiscard source) {
+        super(source);
+    }
+
+    @Override
+    protected CostDiscard copyDefinition() {
+        return new CostDiscard(this);
+    }
 }

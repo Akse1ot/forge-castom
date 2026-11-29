@@ -129,6 +129,14 @@ public class PlayerControllerAi extends PlayerController {
         if (abilities.isEmpty()) {
             return null;
         }
+        if (abilities.stream().anyMatch(AlternativeCostVariantBuilder::isDerivedVariant)) {
+            return abilities.stream().filter(FocusHelper::matchesCastCondition)
+                    .filter(SpellAbility::canPlay)
+                    .filter(s -> ComputerUtilCost.canPayCost(s, player, false))
+                    .min(Comparator.comparingInt(s -> ComputerUtilMana.calculateManaCost(
+                            s.getPayCosts(), s, player, true, 0, false).getConvertedManaCost()))
+                    .orElse(null);
+        }
         return abilities.stream().filter(FocusHelper::matchesCastCondition).findFirst().orElse(null);
     }
 
@@ -1679,6 +1687,7 @@ public class PlayerControllerAi extends PlayerController {
 
     @Override
     public boolean playSaFromPlayEffect(SpellAbility tgtSA) {
+        AlternativeCostCastProcessor.process(tgtSA, player);
         boolean optional = !tgtSA.getPayCosts().isMandatory();
         boolean noManaCost = tgtSA.hasParam("WithoutManaCost");
         if (tgtSA instanceof Spell spell) { // Isn't it ALWAYS a spell?

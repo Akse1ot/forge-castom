@@ -223,4 +223,37 @@ public abstract class CostPart implements Comparable<CostPart>, Cloneable, Seria
     public int compareTo(CostPart o) {
         return this.paymentOrder() - o.paymentOrder();
     }
+
+    /** Copies original and current definition strings, without a payment trigger. */
+    protected CostPart(final CostPart source) {
+        originalAmount = source.originalAmount;
+        amount = source.amount;
+        originalType = source.originalType;
+        originalTypeDescription = source.originalTypeDescription;
+        type = source.type;
+        typeDescription = source.typeDescription;
+    }
+
+    /**
+     * Creates an independent definition with fresh payment state. This is not a copy
+     * of an in-progress payment or a replacement for {@link #copy()}.
+     * Subclasses owning mutable data must implement {@link #copyDefinition()}.
+     */
+    public final CostPart copyForDefinition() {
+        final CostPart result = copyDefinition();
+        if (result == null || result == this || result.getClass() != getClass()) {
+            throw new IllegalStateException("Definition copy must preserve concrete subtype: " + getClass().getName());
+        }
+        result.payingTrigSA = null;
+        return result;
+    }
+
+    /** Scalar/value-only parts can retain their fields; mutable owners override this hook. */
+    protected CostPart copyDefinition() {
+        try {
+            return (CostPart) clone();
+        } catch (final CloneNotSupportedException e) {
+            throw new AssertionError(e);
+        }
+    }
 }

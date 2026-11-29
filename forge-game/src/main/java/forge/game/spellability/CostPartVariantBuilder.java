@@ -74,7 +74,7 @@ public final class CostPartVariantBuilder {
 
             final List<Variant> variants = new ArrayList<>();
 
-            final SpellAbility base = candidate.copy(player);
+            final SpellAbility base = copyCandidate(candidate, player);
             clearReplacement(base, "Traverse");
             markPrepared(base);
             appendDescription(base, "Traverse");
@@ -94,7 +94,7 @@ public final class CostPartVariantBuilder {
                     continue;
                 }
 
-                final SpellAbility derived = candidate.copy(player);
+                final SpellAbility derived = copyCandidate(candidate, player);
 
                 setReplacement(
                         derived,
@@ -154,6 +154,14 @@ public final class CostPartVariantBuilder {
             }
         }
 
+        return result;
+    }
+
+    private static SpellAbility copyCandidate(final SpellAbility candidate, final Player player) {
+        final SpellAbility result = candidate.copy(player);
+        if (AlternativeCostRuleUtil.isAltSpell(candidate) && candidate.getPayCosts() != null) {
+            result.setPayCosts(candidate.getPayCosts().copyForDefinition());
+        }
         return result;
     }
 

@@ -3241,6 +3241,10 @@ public class AbilityUtils implements IHasForgeParams {
         return getSpellsFromPlayEffect(tgtCard, controller, state, withAltCost, validSA, false);
     }
     public static final List<SpellAbility> getSpellsFromPlayEffect(final Card tgtCard, final Player controller, CardStateName state, boolean withAltCost, Predicate<SpellAbility> validSA, boolean focused) {
+        return getSpellsFromPlayEffect(tgtCard, controller, state, withAltCost, validSA, focused, true);
+    }
+
+    public static final List<SpellAbility> getSpellsFromPlayEffect(final Card tgtCard, final Player controller, CardStateName state, boolean withAltCost, Predicate<SpellAbility> validSA, boolean focused, boolean expandVariants) {
         List<SpellAbility> sas = new ArrayList<>();
         List<SpellAbility> list = new ArrayList<>();
         collectSpellsForPlayEffect(list, tgtCard.getState(tgtCard.getCurrentStateName()), controller, withAltCost);
@@ -3277,7 +3281,7 @@ public class AbilityUtils implements IHasForgeParams {
                 newSA.setCastFromPlayEffect(true);
                 newSA.setFocused(focused);
                 // extra timing restrictions still apply
-                Card newHost = newSA.canPlayFromHost();
+                Card newHost = newSA.canPlayFromHost(false);
                 if (newHost != null) {
                     if (validSA != null) {
                         Card oldHost = newSA.getHostCard();
@@ -3290,6 +3294,11 @@ public class AbilityUtils implements IHasForgeParams {
                     sas.add(newSA);
                 }
             }
+        }
+        if (expandVariants) {
+            sas = CostPartVariantBuilder.expand(
+                    AlternativeCostVariantBuilder.expandAlternativeCosts(sas, tgtCard, controller), controller);
+            sas.removeIf(s -> s instanceof Spell spell && spell.canPlayFromHost() == null);
         }
         return sas;
     }
@@ -3308,7 +3317,8 @@ public class AbilityUtils implements IHasForgeParams {
             }
             result.add(sa);
             if (withAltCost) {
-                result.addAll(GameActionUtil.getAlternativeCosts(sa, controller, true));
+                // The effect permission (zone, face and cost) must be established before framework variants.
+                result.addAll(GameActionUtil.getAlternativeCosts(sa, controller, true, false));
             }
         }
     }

@@ -7,6 +7,7 @@ import forge.game.cost.Cost;
 public final class AlternativeCostRuleUtil {
 
     static final String MARK_DERIVED_VARIANT = "DerivedAltCostVariant";
+    static final String MARK_VARIANTS_EXPANDED = "AltCostVariantsExpanded";
     static final String MARK_POST_PROCESSED = "AltCostPostProcessed";
     public static final String PARAM_ADDITIONAL_REDUCE = "AltCostAdditionalReduce";
     public static final String PARAM_ADDITIONAL_RAISE = "AltCostAdditionalRaise";

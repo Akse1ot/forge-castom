@@ -13,6 +13,7 @@ import java.util.Map;
  * Keys for Ability parameter maps.
  */
 public enum AbilityKey {
+    MadnessTrigger("MadnessTrigger"),
     AbilityMana("AbilityMana"),
     Activator("Activator"),
     Affected("Affected"),

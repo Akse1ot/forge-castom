@@ -184,4 +184,14 @@ public class CostReveal extends CostPartWithList {
         if (!revealFrom.get(0).equals(ZoneType.Hand)) { return -1; }
         return 5;
     }
+
+    protected CostReveal(final CostReveal source) {
+        super(source);
+        revealFrom = source.revealFrom == null ? null : new java.util.ArrayList<>(source.revealFrom);
+    }
+
+    @Override
+    protected CostReveal copyDefinition() {
+        return new CostReveal(this);
+    }
 }

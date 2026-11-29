@@ -246,4 +246,17 @@ public class CostRemoveCounter extends CostPart {
         return visitor.visit(this);
     }
 
+
+    protected CostRemoveCounter(final CostRemoveCounter source) {
+        super(source);
+        counter = source.counter;
+        zone = source.zone == null ? null : new java.util.ArrayList<>(source.zone);
+        oneOrMore = source.oneOrMore;
+        sameKind = source.sameKind;
+    }
+
+    @Override
+    protected CostRemoveCounter copyDefinition() {
+        return new CostRemoveCounter(this);
+    }
 }

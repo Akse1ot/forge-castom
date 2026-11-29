@@ -24,4 +24,13 @@ public class CostTeamwork extends CostTapType {
     public CostTeamwork(final String amount) {
         super("Any", "Creature.YouCtrl+withTotalPowerGE" + amount, null, false);
     }
+
+    protected CostTeamwork(final CostTeamwork source) {
+        super(source);
+    }
+
+    @Override
+    protected CostTeamwork copyDefinition() {
+        return new CostTeamwork(this);
+    }
 }

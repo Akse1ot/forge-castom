@@ -1,6 +1,7 @@
 package forge.game.keyword;
 
 import forge.game.cost.Cost;
+import forge.game.spellability.AlternativeCostDefinition;
 
 public class KeywordWithCost extends KeywordInstance<KeywordWithCost> implements KeywordWithCostInterface {
 
@@ -10,6 +11,10 @@ public class KeywordWithCost extends KeywordInstance<KeywordWithCost> implements
     @Override
     public Cost getCost() {
         if ("ManaCost".equals(costString)) {
+            if (getKeyword() == Keyword.MADNESS && getOriginal().split(":").length > 2) {
+                return new Cost(AlternativeCostDefinition.reduceGeneric(getHostCard().getManaCost(),
+                        Integer.parseInt(getOriginal().split(":")[2])), false);
+            }
             return new Cost(this.getHostCard().getManaCost(), false);
         }
         return cost;

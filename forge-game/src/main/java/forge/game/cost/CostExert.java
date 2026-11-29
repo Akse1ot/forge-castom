@@ -117,4 +117,13 @@ public class CostExert extends CostPartWithTrigger {
         return visitor.visit(this);
     }
 
+
+    protected CostExert(final CostExert source) {
+        super(source);
+    }
+
+    @Override
+    protected CostExert copyDefinition() {
+        return new CostExert(this);
+    }
 }

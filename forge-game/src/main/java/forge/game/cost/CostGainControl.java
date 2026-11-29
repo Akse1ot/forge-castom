@@ -107,4 +107,13 @@ public class CostGainControl extends CostPartWithList {
         return visitor.visit(this);
     }
 
+
+    protected CostGainControl(final CostGainControl source) {
+        super(source);
+    }
+
+    @Override
+    protected CostGainControl copyDefinition() {
+        return new CostGainControl(this);
+    }
 }

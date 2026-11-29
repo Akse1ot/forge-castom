@@ -52,6 +52,50 @@ Examples:
 Only used by *Karplusan Minotaur*.
 
 # Mana
+
+## Initial dynamic alternative costs
+
+`Madness:ManaCost:2` grants Madness whose initial cost is the mana cost of the spell being cast,
+reduced by two generic mana. `Madness:ManaCost` and fixed costs such as `Madness:1 B` retain their
+existing meaning. The third field is a nonnegative integer.
+
+The shared `AlternativeCostDefinition.reduceGeneric` operation forms this definition before
+`AlternativeCostVariantBuilder` constructs variants and `AlternativeCostCastProcessor` applies post
+rules. Optional and mandatory additional costs and normal payment adjustments then use the existing
+casting pipeline. `AltCostReduce`, `SelfAltCostReduce`, `VariantReduceMana` and `PlayReduceCost`
+continue to adjust the eventual payment; their meaning has not changed.
+
+Examples for an initial reduction of 2:
+
+| Mana cost | Initial alternative cost |
+| --- | --- |
+| `4 B R` | `2 B R` |
+| `B` | `B` (kicker `2` still requires two additional mana) |
+| `X B` | `X B` (the chosen X is paid later) |
+| `2/R` | `2/R` (the hybrid payment choice is made later) |
+| `3 C S W/U B/P` | `1 C S W/U B/P` |
+| `0` | `0` |
+| `no cost` | `no cost` (unpayable) |
+
+For split, Adventure and modal double-faced cards, casting uses the selected spell face's mana cost.
+The printed mana cost, mana value and color identity are not changed.
+
+For a temporary hand grant, remember the cards at resolution and restrict the static to
+`Affected$ Card.IsRememberedIncarnation | AffectedZone$ Hand`. The selected Madness replacement
+carries its linked trigger with that exile event. Losing the granted keyword after leaving hand or
+after the turn ends does not erase an already generated trigger. Other Madness instances are not
+substituted for the selected instance; ordinary trigger suppression and multiplication still apply.
+
+`AILogic$ GrantMadness` is the conservative heuristic for Eyra's initial reduction of 2; it is not
+a general planner for arbitrary grant scripts. It supports an immediate use with an available free activated
+discard outlet and an affordable improved Madness cast, reserving the grant spell's mana cost.
+It does not plan future discard spells or multi-action combinations. Madness instance selection and
+discard previews evaluate existing Play permissions, framework variants, post rules and resources.
+
+The existing simulation limitations for reconstructing an already queued stack ability still apply;
+this extension does not change GameCopier or GameSnapshot. Active end-of-turn grants use the
+existing `CopyForSimulation$ True` effect support.
+
 For normal mana costs you can just write the shards directly like printed.
 
 Examples:

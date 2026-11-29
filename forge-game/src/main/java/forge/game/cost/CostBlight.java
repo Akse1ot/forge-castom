@@ -16,4 +16,13 @@ public class CostBlight extends CostPutCounter {
     public <T> T accept(ICostVisitor<T> visitor) {
         return visitor.visit(this);
     }
+
+    protected CostBlight(final CostBlight source) {
+        super(source);
+    }
+
+    @Override
+    protected CostBlight copyDefinition() {
+        return new CostBlight(this);
+    }
 }

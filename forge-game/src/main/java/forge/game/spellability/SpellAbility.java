@@ -230,6 +230,7 @@ public abstract class SpellAbility extends CardTraitBase implements ISpellAbilit
     }
 
     private Cost payCosts;
+    private AlternativeCostPostState alternativeCostPostState;
     private SpellAbilityRestriction restrictions;
     private SpellAbilityCondition conditions = new SpellAbilityCondition();
     private AbilitySub subAbility;
@@ -1014,6 +1015,14 @@ public abstract class SpellAbility extends CardTraitBase implements ISpellAbilit
     }
     public void setPayCosts(final Cost abCost) {
         payCosts = abCost;
+    }
+
+    AlternativeCostPostState getAlternativeCostPostState() {
+        return alternativeCostPostState;
+    }
+
+    void setAlternativeCostPostState(final AlternativeCostPostState state) {
+        alternativeCostPostState = state;
     }
 
     public boolean costHasManaX() {

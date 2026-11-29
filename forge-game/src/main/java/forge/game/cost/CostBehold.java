@@ -49,4 +49,13 @@ public class CostBehold extends CostReveal {
     public <T> T accept(ICostVisitor<T> visitor) {
         return visitor.visit(this);
     }
+
+    protected CostBehold(final CostBehold source) {
+        super(source);
+    }
+
+    @Override
+    protected CostBehold copyDefinition() {
+        return new CostBehold(this);
+    }
 }

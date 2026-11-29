@@ -23,6 +23,14 @@ public class CustomResourceLoadingTest extends AITest {
         return rules.isCustom() || path != null && path.replace('\\', '/').toLowerCase(Locale.ROOT).contains("custom");
     }
 
+    private static void assertAsciiApostrophes(CardRules rules) {
+        final String nonAsciiApostrophes = "\u2018\u2019\u201B\u02BC\uFF07\uA78C\u02B9\u2032\u00B4`";
+        for (var face : rules.getAllFaces()) {
+            assertTrue(face.getName().chars().noneMatch(c -> nonAsciiApostrophes.indexOf(c) >= 0),
+                    "Custom face names must use ASCII apostrophes: " + face.getName());
+        }
+    }
+
     @Test
     public void loadedCustomCardsAndTokensStillBuildTheirGameObjects() {
         Player player = initAndCreateGame().getPlayers().get(1);
@@ -30,6 +38,7 @@ public class CustomResourceLoadingTest extends AITest {
         int cards = 0;
         for (PaperCard printed : StaticData.instance().getCommonCards().getAllCards()) {
             if (custom(printed.getRules()) && seen.add(printed.getRules())) {
+                assertAsciiApostrophes(printed.getRules());
                 Card card = CardFactory.getCard(printed, player, player.getGame());
                 assertEquals(card.getName(), printed.getName());
                 assertSame(card.getOwner(), player);
@@ -40,6 +49,7 @@ public class CustomResourceLoadingTest extends AITest {
         // Token printings are loaded on demand; getAllTokens() only lists cached printings.
         for (var entry : StaticData.instance().getAllTokens().getRules().entrySet()) {
             if (custom(entry.getValue()) && seen.add(entry.getValue())) {
+                assertAsciiApostrophes(entry.getValue());
                 PaperToken printed = StaticData.instance().getAllTokens().getToken(entry.getKey());
                 assertNotNull(printed, entry.getKey());
                 Card card = CardFactory.getCard(printed, player, player.getGame());

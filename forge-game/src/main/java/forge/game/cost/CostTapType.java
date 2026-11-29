@@ -232,4 +232,14 @@ public class CostTapType extends CostPartWithList {
         return visitor.visit(this);
     }
 
+
+    protected CostTapType(final CostTapType source) {
+        super(source);
+        canTapSource = source.canTapSource;
+    }
+
+    @Override
+    protected CostTapType copyDefinition() {
+        return new CostTapType(this);
+    }
 }

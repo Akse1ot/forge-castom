@@ -183,4 +183,15 @@ public class CostOr extends CostPart {
     public <T> T accept(final ICostVisitor<T> visitor) {
         return visitor.visit(this);
     }
+
+    protected CostOr(final CostOr source) {
+        super(source);
+        leftCost = source.leftCost.copyForDefinition();
+        rightCost = source.rightCost.copyForDefinition();
+    }
+
+    @Override
+    protected CostOr copyDefinition() {
+        return new CostOr(this);
+    }
 }

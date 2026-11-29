@@ -95,4 +95,11 @@ public class CostPayShards extends CostPart {
         return visitor.visit(this);
     }
 
+
+    @Override
+    protected CostPayShards copyDefinition() {
+        final CostPayShards result = (CostPayShards) super.copyDefinition();
+        result.paidAmount = 0;
+        return result;
+    }
 }

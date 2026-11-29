@@ -1259,4 +1259,20 @@ public class Cost implements Serializable {
         return val;
     }
     public static final Cost Zero = new Cost(0);
+
+    /**
+     * Creates a fresh payment cost from this definition, without previous payment data.
+     * Unlike {@link #copy()}, this isolates mutable definitions and payment buffers.
+     * Configured combat/payment procedures must continue to use their existing copy path.
+     */
+    public final Cost copyForDefinition() {
+        final Cost result = new Cost();
+        result.isAbility = isAbility;
+        result.isMandatory = isMandatory;
+        for (final CostPart part : costParts) {
+            result.costParts.add(part.copyForDefinition());
+        }
+        result.cacheTapCost();
+        return result;
+    }
 }
