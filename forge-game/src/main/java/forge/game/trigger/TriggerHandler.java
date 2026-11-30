@@ -188,7 +188,7 @@ public class TriggerHandler {
     }
     public void collectTriggerForWaiting(final boolean exceptEntering) {
         for (final TriggerWaiting wt : waitingTriggers) {
-            if (wt.getTriggers() != null)
+            if (wt.getTriggers() != null || wt.getSacrifice() != null)
                 continue;
 
             // CR 603.6a what sees a permanent enter is decided once everything entering with it has
@@ -208,6 +208,30 @@ public class TriggerHandler {
                     wt.setAdditionalTriggers(t, StaticAbilityPanharmonicon.countPanharmonicon(game, t, wt.getParams()));
                 }
             }
+        }
+    }
+
+    /** Collect only the direct events of this sacrifice, once its simultaneous moves have completed. */
+    public void collectSacrificeTriggers(final SacrificeTriggerContext sacrifice) {
+        final Map<TriggerType, List<Trigger>> candidates = new EnumMap<>(TriggerType.class);
+        for (final TriggerWaiting wt : waitingTriggers) {
+            if (wt.getSacrifice() != sacrifice || wt.getTriggers() != null) {
+                continue;
+            }
+            final List<Trigger> matches = new ArrayList<>();
+            for (final Trigger t : candidates.computeIfAbsent(wt.getMode(), mode -> sacrifice.candidates(game, mode))) {
+                // DisableTriggers can record a different filtered table for every individual candidate.
+                final Map<AbilityKey, Object> params = AbilityKey.newMap(wt.getParams());
+                params.put(AbilityKey.LastStateBattlefield, sacrifice.getBattlefield());
+                final boolean looksBack = SacrificeTriggerContext.looksBack(t);
+                if (canRunTrigger(t, wt, params, looksBack)) {
+                    matches.add(t);
+                    wt.getTriggeringObjects(t);
+                    wt.setAdditionalTriggers(t, StaticAbilityPanharmonicon.countPanharmonicon(game, t, params, looksBack)
+                            + sacrifice.additionalTriggers(t, params));
+                }
+            }
+            wt.setTriggers(matches);
         }
     }
 
@@ -270,6 +294,11 @@ public class TriggerHandler {
     }
 
     public final void runTrigger(final TriggerType mode, final Map<AbilityKey, Object> runParams, boolean holdTrigger) {
+        runTrigger(mode, runParams, holdTrigger, null);
+    }
+
+    public final void runTrigger(final TriggerType mode, final Map<AbilityKey, Object> runParams, boolean holdTrigger,
+                                 final SacrificeTriggerContext sacrifice) {
         if (game.getTeslaJustice() != null) {
             game.getTeslaJustice().observeCombat(game, mode, runParams);
         }
@@ -285,7 +314,9 @@ public class TriggerHandler {
         // (could also make this depend on Runtime.getRuntime().freeMemory()
         // - but probably overkill)
         boolean canWait = waitingTriggers.size() < 9999;
-        if (mode == TriggerType.Always) {
+        if (sacrifice != null) {
+            waitingTriggers.add(new TriggerWaiting(mode, runParams, sacrifice));
+        } else if (mode == TriggerType.Always) {
             runStateTrigger(runParams);
         } else if (canWait && (game.getStack().isFrozen() || holdTrigger) && mode != TriggerType.TapsForMana && mode != TriggerType.ManaAdded) {
             waitingTriggers.add(new TriggerWaiting(mode, runParams));
@@ -363,7 +394,7 @@ public class TriggerHandler {
             if (!t.isStatic() && (wasCollected || canRunTrigger(t, wt))) {
                 // collected ones already know how often they trigger, it can't change until they are put on the stack
                 int additional = wasCollected ? wt.getAdditionalTriggers(t) : StaticAbilityPanharmonicon.countPanharmonicon(game, t, runParams);
-                int trigAmt = t.limitByActivations(1 + additional);
+                int trigAmt = t.limitByActivations(1 + additional, wt.activationHost(t));
                 for (int i = 0; i < trigAmt; ++i) {
                     runSingleTrigger(t, wt, wt.getController(t));
                 }
@@ -426,11 +457,14 @@ public class TriggerHandler {
     }
 
     private boolean canRunTrigger(final Trigger regtrig, final TriggerWaiting wt) {
+        return canRunTrigger(regtrig, wt, wt.getParams(), regtrig.looksBackInTime());
+    }
+
+    private boolean canRunTrigger(final Trigger regtrig, final TriggerWaiting wt, final Map<AbilityKey, Object> runParams,
+                                  final boolean looksBack) {
         if (regtrig.getMode() != wt.getMode()) {
             return false; // Not the right mode.
         }
-        final Map<AbilityKey, Object> runParams = wt.getParams();
-
         if (regtrig.isSuppressed()) {
             return false; // Trigger removed by effect
         }
@@ -451,7 +485,7 @@ public class TriggerHandler {
         }
 
         // check if any static abilities are disabling the trigger (Torpor Orb and the like)
-        if (!regtrig.isStatic() && StaticAbilityDisableTriggers.disabled(game, regtrig, runParams)) {
+        if (!regtrig.isStatic() && StaticAbilityDisableTriggers.disabled(game, regtrig, runParams, looksBack)) {
             return false;
         }
 
@@ -499,6 +533,7 @@ public class TriggerHandler {
             controller = regtrig.getHostCard().getController();
         }
         final Map<AbilityKey, Object> runParams = wt.getParams();
+        final Card activationHost = wt.activationHost(regtrig);
         // If the runParams contains MergedCards, it is called from GameAction.changeZone()
         if (runParams.get(AbilityKey.MergedCards) != null) {
             // Check if the trigger cares the origin is from battlefield
@@ -509,16 +544,16 @@ public class TriggerHandler {
             if ("Battlefield".equals(regtrig.getParam("Origin"))) {
                 // If yes, only trigger once
                 newParams.put(AbilityKey.Card, mergedCards);
-                runSingleTriggerInternal(regtrig, newParams, regtrig.buildTriggeringObjects(newParams), controller, wrapperFactory);
+                runSingleTriggerInternal(regtrig, newParams, regtrig.buildTriggeringObjects(newParams), controller, activationHost, wrapperFactory);
             } else {
                 // Else, trigger for each merged components
                 for (final Card c : mergedCards) {
                     newParams.put(AbilityKey.Card, c);
-                    runSingleTriggerInternal(regtrig, newParams, regtrig.buildTriggeringObjects(newParams), controller, wrapperFactory);
+                    runSingleTriggerInternal(regtrig, newParams, regtrig.buildTriggeringObjects(newParams), controller, activationHost, wrapperFactory);
                 }
             }
         } else {
-            runSingleTriggerInternal(regtrig, runParams, wt.getTriggeringObjects(regtrig), controller, wrapperFactory);
+            runSingleTriggerInternal(regtrig, runParams, wt.getTriggeringObjects(regtrig), controller, activationHost, wrapperFactory);
         }
     }
 
@@ -526,6 +561,7 @@ public class TriggerHandler {
     // runs it if so.
     // Return true if the trigger went off, false otherwise.
     private void runSingleTriggerInternal(final Trigger regtrig, final Map<AbilityKey, Object> runParams, final Map<AbilityKey, Object> triggeringObjects, Player controller,
+                                          final Card activationHost,
                                           final BiFunction<SpellAbility, Player, WrappedAbility> wrapperFactory) {
         // All tests passed, execute ability.
 
@@ -606,7 +642,7 @@ public class TriggerHandler {
             game.getTriggerHandler().runTrigger(TriggerType.AbilityTriggered, TriggerAbilityTriggered.getRunParams(regtrig, wrapperAbility, runParams), false);
         }
 
-        regtrig.triggerRun();
+        regtrig.triggerRun(activationHost);
 
         boolean removeBoon = host.isBoon();
         if (regtrig.hasParam("BoonAmount")) {

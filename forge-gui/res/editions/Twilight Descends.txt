@@ -540,6 +540,7 @@ Type=CUSTOM_SET
 577 R Veteran Commander
 
 560 U Spirit Realm Banshee
+564 M Surrender
 
 566 M Terrible Emanations
 567 R Terror of Humanity

@@ -6,6 +6,7 @@ import java.util.Map;
 import com.google.common.collect.Maps;
 
 import forge.game.ability.AbilityKey;
+import forge.game.card.Card;
 import forge.game.player.Player;
 import forge.util.TextUtil;
 
@@ -15,14 +16,35 @@ import forge.util.TextUtil;
 public class TriggerWaiting {
     private TriggerType mode;
     private Map<AbilityKey, Object> params;
+    private final SacrificeTriggerContext sacrifice;
     private Map<Trigger, Player> triggers;
     // only the ones that trigger additional times
     private Map<Trigger, Integer> additionalTriggers;
     private Map<Trigger, Map<AbilityKey, Object>> triggeringObjects;
 
     public TriggerWaiting(TriggerType m, Map<AbilityKey, Object> p) {
+        this(m, p, null);
+    }
+
+    TriggerWaiting(TriggerType m, Map<AbilityKey, Object> p, SacrificeTriggerContext sacrifice) {
         mode = m;
         params = p;
+        this.sacrifice = sacrifice;
+    }
+
+    SacrificeTriggerContext getSacrifice() {
+        return sacrifice;
+    }
+
+    Card activationHost(final Trigger trigger) {
+        final Card host = trigger.getHostCard();
+        if (sacrifice != null && host.isLKI() && !trigger.isStatic() && trigger.getSpawningAbility() == null) {
+            final Card current = host.getGame().getCardState(host, null);
+            if (current != null && current.equalsWithGameTimestamp(host)) {
+                return current;
+            }
+        }
+        return host;
     }
 
     public TriggerType getMode() {

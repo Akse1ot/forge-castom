@@ -15,6 +15,7 @@ import forge.game.player.Player;
 import forge.game.player.PlayerCollection;
 import forge.game.replacement.ReplacementType;
 import forge.game.spellability.SpellAbility;
+import forge.game.trigger.SacrificeTriggerContext;
 import forge.game.trigger.TriggerType;
 import forge.game.zone.ZoneType;
 import forge.util.IterableUtil;
@@ -99,6 +100,10 @@ public class CardZoneTable extends ForwardingTable<ZoneType, ZoneType, CardColle
     }
 
     public void triggerChangesZoneAll(final Game game, final SpellAbility cause) {
+        triggerChangesZoneAll(game, cause, null);
+    }
+
+    public void triggerChangesZoneAll(final Game game, final SpellAbility cause, final SacrificeTriggerContext sacrifice) {
         triggerTokenCreatedOnce(game);
         if (cause != null && cause.getReplacingObject(AbilityKey.InternalTriggerTable) == this) {
             // will be handled by original "cause" instead
@@ -132,7 +137,11 @@ public class CardZoneTable extends ForwardingTable<ZoneType, ZoneType, CardColle
             final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
             runParams.put(AbilityKey.Cards, new CardZoneTable(this));
             runParams.put(AbilityKey.Cause, cause);
-            game.getTriggerHandler().runTrigger(TriggerType.ChangesZoneAll, runParams, false);
+            game.getTriggerHandler().runTrigger(TriggerType.ChangesZoneAll, runParams, false,
+                    sacrifice != null && sacrifice.hasDepartures() ? sacrifice : null);
+        }
+        if (sacrifice != null) {
+            game.getTriggerHandler().collectSacrificeTriggers(sacrifice);
         }
         final CardZoneTable untilTable = game.getUntilHostLeavesPlayTriggerList();
         if (this != untilTable) {

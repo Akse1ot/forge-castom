@@ -71,7 +71,7 @@ public class TriggerChangesZoneAll extends Trigger {
         return sb.toString();
     }
 
-    private CardCollection filterCards(CardZoneTable table) {
+    CardCollection filterCards(CardZoneTable table) {
         List<ZoneType> destination = null;
         List<ZoneType> origin = null;
 

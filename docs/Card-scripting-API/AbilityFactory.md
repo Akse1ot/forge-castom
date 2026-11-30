@@ -476,6 +476,21 @@ Forces a player to sacrifice something of their choice.
 Parameters:
 - `SacValid$ {ValidCard}` (Default: Card.Self)
 
+## SacrificeInAPNAP
+
+The affected players choose permanents in APNAP order before any of those permanents are sacrificed. The chosen permanents are sacrificed as one group during resolution.
+
+- `Defined$ {DefinedPlayer}` selects the affected players (default `Player`).
+- `SacValid$ {ValidCard}` limits the choice to eligible permanents the affected player controls (default `Permanent`).
+- `Amount$ {Integer or SVar}` sets the required number for each player, up to the number they can sacrifice (default `1`).
+- `AnyNumber$ True` lets each player choose from zero to the full number of eligible permanents. This supersedes `Amount`.
+- `RememberSacrificed$ True` stores the last known information of the permanents actually sacrificed.
+- `AdditionalTriggersForSacrifices$ True` adds one occurrence when a permanent sacrificed by this instruction directly causes a triggered ability of a permanent controlled by the ability's activating player to trigger. It applies to sacrifice, zone-change, exile and unattach events. A qualifying grouped trigger gets one additional occurrence. This increase adds to other effects that change how many times an ability triggers and respects trigger restrictions and limits.
+
+For a scripted `Moved` replacement that redirects a sacrifice, use `Defined$ ReplacedCard` on the redirecting `ChangeZone` or `ChangeZoneAll` step. The first confirmed departure of that battlefield object carries the sacrifice context. Other replacement steps and later moves have their usual trigger counts.
+
+With both parameters enabled and `Defined$ You`, the AI estimates the net value of a batch before casting and chooses again during resolution. It values recognized trigger effects, checks common move replacements and limits, and can choose zero. The estimate is conservative for unfamiliar effects and interacting replacements.
+
 ## Scry
 
 ## Surveil

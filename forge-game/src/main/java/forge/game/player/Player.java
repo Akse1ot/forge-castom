@@ -47,6 +47,7 @@ import forge.game.spellability.AbilitySub;
 import forge.game.spellability.AlternativeCost;
 import forge.game.spellability.SpellAbility;
 import forge.game.staticability.*;
+import forge.game.trigger.SacrificeTriggerContext;
 import forge.game.trigger.Trigger;
 import forge.game.trigger.TriggerHandler;
 import forge.game.trigger.TriggerType;
@@ -2472,6 +2473,12 @@ public class Player extends GameEntity implements Comparable<Player> {
 
     public final void addSacrificedThisTurn(final Card cpy, final SpellAbility source,
                                            final CardCollectionView sacrificeBattlefield) {
+        addSacrificedThisTurn(cpy, source, sacrificeBattlefield, null);
+    }
+
+    public final void addSacrificedThisTurn(final Card cpy, final SpellAbility source,
+                                           final CardCollectionView sacrificeBattlefield,
+                                           final SacrificeTriggerContext context) {
         // Play the Sacrifice sound
         game.fireEvent(new GameEventCardSacrificed(CardView.get(cpy)));
 
@@ -2486,7 +2493,7 @@ public class Player extends GameEntity implements Comparable<Player> {
         if (sacrificeBattlefield != null) {
             runParams.put(AbilityKey.LastStateBattlefield, sacrificeBattlefield);
         }
-        game.getTriggerHandler().runTrigger(TriggerType.Sacrificed, runParams, false);
+        game.getTriggerHandler().runTrigger(TriggerType.Sacrificed, runParams, false, context);
     }
 
     public final List<Card> getSacrificedThisTurn() {

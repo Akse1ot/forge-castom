@@ -1,0 +1,7 @@
+Name:Surrender
+ManaCost:1 W B
+Types:Instant
+A:SP$ SacrificeInAPNAP | Defined$ You | SacValid$ Permanent | AnyNumber$ True | AdditionalTriggersForSacrifices$ True | SpellDescription$ Sacrifice any number of permanents. If a permanent sacrificed this way causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+DeckHas:Ability$Sacrifice
+DeckHints:Ability$Token
+Oracle:Sacrifice any number of permanents. If a permanent sacrificed this way causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.

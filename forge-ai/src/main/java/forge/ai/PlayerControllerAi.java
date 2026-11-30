@@ -4,6 +4,7 @@ import com.google.common.collect.*;
 import forge.LobbyPlayer;
 import forge.StaticData;
 import forge.ai.ability.ProtectAi;
+import forge.ai.ability.SacrificeTriggerAi;
 import forge.ai.ability.ShuffleCreatedCardsAi;
 import forge.ai.ability.TormentAi;
 import forge.ai.ability.PutStickerAi;
@@ -402,6 +403,9 @@ public class PlayerControllerAi extends PlayerController {
 
     @Override
     public CardCollectionView choosePermanentsToSacrifice(SpellAbility sa, int min, int max, CardCollectionView validTargets, String message) {
+        if (min == 0 && SacrificeTriggerAi.applies(player, sa)) {
+            return SacrificeTriggerAi.choose(player, sa, validTargets, max);
+        }
         final CardCollectionView sacrificed = ComputerUtil.choosePermanentsToSacrifice(player, validTargets, max, sa, false, min == 0);
         if (sacrificed != null && min == 0 && max > 1 && forge.ai.ability.SacrificeWorth.applies(sa)) {
             return forge.ai.ability.MayDecisions.limitSacrifices(player, sa, sacrificed); // "any number": not all of them

@@ -385,11 +385,17 @@ public abstract class Trigger extends TriggerReplacementBase {
      * It can't trigger more times than the limit allows
      */
     public int limitByActivations(int activations) {
+        return limitByActivations(activations, hostCard);
+    }
+
+    int limitByActivations(int activations, final Card activationHost) {
         if (hasParam("GameActivationLimit")) {
-            activations = Math.min(activations, Integer.parseInt(getParam("GameActivationLimit")) - getActivationsThisGame());
+            activations = Math.min(activations, Integer.parseInt(getParam("GameActivationLimit"))
+                    - activationHost.getAbilityActivatedThisGame(getOverridingAbility()));
         }
         if (hasParam("ActivationLimit")) {
-            activations = Math.min(activations, Integer.parseInt(getParam("ActivationLimit")) - getActivationsThisTurn());
+            activations = Math.min(activations, Integer.parseInt(getParam("ActivationLimit"))
+                    - activationHost.getAbilityActivatedThisTurn(getOverridingAbility()));
         }
         return Math.max(activations, 0);
     }
@@ -612,8 +618,12 @@ public abstract class Trigger extends TriggerReplacementBase {
     }
 
     public void triggerRun() {
+        triggerRun(hostCard);
+    }
+
+    void triggerRun(final Card activationHost) {
         if (this.getOverridingAbility() != null) {
-            hostCard.addAbilityActivated(this.getOverridingAbility());
+            activationHost.addAbilityActivated(this.getOverridingAbility());
         }
     }
 

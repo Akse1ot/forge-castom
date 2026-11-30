@@ -50,6 +50,7 @@ import forge.game.player.PlayerCollection;
 import forge.game.replacement.*;
 import forge.game.spellability.*;
 import forge.game.staticability.*;
+import forge.game.trigger.SacrificeTriggerContext;
 import forge.game.trigger.Trigger;
 import forge.game.trigger.TriggerHandler;
 import forge.game.trigger.TriggerType;
@@ -4113,6 +4114,11 @@ public class Card extends GameEntity implements Comparable<Card>, IHasSVars, ITr
         unattachFromEntity(entity, entity);
     }
     public final void unattachFromEntity(final GameEntity entity, GameEntity old) {
+        unattachFromEntity(entity, old, null);
+    }
+
+    public final void unattachFromEntity(final GameEntity entity, final GameEntity old,
+                                         final SacrificeTriggerContext.Move sacrificeMove) {
         if (entityAttachedTo == null || !entityAttachedTo.equals(entity)) {
             return;
         }
@@ -4129,10 +4135,14 @@ public class Card extends GameEntity implements Comparable<Card>, IHasSVars, ITr
 
         getGame().fireEvent(new GameEventCardAttachment(this, entity, null));
 
-        final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
-        runParams.put(AbilityKey.AttachSource, this);
-        runParams.put(AbilityKey.Object, old);
-        getGame().getTriggerHandler().runTrigger(TriggerType.Unattached, runParams, false);
+        if (sacrificeMove == null) {
+            final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
+            runParams.put(AbilityKey.AttachSource, this);
+            runParams.put(AbilityKey.Object, old);
+            getGame().getTriggerHandler().runTrigger(TriggerType.Unattached, runParams, false);
+        } else {
+            sacrificeMove.runUnattached(getGame(), this, old);
+        }
 
         runUnattachCommands();
     }

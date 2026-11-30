@@ -49,6 +49,7 @@ import forge.game.staticability.StaticAbilityCountersRemain;
 import forge.game.staticability.StaticAbilityContinuous;
 import forge.game.staticability.StaticAbilityLayer;
 import forge.game.staticability.StaticAbilityMode;
+import forge.game.trigger.SacrificeTriggerContext;
 import forge.game.trigger.TriggerType;
 import forge.game.zone.PlayerZone;
 import forge.game.zone.PlayerZoneBattlefield;
@@ -133,9 +134,6 @@ public class GameAction {
             return c;
         }
 
-        CardCollectionView lastBattlefield = getLastState(AbilityKey.LastStateBattlefield, cause, params, false);
-        CardCollectionView lastGraveyard = getLastState(AbilityKey.LastStateGraveyard, cause, params, false);
-
         //717.6. If a card with an Astrotorium card back would be put into a zone other than the battlefield, exile,
         //or the command zone from anywhere, instead its owner puts it into the junkyard.
         if ((c.getGamePieceType() == GamePieceType.ATTRACTION || c.getGamePieceType() == GamePieceType.CONTRAPTION)
@@ -145,6 +143,17 @@ public class GameAction {
             //TODO: Figure out what on earth happens if you animate an attraction, mutate a creature/commander/token onto it, and it dies...
             return moveToJunkyard(c, cause, params);
         }
+
+        final SacrificeTriggerContext.Move sacrificeMove = fromBattlefield && !toBattlefield
+                ? SacrificeTriggerContext.Move.find(c, cause, params) : null;
+        if (sacrificeMove != null) {
+            // Keep the marker out of ordinary parameters and preserve the batch on a redirected move.
+            params = params == null ? AbilityKey.newMap() : AbilityKey.newMap(params);
+            params.remove(AbilityKey.SacrificeMove);
+            sacrificeMove.addZoneTableParams(params);
+        }
+        CardCollectionView lastBattlefield = getLastState(AbilityKey.LastStateBattlefield, cause, params, false);
+        CardCollectionView lastGraveyard = getLastState(AbilityKey.LastStateGraveyard, cause, params, false);
 
         if (c.isSplitCard() && toBattlefield && c.getCastSA() == null) {
             // need to set as empty room
@@ -333,6 +342,9 @@ public class GameAction {
             if (params != null) {
                 repParams.putAll(params);
             }
+            if (sacrificeMove != null) {
+                repParams.put(AbilityKey.SacrificeMove, sacrificeMove);
+            }
 
             // in addition to actual tokens, cards "made" by digital-only mechanics
             // are also added to inbound tokens so their etb replacements will work
@@ -349,8 +361,8 @@ public class GameAction {
                 }
 
                 if (repres == ReplacementResult.Prevented) {
-                    final boolean stoppedBatchSacrifice = fromBattlefield && cause != null
-                            && cause.getApi() == ApiType.SacrificeInAPNAP;
+                    final boolean stoppedBatchSacrifice = sacrificeMove != null || (fromBattlefield && cause != null
+                            && cause.getApi() == ApiType.SacrificeInAPNAP);
                     if (!stoppedBatchSacrifice) {
                         c.clearControllers();
                     }
@@ -535,6 +547,9 @@ public class GameAction {
                 } else {
                     storeChangesZoneAll(card, zoneFrom, zoneTo, params);
                     zoneTo.add(card, position, CardCopyService.getLKICopy(card));
+                    if (sacrificeMove != null) {
+                        sacrificeMove.recordComponent(card, zoneTo.getZoneType());
+                    }
                     card.setState(CardStateName.Original, false);
                     card.setBackSide(false);
                     card.updateStateForView();
@@ -554,8 +569,11 @@ public class GameAction {
 
         if (fromBattlefield) {
             game.addLeftBattlefieldThisTurn(lastKnownInfo);
+            if (sacrificeMove != null) {
+                sacrificeMove.complete(copied, zoneTo.getZoneType());
+            }
             // order here is important so it doesn't unattach cards that might have returned from UntilHostLeavesPlay
-            unattachCardLeavingBattlefield(copied, c);
+            unattachCardLeavingBattlefield(copied, c, sacrificeMove);
             c.runLeavesPlayCommands();
 
             if (copied.isTapped()) {
@@ -650,7 +668,8 @@ public class GameAction {
                     zoneChangeBatch
             );
 
-            game.getTriggerHandler().runTrigger(TriggerType.ChangesZone, runParams, true);
+            game.getTriggerHandler().runTrigger(TriggerType.ChangesZone, runParams, true,
+                    sacrificeMove == null ? null : sacrificeMove.context());
         }
 
         if (fromBattlefield && !zoneFrom.getPlayer().equals(zoneTo.getPlayer())) {
@@ -700,6 +719,9 @@ public class GameAction {
                     unmeld.takeStickersFrom(copied);
                 }
                 storeChangesZoneAll(unmeld, zoneFrom, zoneTo, params);
+                if (sacrificeMove != null && unmeld != null && unmeld.isInZone(zoneTo.getZoneType())) {
+                    sacrificeMove.recordComponent(unmeld, zoneTo.getZoneType());
+                }
             }
         } else if (toBattlefield) {
             for (Player p : game.getPlayers()) {
@@ -785,12 +807,23 @@ public class GameAction {
     }
 
     private static void unattachCardLeavingBattlefield(final Card copied, final Card old) {
+        unattachCardLeavingBattlefield(copied, old, null);
+    }
+
+    private static void unattachCardLeavingBattlefield(final Card copied, final Card old,
+                                                       final SacrificeTriggerContext.Move sacrificeMove) {
         // remove attachments from creatures
-        copied.unAttachAllCards(old);
+        if (sacrificeMove == null) {
+            copied.unAttachAllCards(old);
+        } else {
+            for (Card attachment : copied.getAttachedCards()) {
+                attachment.unattachFromEntity(copied, old, sacrificeMove);
+            }
+        }
 
         // unenchant creature if moving aura
         if (copied.isAttachedToEntity()) {
-            copied.unattachFromEntity(copied.getEntityAttachedTo());
+            copied.unattachFromEntity(copied.getEntityAttachedTo(), copied.getEntityAttachedTo(), sacrificeMove);
         }
     }
 
@@ -974,6 +1007,7 @@ public class GameAction {
     public final Card exile(final Card c, SpellAbility cause, Map<AbilityKey, Object> params) {
         final Zone origin = c.getZone();
         final PlayerZone removed = c.getOwner().getZone(ZoneType.Exile);
+        final SacrificeTriggerContext.Move sacrificeMove = SacrificeTriggerContext.Move.find(c, cause, params);
         final Card copied = moveTo(removed, c, cause, params);
 
         if (c.isImmutable()) {
@@ -988,11 +1022,13 @@ public class GameAction {
         if (params != null) {
             runParams.putAll(params);
         }
+        runParams.remove(AbilityKey.SacrificeMove);
         runParams.put(AbilityKey.CostStack, game.costPaymentStack);
         runParams.put(AbilityKey.IndividualCostPaymentInstance, game.costPaymentStack.peek());
 
         forge.game.trigger.MadnessTriggerContext.capture(copied, cause, runParams);
-        game.getTriggerHandler().runTrigger(TriggerType.Exiled, runParams, false);
+        game.getTriggerHandler().runTrigger(TriggerType.Exiled, runParams, false,
+                sacrificeMove == null ? null : sacrificeMove.exiled(copied));
 
         return copied;
     }
@@ -2243,6 +2279,11 @@ public class GameAction {
      */
     public final CardCollection sacrificeBatch(final Iterable<Card> selected, final SpellAbility cause,
                                                final CardZoneTable table) {
+        return sacrificeBatch(selected, cause, table, null);
+    }
+
+    public final CardCollection sacrificeBatch(final Iterable<Card> selected, final SpellAbility cause,
+                                               final CardZoneTable table, final SacrificeTriggerContext context) {
         final CardCollection eligible = new CardCollection();
         for (Card card : selected) {
             if (table.getLastStateBattlefield().contains(card) && card.canBeSacrificedBy(cause, true)) {
@@ -2259,12 +2300,23 @@ public class GameAction {
             if (current == null || !current.equalsWithGameTimestamp(card) || !current.isInPlay()) {
                 continue;
             }
-            sacrificeDestroy(current, cause, params);
+            final Card lki = table.getLastStateBattlefield().get(card);
+            final SacrificeTriggerContext.Move move = context == null ? null : context.beginMove(lki);
+            if (move == null) {
+                sacrificeDestroy(current, cause, params);
+            } else {
+                params.put(AbilityKey.SacrificeMove, move);
+                try {
+                    sacrificeDestroy(current, cause, params);
+                } finally {
+                    params.remove(AbilityKey.SacrificeMove);
+                    move.close();
+                }
+            }
             // A replacement can send the permanent elsewhere or prevent it from leaving at all.
-            boolean leftBattlefield = table.row(ZoneType.Battlefield).entrySet().stream()
+            boolean leftBattlefield = move != null ? move.succeeded() : table.row(ZoneType.Battlefield).entrySet().stream()
                     .anyMatch(entry -> entry.getKey() != ZoneType.Battlefield && entry.getValue().contains(card));
             if (leftBattlefield) {
-                Card lki = table.getLastStateBattlefield().get(card);
                 sacrificed.add(lki);
                 byController.computeIfAbsent(lki.getController(), player -> new CardCollection()).add(lki);
             }
@@ -2272,13 +2324,13 @@ public class GameAction {
         for (Map.Entry<Player, CardCollection> entry : byController.entrySet()) {
             Player controller = entry.getKey();
             for (Card lki : entry.getValue()) {
-                controller.addSacrificedThisTurn(lki, cause, table.getLastStateBattlefield());
+                controller.addSacrificedThisTurn(lki, cause, table.getLastStateBattlefield(), context);
             }
             final Map<AbilityKey, Object> event = AbilityKey.mapFromPlayer(controller);
             event.put(AbilityKey.Cards, entry.getValue());
             event.put(AbilityKey.Cause, cause);
             event.put(AbilityKey.LastStateBattlefield, table.getLastStateBattlefield());
-            game.getTriggerHandler().runTrigger(TriggerType.SacrificedOnce, event, false);
+            game.getTriggerHandler().runTrigger(TriggerType.SacrificedOnce, event, false, context);
         }
         return sacrificed;
     }

@@ -41,6 +41,11 @@ public class StaticAbilityPanharmonicon {
      * @return how many additional times the trigger triggers for the event
      */
     public static int countPanharmonicon(final Game game, final Trigger t, final Map<AbilityKey, Object> runParams) {
+        return countPanharmonicon(game, t, runParams, t.looksBackInTime());
+    }
+
+    public static int countPanharmonicon(final Game game, final Trigger t, final Map<AbilityKey, Object> runParams,
+                                        final boolean looksBack) {
         int n = 0;
 
         // already at its limit (e.g. "triggers only once each turn"), so there's no need to look for any effects
@@ -60,7 +65,7 @@ public class StaticAbilityPanharmonicon {
 
         Set<ZoneType> zones = ZoneType.STATIC_ABILITIES_SOURCE_ZONES;
         Iterable<Card> cardList;
-        if (t.looksBackInTime()) {
+        if (looksBack) {
             CardCollectionView lki = (CardCollectionView) runParams.get(AbilityKey.LastStateBattlefield);
             if (lki == null) {
                 lki = game.getLastStateBattlefield();

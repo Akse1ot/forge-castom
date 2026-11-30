@@ -11,6 +11,7 @@ import forge.game.card.CardZoneTable;
 import forge.game.player.Player;
 import forge.game.player.PlayerCollection;
 import forge.game.spellability.SpellAbility;
+import forge.game.trigger.SacrificeTriggerContext;
 import forge.game.zone.ZoneType;
 import forge.util.Lang;
 
@@ -33,6 +34,10 @@ public final class SacrificeInAPNAPEffect extends SpellAbilityEffect {
 
     @Override
     protected String getStackDescription(final SpellAbility sa) {
+        if (Boolean.parseBoolean(sa.getParam("AnyNumber"))) {
+            return Lang.joinHomogenous(players(sa)) + " sacrifice any number of "
+                    + Lang.getPlural(description(sa)) + ".";
+        }
         return Lang.joinHomogenous(players(sa)) + " sacrifice "
                 + Lang.nounWithNumeralExceptOne(amount(sa), description(sa)) + ".";
     }
@@ -41,7 +46,8 @@ public final class SacrificeInAPNAPEffect extends SpellAbilityEffect {
     public void resolve(final SpellAbility sa) {
         final Game game = sa.getHostCard().getGame();
         final PlayerCollection affected = players(sa);
-        final int amount = amount(sa);
+        final boolean anyNumber = Boolean.parseBoolean(sa.getParam("AnyNumber"));
+        final int amount = anyNumber ? 0 : amount(sa);
         final CardCollection selected = new CardCollection();
         final CardZoneTable table = new CardZoneTable(game.copyLastStateBattlefield(), game.copyLastStateGraveyard());
         for (Player player : game.getPlayersInTurnOrder(game.getPhaseHandler().getPlayerTurn())) {
@@ -49,21 +55,23 @@ public final class SacrificeInAPNAPEffect extends SpellAbilityEffect {
                 continue;
             }
             final CardCollectionView legal = candidates(sa, player);
-            final int count = Math.min(amount, legal.size());
+            final int count = anyNumber ? legal.size() : Math.min(amount, legal.size());
             if (count <= 0) {
                 continue;
             }
             final String message = selected.isEmpty() ? description(sa)
                     : description(sa) + " (previous choices: " + Lang.joinHomogenous(selected) + ")";
-            selected.addAll(player.getController().choosePermanentsToSacrifice(sa, count, count, legal, message));
+            selected.addAll(player.getController().choosePermanentsToSacrifice(sa, anyNumber ? 0 : count, count, legal, message));
         }
 
-        final CardCollection sacrificed = game.getAction().sacrificeBatch(selected, sa, table);
+        final SacrificeTriggerContext context = Boolean.parseBoolean(sa.getParam("AdditionalTriggersForSacrifices")) && !selected.isEmpty()
+                ? new SacrificeTriggerContext(sa, table) : null;
+        final CardCollection sacrificed = game.getAction().sacrificeBatch(selected, sa, table, context);
         if (sa.hasParam("RememberSacrificed")) {
             sa.getHostCard().clearRemembered();
             sa.getHostCard().addRemembered(sacrificed);
         }
-        table.triggerChangesZoneAll(game, sa);
+        table.triggerChangesZoneAll(game, sa, context);
     }
 
     private static String description(final SpellAbility sa) {

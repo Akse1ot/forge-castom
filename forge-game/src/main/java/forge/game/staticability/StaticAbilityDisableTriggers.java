@@ -19,9 +19,14 @@ import java.util.function.Predicate;
 public class StaticAbilityDisableTriggers {
 
     public static boolean disabled(final Game game, final Trigger regtrig, final Map<AbilityKey, Object> runParams)  {
+        return disabled(game, regtrig, runParams, regtrig.looksBackInTime());
+    }
+
+    public static boolean disabled(final Game game, final Trigger regtrig, final Map<AbilityKey, Object> runParams,
+                                   final boolean looksBack) {
         Set<ZoneType> zones = ZoneType.STATIC_ABILITIES_SOURCE_ZONES;
         Iterable<Card> cardList;
-        if (regtrig.looksBackInTime()) {
+        if (looksBack) {
             CardCollectionView lki = (CardCollectionView) runParams.get(AbilityKey.LastStateBattlefield);
             if (lki == null) {
                 lki = game.getLastStateBattlefield();

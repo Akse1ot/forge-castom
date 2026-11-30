@@ -14,6 +14,10 @@ import forge.game.spellability.SpellAbility;
 public final class SacrificeInAPNAPAi extends SpellAbilityAi {
     @Override
     protected AiAbilityDecision checkApiLogic(final Player ai, final SpellAbility sa) {
+        if (SacrificeTriggerAi.applies(ai, sa)) {
+            return SacrificeTriggerAi.wantsToPlay(ai, sa) ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
+                    : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
         int advantage = 0;
         for (Player player : SacrificeInAPNAPEffect.players(sa)) {
             final CardCollectionView candidates = SacrificeInAPNAPEffect.candidates(sa, player);
