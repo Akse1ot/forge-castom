@@ -1,4 +1,4 @@
-Name:Siv’s Legacy
+Name:Siv's Legacy
 ManaCost:3 R R
 Types:Instant
 A:SP$ RepeatEach | RepeatPlayers$ You | RepeatSubAbility$ DBTransform | SubAbility$ DBCombat | SpellDescription$ Transform all permanents with revolution you control. You choose which creatures attack this turn. You choose which creatures block this turn and how those creatures block.

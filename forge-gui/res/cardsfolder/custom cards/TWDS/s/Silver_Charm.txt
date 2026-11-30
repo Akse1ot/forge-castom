@@ -1,0 +1,10 @@
+Name:Silver Charm
+ManaCost:G W
+Types:Instant
+A:SP$ Charm | Choices$ DBExileGrave,DBPopulate,DBProliferate
+SVar:DBExileGrave:DB$ ChangeZoneAll | Origin$ Graveyard | Destination$ Exile | Defined$ Opponent | ChangeType$ Card | SpellDescription$ Exile each opponent's graveyard.
+SVar:DBPopulate:DB$ CopyPermanent | Populate$ True | SpellDescription$ Populate.
+SVar:DBProliferate:DB$ Proliferate | SpellDescription$ Proliferate.
+DeckHas:Ability$Token|Proliferate
+DeckHints:Ability$Token|Counters
+Oracle:Choose one —\n• Exile each opponent's graveyard.\n• Populate. (Create a token that's a copy of a creature token you control.)\n• Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)

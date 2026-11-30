@@ -8,4 +8,4 @@ SVar:TrigUntap:DB$ UntapAll | ValidCards$ Creature.YouCtrl+equipped | SubAbility
 SVar:DBAddCombat:DB$ AddPhase | ExtraPhase$ Combat | AfterPhase$ EndCombat | SubAbility$ DBAddMain
 SVar:DBAddMain:DB$ AddPhase | ExtraPhase$ Main2 | AfterPhase$ EndCombat
 DeckHints:Type$Sara
-Oracle:When Van Helsa’s Aptitude enters, search your library and/or graveyard for a Sara planeswalker card,  reveal it, and put it into your hand. If you search your library this way, shuffle.\nAt the end of your first combat phase each turn, untap all equipped creatures you control. After this phase there is an additional main phase followed by an additional combat phase.
+Oracle:When Van Helsa's Aptitude enters, search your library and/or graveyard for a Sara planeswalker card,  reveal it, and put it into your hand. If you search your library this way, shuffle.\nAt the end of your first combat phase each turn, untap all equipped creatures you control. After this phase there is an additional main phase followed by an additional combat phase.

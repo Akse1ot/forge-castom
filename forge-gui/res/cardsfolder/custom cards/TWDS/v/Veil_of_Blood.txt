@@ -1,0 +1,7 @@
+Name:Veil of Blood
+ManaCost:B R
+Types:Enchantment
+T:Mode$ Sacrificed | ValidCard$ Creature | ValidPlayer$ Opponent | TriggerZones$ Battlefield | Execute$ TrigSac | ActivationLimit$ 1 | TriggerDescription$ Whenever an opponent sacrifices a creature, that player sacrifices another creature. This ability triggers only once each turn.
+SVar:TrigSac:DB$ Sacrifice | Defined$ TriggeredCardController | SacValid$ Creature
+DeckHints:Ability$Sacrifice
+Oracle:Whenever an opponent sacrifices a creature, that player sacrifices another creature. This ability triggers only once each turn.

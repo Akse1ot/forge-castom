@@ -1,0 +1,7 @@
+Name:Carved Wasteland
+ManaCost:no cost
+Types:Land
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ Draw | Cost$ 1 T | RaiseCost$ X | NumCards$ 1 | SpellDescription$ Draw a card. This ability costs {1} more to activate for each card in your hand.
+SVar:X:Count$ValidHand Card.YouOwn
+Oracle:{T}: Add {C}.\n{1}, {T}: Draw a card. This ability costs {1} more to activate for each card in your hand.

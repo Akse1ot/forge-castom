@@ -1,0 +1,10 @@
+Name:Trakas, the Red Knight
+ManaCost:1 B R
+Types:Legendary Creature Ghoul Knight
+PT:3/3
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigTorment | TriggerDescription$ Whenever Trakas attacks, torment each player. (To torment a player, that player loses 3 life unless they sacrifice a permanent or discard a card.)
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigTorment | TriggerDescription$ When Trakas dies, torment each player.
+SVar:TrigTorment:DB$ Torment | Defined$ Player | Amount$ 1
+SVar:HasAttackEffect:TRUE
+SVar:SacMe:1
+Oracle:Whenever Trakas attacks, torment each player. (To torment a player, that player loses 3 life unless they sacrifice a permanent or discard a card.)\nWhen Trakas dies, torment each player.

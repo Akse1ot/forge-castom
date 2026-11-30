@@ -1,0 +1,12 @@
+Name:Ancient Sentinel
+ManaCost:4
+Types:Artifact Creature Golem
+PT:4/4
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this creature enters, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your end step, sacrifice this creature unless a creature entered this turn.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Self | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ0
+SVar:X:Count$ThisTurnEntered_Battlefield_Creature
+DeckHints:Type$Creature & Ability$Token
+Oracle:Vigilance\nWhen this creature enters, draw a card.\nAt the beginning of your end step, sacrifice this creature unless a creature entered this turn.

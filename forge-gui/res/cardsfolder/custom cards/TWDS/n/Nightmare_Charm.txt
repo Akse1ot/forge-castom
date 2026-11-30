@@ -1,0 +1,9 @@
+Name:Nightmare Charm
+ManaCost:U B
+Types:Instant
+A:SP$ Charm | Choices$ DBMill,DBPump,DBScry
+SVar:DBMill:DB$ Mill | ValidTgts$ Player | NumCards$ 6 | SpellDescription$ Target player mills six cards.
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature | NumAtt$ -3 | NumDef$ -3 | IsCurse$ True | SpellDescription$ Target creature gets -3/-3 until end of turn.
+SVar:DBScry:DB$ Scry | ScryNum$ 3 | SubAbility$ DBDraw | SpellDescription$ Scry 3. Then, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Choose one —\n• Target player mills six cards.\n• Target creature gets -3/-3 until end of turn.\n• Scry 3. Then, draw a card.

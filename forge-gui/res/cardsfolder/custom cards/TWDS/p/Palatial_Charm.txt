@@ -1,0 +1,12 @@
+Name:Palatial Charm
+ManaCost:W U
+Types:Instant
+A:SP$ Charm | Choices$ DBExile,DBPump,DBProtect
+SVar:DBExile:DB$ ChangeZone | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DelTrig | SpellDescription$ Exile target creature you control, then return it to the battlefield under its owner's control at the beginning of the next end step.
+SVar:DelTrig:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ TrigReturn | RememberObjects$ RememberedLKI | TriggerDescription$ Return exiled creature to the battlefield under its owner's control. | SubAbility$ DBCleanup
+SVar:TrigReturn:DB$ ChangeZone | Defined$ DelayTriggerRememberedLKI | Origin$ Exile | Destination$ Battlefield
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature | NumAtt$ 2 | NumDef$ 2 | KW$ Lifelink | SpellDescription$ Target creature gets +2/+2 and gains lifelink until end of turn.
+SVar:DBProtect:DB$ PumpAll | ValidCards$ Creature.YouCtrl+withFlying | KW$ Hexproof & Indestructible | SpellDescription$ Creatures you control with flying gain hexproof and indestructible until end of turn.
+DeckHints:Keyword$Flying
+Oracle:Choose one —\n• Exile target creature you control, then return it to the battlefield under its owner's control at the beginning of the next end step.\n• Target creature gets +2/+2 and gains lifelink until end of turn.\n• Creatures you control with flying gain hexproof and indestructible until end of turn.

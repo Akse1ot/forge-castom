@@ -1,0 +1,8 @@
+Name:Toxic Scarecrow
+ManaCost:2
+Types:Artifact Creature Scarecrow
+PT:2/1
+K:Menace
+A:AB$ Mana | Cost$ T | Produced$ Any | SubAbility$ DBLoseLife | SpellDescription$ Add one mana of any color. You lose 1 life.
+SVar:DBLoseLife:DB$ LoseLife | LifeAmount$ 1 | Defined$ You
+Oracle:{T}: Add one mana of any color. You lose 1 life.

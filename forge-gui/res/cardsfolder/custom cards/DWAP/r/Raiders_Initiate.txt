@@ -7,4 +7,4 @@ S:Mode$ Continuous | Affected$ Card.Self+enchanted,Card.Self+equipped | AddPower
 SVar:EnchantMe:Once
 SVar:EquipMe:Once
 DeckHints:Type$Equipment|Aura
-Oracle:Vigilance\nRaider’s Initiate gets +2/+1 as long as it’s enchanted or equipped.
+Oracle:Vigilance\nRaider's Initiate gets +2/+1 as long as it’s enchanted or equipped.

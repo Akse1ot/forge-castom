@@ -1,0 +1,10 @@
+Name:Return of Trakas
+ManaCost:1 B R
+Types:Enchantment Saga
+K:Chapter:3:DBPump,DBTorment,TrigDraw
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +3 | NumDef$ +3 | KW$ Menace | SpellDescription$ Target creature you control gets +3/+3 and gains menace until end of turn.
+SVar:DBTorment:DB$ Torment | Defined$ Opponent | SpellDescription$ Torment each opponent.
+SVar:TrigDraw:AB$ LoseLife | Cost$ Draw<2/You> | Defined$ You | LifeAmount$ 2 | SpellDescription$ You may draw two cards. If you do, you lose 2 life.
+SVar:PlayMain1:TRUE
+DeckHas:Ability$Torment
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Target creature you control gets +3/+3 and gains menace until end of turn.\nII — Torment each opponent. (To torment a player, that player loses 3 life unless they sacrifice a permanent or discard a card.)\nIII — You may draw two cards. If you do, you lose 2 life.

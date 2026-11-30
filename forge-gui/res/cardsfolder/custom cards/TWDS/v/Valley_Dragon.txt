@@ -1,0 +1,11 @@
+Name:Valley Dragon
+ManaCost:2 R G
+Types:Creature Dragon
+PT:4/4
+A:AB$ PutCounter | Cost$ 1 R G | Monstrosity$ 2
+T:Mode$ BecomeMonstrous | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ When this creature becomes monstrous, put a trample counter and a menace counter on it.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ Trample | CounterNum$ 1 | SubAbility$ DBMenace
+SVar:DBMenace:DB$ PutCounter | Defined$ Self | CounterType$ Menace | CounterNum$ 1
+DeckHas:Ability$Counters
+DeckHints:Ability$Proliferate
+Oracle:{1}{R}{G}: Monstrosity 2. (If this creature isn't monstrous, put two +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, put a trample counter and a menace counter on it.

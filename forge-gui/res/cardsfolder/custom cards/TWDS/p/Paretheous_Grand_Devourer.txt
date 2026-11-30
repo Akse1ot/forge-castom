@@ -1,0 +1,12 @@
+Name:Paretheous, Grand Devourer
+ManaCost:X R G
+Types:Legendary Creature Hydra
+PT:0/0
+K:etbCounter:P1P1:X
+A:AB$ PutCounter | Cost$ 3 R G | Monstrosity$ 4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self,Card.Other+!token+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigMonstrous | TriggerDescription$ Whenever CARDNAME or another nontoken enters under your control, target creature you control that isn't monstrous becomes monstrous.
+SVar:TrigMonstrous:DB$ PutCounter | ValidTgts$ Creature.YouCtrl+!IsMonstrous | TgtPrompt$ Select a nonmonstrous creature you control | Monstrosity$ 0 | SpellDescription$ Target creature you control that isn't monstrous becomes monstrous.
+SVar:X:Count$xPaid
+DeckHas:Ability$Counters
+DeckHints:Ability$Counters
+Oracle:Paretheous enters with X +1/+1 counters on it.\n{3}{R}{G}: Monstrosity 4.\nWhenever Paretheous or another nontoken enters under your control, target creature you control that isn't monstrous becomes monstrous.

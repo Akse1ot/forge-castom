@@ -1,0 +1,11 @@
+Name:Vengeant Ghoul
+ManaCost:2 B R
+Types:Creature Ghoul Soldier
+PT:4/3
+K:Haste
+K:First Strike
+K:Protection from white
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigTorment | TriggerDescription$ Whenever this creature attacks, torment defending player.
+SVar:TrigTorment:DB$ Torment | Defined$ TriggeredDefendingPlayer | Amount$ 1
+SVar:HasAttackEffect:TRUE
+Oracle:Haste, first strike, protection from white\nWhenever this creature attacks, torment defending player.

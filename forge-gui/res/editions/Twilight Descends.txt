@@ -469,7 +469,7 @@ Type=CUSTOM_SET
 462 R Charging Spirits
 463 R Chosen of Elizabeth
 464 M Compounding Whispers
-
+465 R The Consumers
 466 R Creeping Tendrils
 467 R Cult Phoenix
 468 R Cynari, the Effervescent
@@ -491,69 +491,166 @@ Type=CUSTOM_SET
 484 U Enigma Twins
 485 R Envoy of Nazalia
 486 M Eratia, Winged Saint
-
+487 U Essence Wipe
 488 R Eternal Anguish
+489 M Eyra, Living Screams
 490 R Eyra's Advance
-
+491 R Eyra's Hydra
+492 U Fantasy Charm
 493 R Fantasy Dragon
 494 R Fantasy Lurker
 495 M Fantasy Mare
-
+496 U Fantasy Twins
+497 R Fate's Apostle
 498 R Fervent Terrain
 499 R Flaying Nightmare
-
+500 M Flesh Swap
+501 M Forerunner Mythaes
+502 U Forest Recluse
+503 R Godmother Heidi
+504 U Gold Charm
+505 U Gold Twins
+506 U Gorging Nightmare Rats
+507 R Gory Hunter
 508 U Harbinger of Fumes
 509 R Harrowing Chateau
-
+510 C Harvester of the Past
 511 U Haunting Reflection
-
+512 R Heart of Horror
+513 R Innocent Spirits
 514 U Inquisitor Stockpile
 515 R Invade the Mind
 516 M Itaru, the Welcomer
-
+517 M Khiara, the Bewitched
 518 M Lady Elizabeth
-
+519 M Lailah, Matriarch's Cavalier
 520 M Levi Sira, the Sixthborn
-
+521 M Lily Sira, the Fifthborn
+522 R Living Nightmare
+523 M Maddened Mare
+524 M Madilyn Sira, the Thirdborn
 525 R Memories in the Past
-
+526 U Memory Charm
+527 U Memory Twins
+528 U Menacing Flesh Hound
+529 R Meyan, Voice of Spirits
 530 M Monument of the Domain
 531 R Mountainbear Knight
-
+532 R Mountainscale Drake
 533 U Mountaintop Scout
-
+534 U Neverending Drake
+535 U Nightmare Charm
+536 U Nightmare Twins
+537 R Nightmare Warden
 538 R Oozing Spider
-
+539 R Other Side of Sanity
+540 M Overpower
 541 U Palatial Angel
-
+542 U Palatial Charm
 543 M Palatial Dueler
-
+544 U Palatial Twins
+545 M Paretheous, Grand Devourer
+546 M Peculiar Angel
 547 U Peer Through the Realms
 548 R Priestess of Dying Light
 549 U Realm Stone
+550 U Realm Twins
 551 U Repentant Knight
-
+552 R Return of Trakas
+553 M See the Stars
+554 M Sightless Nightmare
+555 U Silver Charm
 556 R Silver Coating
-
-572 M Ulsay, the Fantasy Shaper
-
-577 R Veteran Commander
-
+557 U Silver Twins
+558 U Sira Charm
+559 U Sira Twins
 560 U Spirit Realm Banshee
+561 M Spirit Warden
+562 R Stalking Preadtors
+563 U Strip Away
 564 M Surrender
 565 M Sweet Surrender
 566 M Terrible Emanations
 567 R Terror of Humanity
-568 R The Consumers
+568 M Trakas, the Red Knight
 569 M Traversing Hydra
-
+570 M The Trinity
 571 M Twilight Grip
-
+572 M Ulsay, the Fantasy Shaper
+573 M Unleash Terror
+574 U Valley Dragon
+575 R Veil of Blood
+576 R Vengeant Ghoul
+577 R Veteran Commander
+579 R Volcanic Drake
 580 U Wicker Monster
-
+581 U Wistful Spirit
+582 U Wolf of the Black Moon
 583 R World Breach
-
+584 M Yivatina, Memory Delver
+585 R Revoke Reality
+586 R Adapting Construct
+587 U Ambush Blade
+588 R Ancient Sentinel
+589 M Assassin's Sword
+590 U Crested Shield
+591 C Guiding Lantern
+592 U Nightmare Pylon
+593 U Progress Twins
+594 U Realm Ring
+595 U Realm-Bound Blade
+596 U Silver Spear
+597 U Strange Dagger
+598 C Supplies
+599 U Toxic Scarecrow
+600 U Weathered Blade
+601 R Blood-Soaked Castle
+602 R Bloody Banquet Hall
+603 R Burning Port
+604 R Carved Wasteland
+605 R Chilling Plains
+606 R Consumed Wasteland
+607 R Cryptic Bosk
+608 R Cult Catacombs
+609 R Cult Refuge
+610 R Darkwoods of Estelle
+611 R Dream Grove
+612 R Edge of Nightfall
+613 R Estelle Delta
+614 R Evening Marsh
+615 R Expansive Sea
+616 R Fields of Menla
+617 R Forgotten Graveyard
+618 R Forsaken Cathedral
+619 R Fortuned Lagoon
+620 R Frozen Horizon
+621 R Glorian Fortress
 622 M House Sira
+623 R Ironweb Forest
+624 R Memory Falls
+625 R Mysterious Lake
+626 R Mysticridge Falls
+627 R Nightmare Channel
+628 M The Realm River
+629 R Refuge Town
+630 R Secluded Bulwark
+631 R Shadowed Fields
+632 R Shrine of the Forgotten
+633 R Snow-Covered Taiga
+634 R Snowfall Arches
+635 R Spirit Realm Valley
+636 R Sunken Mire
+637 R Sunrise City
+638 R Thicket Mountain Range
+639 R Tomb of the Fallen
+640 R Torment Tributary
+641 R Twilight Gate
+642 R Twilight Grassland
+643 R Twisted Garden
+644 R Umbral Castle
+645 R Underbog
+646 R Wintertide Cliffs
+647 R Zeren Cataract
 
 [tokens]
 

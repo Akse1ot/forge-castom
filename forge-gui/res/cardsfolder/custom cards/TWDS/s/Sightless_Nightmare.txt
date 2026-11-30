@@ -1,0 +1,13 @@
+Name:Sightless Nightmare
+ManaCost:2 B R
+Types:Creature Nightmare Bird
+PT:3/2
+K:Flying
+S:Mode$ CantBlock | ValidCard$ Card.Self | Description$ CARDNAME can't block.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player.Opponent | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDraw | OptionalDecider$ You | TriggerDescription$ Whenever CARDNAME deals combat damage to an opponent, you may discard a card. If you do, draw a card for each card you've discarded this turn and lose that much life.
+SVar:TrigDraw:AB$ Draw | Cost$ Discard<1/Card> | Defined$ You | NumCards$ X | SubAbility$ DBLoseLife
+SVar:DBLoseLife:DB$ LoseLife | Defined$ You | LifeAmount$ X
+SVar:X:PlayerCountDefinedYou$CardsDiscardedThisTurn
+DeckHas:Ability$Discard
+DeckHints:Ability$Discard & Keyword$Madness
+Oracle:Flying\nSightless Nightmare can't block.\nWhenever Sightless Nightmare deals combat damage to an opponent, you may discard a card. If you do, draw a card for each card you've discarded this turn and lose that much life.

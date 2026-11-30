@@ -12,4 +12,4 @@ S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 2 | AddToughness
 SVar:AttachAILogic:Pump
 DeckHas:Ability$Discard
 DeckHints:Type$Shaman
-Oracle:Enchant creature\nWhen Skadi’s Muster enters, you may discard a card. If you do or enchanted creature is a Shaman, draw a card.\nEnchanted creature gets +2/+2.
+Oracle:Enchant creature\nWhen Skadi's Muster enters, you may discard a card. If you do or enchanted creature is a Shaman, draw a card.\nEnchanted creature gets +2/+2.

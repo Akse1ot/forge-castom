@@ -1,0 +1,11 @@
+Name:Living Nightmare
+ManaCost:2 U B R
+Types:Creature Nightmare
+PT:5/4
+K:Flying
+K:Menace
+T:Mode$ SpellCast | ValidCard$ Card.withMadness | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you cast a spell with madness, creatures you control get +1/+1 and gain flying and menace until end of turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.YouCtrl | NumAtt$ 1 | NumDef$ 1 | KW$ Flying & Menace
+K:Madness:U B R
+DeckHints:Ability$Discard & Keyword$Madness
+Oracle:Flying, menace\nWhenever you cast a spell with madness, creatures you control get +1/+1 and gain flying and menace until end of turn.\nMadness {U}{B}{R}

@@ -1,0 +1,10 @@
+Name:Gorging Nightmare Rats
+ManaCost:1 B R
+Types:Creature Nightmare Rat
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When CARDNAME enters, each player discards a card.
+SVar:TrigDiscard:DB$ Discard | Defined$ Player | NumCards$ 1 | Mode$ TgtChoose
+K:Madness:B R
+DeckHas:Ability$Discard
+DeckHints:Keyword$Madness & Ability$Discard
+Oracle:When this creature enters, each player discards a card.\nMadness {B}{R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)

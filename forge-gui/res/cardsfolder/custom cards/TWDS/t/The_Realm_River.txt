@@ -1,0 +1,9 @@
+Name:The Realm River
+ManaCost:no cost
+Types:Legendary Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ LandTapped | Description$ The Realm River enters tapped unless its the first turn of the game.
+SVar:LandTapped:DB$ Tap | Defined$ Self | ETB$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ NE1
+SVar:X:Count$TotalTurns
+A:AB$ Mana | Cost$ T | Produced$ Combo G U R | SpellDescription$ Add {G}, {U}, or {R}.
+A:AB$ ChangeZone | Cost$ 1 T | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land | ChangeNum$ 1 | Mandatory$ True | Tapped$ True | AILogic$ AtOppEOT | SpellDescription$ Put a land card from your hand into play tapped.
+Oracle:The Realm River enters tapped unless its the first turn of the game.\n{T}: Add {G}, {U}, or {R}.\n{1}, {T}: Put a land card from your hand into play tapped.

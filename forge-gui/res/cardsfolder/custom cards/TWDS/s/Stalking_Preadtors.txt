@@ -1,0 +1,12 @@
+Name:Stalking Preadtors
+ManaCost:2 R G
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.YouCtrl+!token | TriggerZones$ Battlefield | Execute$ TrigBranch | TriggerDescription$ Whenever a nontoken creature enters under your control, if it has the greatest power among creatures you control, put two +1/+1 counters on it. Otherwise, draw a card.
+SVar:TrigBranch:DB$ Branch | BranchConditionSVar$ X | BranchConditionSVarCompare$ GEY | TrueSubAbility$ DBPutCounter | FalseSubAbility$ DBDraw
+SVar:DBPutCounter:DB$ PutCounter | Defined$ TriggeredCard | CounterType$ P1P1 | CounterNum$ 2
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:X:TriggeredCard$CardPower
+SVar:Y:Count$Valid Creature.YouCtrl$GreatestCardPower
+DeckHas:Ability$Counters
+DeckHints:Type$Creature
+Oracle:Whenever a nontoken creature enters under your control, if it has the greatest power among creatures you control, put two +1/+1 counters on it. Otherwise, draw a card.

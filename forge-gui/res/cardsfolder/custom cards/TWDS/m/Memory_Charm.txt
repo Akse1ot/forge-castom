@@ -1,0 +1,11 @@
+Name:Memory Charm
+ManaCost:G U
+Types:Instant
+A:SP$ Charm | Choices$ DBDraw,DBLand,DBCounter
+SVar:DBDraw:DB$ Draw | NumCards$ 2 | SubAbility$ DBDiscard | SpellDescription$ Draw two cards, then discard two cards.
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 2 | Mode$ TgtChoose
+SVar:DBLand:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land.YouCtrl | ChangeNum$ 1 | Tapped$ True | SpellDescription$ Put a land card from your hand onto the battlefield tapped.
+SVar:DBCounter:DB$ Counter | TargetType$ Spell | ValidTgts$ Creature.cmcGE4 | TgtPrompt$ Select target creature spell with mana value 4 or greater | SpellDescription$ Counter target creature spell with mana value 4 or greater.
+DeckHas:Ability$Discard
+DeckHints:Keyword$Madness & Ability$Delirium
+Oracle:Choose one —\n• Draw two cards, then discard two cards.\n• Put a land card from your hand onto the battlefield tapped.\n• Counter target creature spell with mana value 4 or greater.

@@ -7,4 +7,4 @@ T:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Battlefield | Execute$ TrigReturn 
 SVar:TrigReturn:DB$ ChangeZone | Origin$ Exile | Destination$ Battlefield | ChangeType$ Creature.ExiledWithSource | Hidden$ True | ChangeNum$ 1 | Mandatory$ True | GainControl$ True | RememberChanged$ True | SubAbility$ DBMakeHorror
 SVar:DBMakeHorror:DB$ Animate | Defined$ Remembered | Types$ Horror | RemoveCreatureTypes$ True | Duration$ Permanent | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-Oracle:When Winter’s Tomb enters, exile all creatures and all creature cards from all graveyards.\nAt the beginning of each upkeep, put a creature exiled with Winter’s Tomb onto the battlefield under your control. It becomes a horror.
+Oracle:When Winter's Tomb enters, exile all creatures and all creature cards from all graveyards.\nAt the beginning of each upkeep, put a creature exiled with Winter's Tomb onto the battlefield under your control. It becomes a horror.

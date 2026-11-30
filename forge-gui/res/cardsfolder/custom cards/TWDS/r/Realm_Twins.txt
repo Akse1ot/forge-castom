@@ -1,0 +1,10 @@
+Name:Realm Twins
+ManaCost:1 U R
+Types:Creature Spirit
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When CARDNAME enters, draw a card, then discard a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+S:Mode$ ReduceCost | ValidCard$ Card.MultiColor | Type$ Spell | Activator$ You | Amount$ 1 | Description$ Multicolored spells you cast cost {1} less to cast.
+SVar:BuffedBy:Card.MultiColor
+Oracle:When Realm Twins enters, draw a card, then discard a card.\nMulticolored spells you cast cost {1} less to cast.

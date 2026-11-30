@@ -1,0 +1,7 @@
+Name:Revoke Reality
+ManaCost:U UB B
+Types:Instant
+A:SP$ Charm | Choices$ DBCounter,DBDestroy
+SVar:DBCounter:DB$ Counter | TargetType$ Spell | ValidTgts$ Card.nonCreature | TgtPrompt$ Select target noncreature spell | SpellDescription$ Counter target noncreature spell.
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Creature.nonBlack | TgtPrompt$ Select target nonblack creature | SpellDescription$ Destroy target nonblack creature.
+Oracle:Choose one —\n• Counter target noncreature spell.\n• Destroy target nonblack creature.

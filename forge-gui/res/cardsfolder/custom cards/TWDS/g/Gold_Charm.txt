@@ -1,0 +1,10 @@
+Name:Gold Charm
+ManaCost:R W
+Types:Instant
+A:SP$ Charm | Choices$ DBToken,DBDoubleStrike,DBCantBlock
+SVar:DBToken:DB$ Token | TokenScript$ c_a_treasure_sac | TokenAmount$ 2 | TokenOwner$ You | TokenTapped$ True | SpellDescription$ Create two tapped Treasure tokens.
+SVar:DBDoubleStrike:DB$ Pump | ValidTgts$ Creature | KW$ Double Strike | SpellDescription$ Target creature gains double strike until end of turn.
+SVar:DBCantBlock:DB$ Effect | StaticAbilities$ STCantBlock | AILogic$ Evasion | SpellDescription$ Creatures your opponents control with power 4 or less can't block this turn.
+SVar:STCantBlock:Mode$ CantBlock | ValidCard$ Creature.OppCtrl+powerLE4 | Description$ Creatures your opponents control with power 4 or less can't block this turn.
+DeckHas:Ability$Token|Sacrifice & Type$Treasure|Artifact
+Oracle:Choose one —\n• Create two tapped Treasure tokens.\n• Target creature gains double strike until end of turn.\n• Creatures your opponents control with power 4 or less can't block this turn.

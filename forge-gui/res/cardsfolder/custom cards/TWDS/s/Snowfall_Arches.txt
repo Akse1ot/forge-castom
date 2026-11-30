@@ -1,0 +1,6 @@
+Name:Snowfall Arches
+ManaCost:no cost
+Types:Land Plains Island
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ LandTapped | ReplacementResult$ Updated | Description$ This land enters tapped unless there are three or more cards in your graveyard.
+SVar:LandTapped:DB$ Tap | Defined$ Self | ETB$ True | ConditionPresent$ Card.YouOwn | ConditionZone$ Graveyard | ConditionCompare$ LE2
+Oracle:({T}: Add {W} or {U}.)\nThis land enters tapped unless there are three or more cards in your graveyard.

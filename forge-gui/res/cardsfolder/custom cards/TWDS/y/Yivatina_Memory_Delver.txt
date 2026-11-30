@@ -1,0 +1,10 @@
+Name:Yivatina, Memory Delver
+ManaCost:2 G U
+Types:Legendary Creature Human Wizard
+PT:3/3
+A:AB$ ChooseCard | Cost$ T | Defined$ You | ChoiceZone$ Graveyard | Choices$ Card.nonLand+YouOwn | Amount$ 1 | Mandatory$ True | ChoiceDesc$ nonland card in your graveyard | SubAbility$ DBEffect | SpellDescription$ Choose a nonland card in your graveyard. You may cast it from your graveyard until end of turn. It gains delve. (Each card you exile from your graveyard while casting that spell pays for {1}.)
+SVar:DBEffect:DB$ Effect | RememberObjects$ ChosenCard | StaticAbilities$ STPlay | ExileOnMoved$ Graveyard | Duration$ UntilEndOfTurn
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRememberedIncarnation | AffectedZone$ Graveyard | MayPlay$ True | AddKeyword$ Delve | Description$ You may cast the chosen card from your graveyard until end of turn. It gains delve.
+DeckHas:Ability$Graveyard
+DeckHints:Ability$Mill|Discard|Surveil
+Oracle:{T}: Choose a nonland card in your graveyard. You may cast it from your graveyard until end of turn. It gains delve. (Each card you exile from your graveyard while casting that spell pays for {1}.)

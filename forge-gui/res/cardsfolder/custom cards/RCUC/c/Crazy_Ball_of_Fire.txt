@@ -1,0 +1,19 @@
+Name:Crazy Ball of Fire
+ManaCost:R
+Types:Instant
+K:Spree
+A:SP$ Charm | Choices$ DBDamage,DBExile,DBDiscard | MinCharmNum$ 1 | CharmNum$ 3
+SVar:DBDamage:DB$ DealDamage | ModeCost$ X | ValidTgts$ Planeswalker | TgtPrompt$ Select target planeswalker | NumDmg$ X | SpellDescription$ Crazy Ball of Fire deals X damage to target planeswalker.
+SVar:X:Count$xPaid
+SVar:DBExile:DB$ Dig | ModeCost$ 2 | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Exile the top card of your library. You may play that card next turn.
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay | Duration$ UntilTheEndOfYourNextTurn | SetChosenNumber$ NextTurn | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:NextTurn:Count$YourTurns/Plus.1
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRememberedIncarnation | AffectedZone$ Exile | MayPlay$ True | Condition$ PlayerTurn | CheckSVar$ CurrentTurn | SVarCompare$ EQStoredTurn | Description$ You may play the exiled card during your next turn.
+SVar:CurrentTurn:Count$YourTurns
+SVar:StoredTurn:Count$ChosenNumber
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBDiscard:DB$ Discard | ModeCost$ 1 R | Defined$ You | Mode$ Hand | SubAbility$ DBDraw | SpellDescription$ Discard your hand, then draw two cards.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2
+DeckHas:Ability$Discard
+DeckHints:Keyword$Madness & Ability$Graveyard
+Oracle:Spree (Choose one or more additional costs.)\n+ {X} — Crazy Ball of Fire deals X damage to target planeswalker.\n+ {2} — Exile the top card of your library. You may play that card next turn.\n+ {1}{R} — Discard your hand, then draw two cards.

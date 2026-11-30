@@ -1,0 +1,13 @@
+Name:Maddened Mare
+ManaCost:3 U B R
+Types:Creature Nightmare Horse
+PT:6/6
+K:Flying
+T:Mode$ Discarded | ValidCard$ Card | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Whenever a player discards a card, ABILITY
+SVar:TrigCharm:DB$ Charm | MinCharmNum$ 1 | CharmNum$ 3 | Choices$ DBDraw,DBDamage,DBToken
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+SVar:DBDamage:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 1 | SpellDescription$ CARDNAME deals 1 damage to each opponent.
+SVar:DBToken:DB$ Token | TokenScript$ b_2_1_nightmare_noblock | TokenOwner$ You | SpellDescription$ Create a 2/1 black Nightmare creature token that can't block.
+DeckHas:Ability$Token
+DeckHints:Ability$Discard
+Oracle:Flying\nWhenever a player discards a card, choose one or more —\n• Draw a card.\n• Maddened Mare deals 1 damage to each opponent.\n• Create a 2/1 black Nightmare creature token that can't block.

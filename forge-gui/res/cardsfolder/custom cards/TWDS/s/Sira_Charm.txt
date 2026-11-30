@@ -1,0 +1,9 @@
+Name:Sira Charm
+ManaCost:W B
+Types:Instant
+A:SP$ Charm | Choices$ DBSacrifice,DBPumpAll,DBLore
+SVar:DBSacrifice:DB$ Sacrifice | ValidTgts$ Player | SacValid$ Creature | SpellDescription$ Target player sacrifices a creature.
+SVar:DBPumpAll:DB$ PumpAll | ValidCards$ Creature.token+YouCtrl | KW$ Lifelink & Deathtouch | SpellDescription$ Creature tokens you control gain lifelink and deathtouch until end of turn.
+SVar:DBLore:DB$ AddOrRemoveCounter | ValidTgts$ Saga.YouCtrl | TgtPrompt$ Select target Saga you control | CounterType$ LORE | CounterNum$ 2 | DefinedPlayer$ You | StackDescription$ SpellDescription | SpellDescription$ Add or remove two lore counters from target Saga you control.
+DeckHints:Ability$Token & Type$Saga
+Oracle:Choose one —\n• Target player sacrifices a creature.\n• Creature tokens you control gain lifelink and deathtouch until end of turn.\n• Add or remove two lore counters from target Saga you control.

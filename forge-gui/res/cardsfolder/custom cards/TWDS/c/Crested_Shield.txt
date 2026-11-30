@@ -1,0 +1,8 @@
+Name:Crested Shield
+ManaCost:1
+Types:Artifact Equipment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAttach | TriggerDescription$ When this Equipment enters, attach it to target creature you control.
+SVar:TrigAttach:DB$ Attach | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control.
+S:Mode$ Continuous | AffectedDefined$ Equipped | Affected$ Creature | AddKeyword$ CantBeBlockedByAmount:GT1 | Description$ Equipped creature can't be blocked by more than one creature.
+K:Equip:2
+Oracle:When this Equipment enters, attach it to target creature you control.\nEquipped creature can't be blocked by more than one creature.\nEquip {2}

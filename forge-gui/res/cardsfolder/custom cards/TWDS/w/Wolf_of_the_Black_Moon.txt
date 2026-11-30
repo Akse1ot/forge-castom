@@ -1,0 +1,11 @@
+Name:Wolf of the Black Moon
+ManaCost:2 U B
+Types:Creature Nightmare Wolf
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When this creature enters, target opponent discard a card and you draw a card.
+SVar:TrigDiscard:DB$ Discard | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumCards$ 1 | Mode$ TgtChoose | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+K:Madness:1 U B
+DeckHas:Ability$Discard
+DeckHints:Ability$Discard
+Oracle:When this creature enters, target opponent discard a card and you draw a card.\nMadness {1}{U}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)

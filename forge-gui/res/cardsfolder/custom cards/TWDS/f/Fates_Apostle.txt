@@ -1,0 +1,10 @@
+Name:Fate's Apostle
+ManaCost:1 U R
+Types:Creature Human Wizard
+PT:1/2
+K:Coalesce
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When CARDNAME enters, ABILITY
+SVar:TrigCharm:DB$ Charm | Choices$ DBReturn,DBDamage
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | Origin$ Battlefield | Destination$ Hand | SpellDescription$ Return another target creature to its owner's hand.
+SVar:DBDamage:DB$ DamageAll | NumDmg$ 2 | ValidCards$ Creature | ValidDescription$ each creature. | SpellDescription$ CARDNAME deals 2 damage to each creature.
+Oracle:Coalesce (For every two cards you put into your graveyard from among cards you own in exile while casting this spell, this spell costs {1} less to cast.)\nWhen this creature enters, choose one —\n• Return another target creature to its owner's hand.\n• This creature deals 2 damage to each creature.

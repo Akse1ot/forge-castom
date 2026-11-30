@@ -1,0 +1,9 @@
+Name:Gory Hunter
+ManaCost:1 R G
+Types:Creature Beast Lizard
+PT:4/3
+A:AB$ PutCounter | Cost$ 4 | Monstrosity$ 2
+S:Mode$ Continuous | Affected$ Creature.YouCtrl+Other | AddAbility$ GrantMonstrosity | Description$ Other creatures you control have "{4}: Monstrosity 2."
+SVar:GrantMonstrosity:AB$ PutCounter | Cost$ 4 | Monstrosity$ 2
+DeckHas:Ability$Counters
+Oracle:{4}: Monstrosity 2. (If this creature isn't monstrous, put two +1/+1 counters on it and it becomes monstrous.)\nOther creatures you control have "{4}: Monstrosity 2." (If this creature isn't monstrous, put two +1/+1 counters on it and it becomes monstrous.)

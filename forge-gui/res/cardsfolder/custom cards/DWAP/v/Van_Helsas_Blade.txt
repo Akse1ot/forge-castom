@@ -6,4 +6,4 @@ SVar:TrigAttach:DB$ Attach | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | Target
 SVar:DBTap:DB$ Tap | ValidTgts$ Creature.NotDefinedParentTarget | ValidTgtsDesc$ another creature | TargetMin$ 0 | TargetMax$ 1
 S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 2 | AddToughness$ 1 | Description$ Equipped creature gets +2/+1.
 K:Equip:4
-Oracle:When Van Helsa’s Blade enters, attach it to up to one target creature you control, then tap up to one other target creature.\nEquipped creature gets +2/+1.\nEquip {4}
+Oracle:When Van Helsa's Blade enters, attach it to up to one target creature you control, then tap up to one other target creature.\nEquipped creature gets +2/+1.\nEquip {4}

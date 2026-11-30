@@ -1,0 +1,9 @@
+Name:Harvester of the Past
+ManaCost:1 G U
+Types:Creature Spirit Druid
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When CARDNAME enters, mill three cards.
+SVar:TrigMill:DB$ Mill | NumCards$ 3 | Defined$ You
+A:AB$ Mana | Cost$ T | Produced$ Combo G U | SpellDescription$ Add {G} or {U}.
+DeckHas:Ability$Graveyard|Mill
+Oracle:When this creature enters, mill three cards.\n{T}: Add {G} or {U}.

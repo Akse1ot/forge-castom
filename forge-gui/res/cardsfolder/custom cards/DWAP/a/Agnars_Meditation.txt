@@ -7,4 +7,4 @@ S:Mode$ Continuous | Affected$ Permanent.nonLegendary+YouCtrl | AddAbility$ ABMa
 SVar:ABMana:AB$ Mana | Cost$ T PayLife<1> | Produced$ Any | SpellDescription$ Add one mana of any color.
 DeckHas:Ability$Mana
 DeckHints:Type$Agnar
-Oracle:When Agnar’s Meditation enters, search your library and/or graveyard for an Agnar planeswalker card, reveal it, and put it into your hand. If you search your library this way, shuffle.\nNonlegendary permanents you control have “{T}, Pay 1 life: Add one mana of any color.”
+Oracle:When Agnar's Meditation enters, search your library and/or graveyard for an Agnar planeswalker card, reveal it, and put it into your hand. If you search your library this way, shuffle.\nNonlegendary permanents you control have “{T}, Pay 1 life: Add one mana of any color.”

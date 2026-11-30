@@ -1,0 +1,10 @@
+Name:Menacing Flesh Hound
+ManaCost:2 B R
+Types:Creature Ghoul Dog
+PT:4/3
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTorment | TriggerDescription$ When CARDNAME enters, you may sacrifice a creature. If you do, torment target player twice.
+SVar:TrigTorment:AB$ Torment | Cost$ Sac<1/Creature> | ValidTgts$ Player | TgtPrompt$ Select target player | Amount$ 2
+DeckHas:Ability$Sacrifice|Torment
+DeckHints:Ability$Token
+Oracle:Menace\nWhen this creature enters, you may sacrifice a creature. If you do, torment target player twice.

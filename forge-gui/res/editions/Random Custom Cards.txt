@@ -127,6 +127,13 @@ Type=CUSTOM_SET
 120 M Deadly Combat
 121 M Drainer of Blood
 122 M End of Times
+123 M Spider-Jace
+124 U Morning Ritual
+125 M Crazy Ball of Fire
+126 U Spring Back
+127 U Rhystic Buddy
+128 M Jenalix, Child Prodigy
+129 R Ridgeskull Ravager
 
 [tokens]
 1 br_1_1_fox_haste
@@ -134,6 +141,7 @@ Type=CUSTOM_SET
 3 br_3_3_zombie_horror
 4 g_1_1_snake_reach
 5 c_3_3_a_angel_flying
+6 c_a_exercise_sac
 
 [other]
 99 squish_land

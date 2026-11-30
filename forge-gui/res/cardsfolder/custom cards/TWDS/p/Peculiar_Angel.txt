@@ -1,0 +1,12 @@
+Name:Peculiar Angel
+ManaCost:3 U R
+Types:Creature Spirit Angel
+PT:4/4
+K:Flying
+K:Haste
+T:Mode$ DamageDone | ValidSource$ Creature.YouCtrl | ValidTarget$ Opponent | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever a creature you control deals combat damage to an opponent, CARDNAME deals 1 damage to that player and you draw a card.
+SVar:TrigDamage:DB$ DealDamage | Defined$ TriggeredTarget | NumDmg$ 1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:PlayMain1:TRUE
+SVar:HasAttackEffect:TRUE
+Oracle:Flying, haste\nWhenever a creature you control deals combat damage to an opponent, this creature deals 1 damage to that player and you draw a card.

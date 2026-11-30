@@ -1,0 +1,5 @@
+Name:Shrine of the Forgotten
+ManaCost:no cost
+Types:Land Swamp Mountain
+K:Echo:RG
+Oracle:({T}: Add {R} or {G}.)\nEcho {RG} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)

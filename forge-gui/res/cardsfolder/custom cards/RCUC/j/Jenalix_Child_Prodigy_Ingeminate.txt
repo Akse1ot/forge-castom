@@ -1,0 +1,18 @@
+Name:Jenalix, Child Prodigy
+ManaCost:1 U R
+Types:Legendary Creature Human Sorcerer
+PT:2/4
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCopy | TriggerDescription$ When Jenalix enters, copy target instant or sorcery spell you control. You may choose new targets for the copy.
+SVar:TrigCopy:DB$ CopySpellAbility | ValidTgts$ Instant.YouCtrl,Sorcery.YouCtrl | TargetType$ Spell | TgtPrompt$ Select target instant or sorcery spell you control | MayChooseTarget$ True
+DeckHints:Type$Instant|Sorcery
+AlternateMode:Adventure
+Oracle:Flash\nWhen Jenalix enters, copy target instant or sorcery spell you control. You may choose new targets for the copy.
+
+ALTERNATE
+
+Name:Ingeminate
+ManaCost:U R
+Types:Instant Adventure
+A:SP$ CopySpellAbility | ValidTgts$ Instant.YouCtrl,Sorcery.YouCtrl | TargetType$ Spell | TgtPrompt$ Select target instant or sorcery spell you control | MayChooseTarget$ True | SpellDescription$ Copy target instant or sorcery spell you control. You may choose new targets for the copy. (Then exile this card. You may cast the creature later from exile.)
+Oracle:Copy target instant or sorcery spell you control. You may choose new targets for the copy. (Then exile this card. You may cast the creature later from exile.)

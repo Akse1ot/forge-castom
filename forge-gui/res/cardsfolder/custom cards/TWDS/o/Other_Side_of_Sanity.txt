@@ -1,0 +1,10 @@
+Name:Other Side of Sanity
+ManaCost:X B R
+Types:Sorcery
+A:SP$ Discard | Defined$ Player | NumCards$ X | Mode$ TgtChoose | SubAbility$ DBLoseLife | SpellDescription$ Each player discards X cards and loses X life.
+SVar:DBLoseLife:DB$ LoseLife | Defined$ Player | LifeAmount$ X
+SVar:X:Count$xPaid
+K:Madness:X
+DeckHas:Ability$Discard
+DeckHints:Ability$Discard & Keyword$Madness|Flashback
+Oracle:Each player discards X cards and loses X life.\nMadness {X} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)

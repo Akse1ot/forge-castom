@@ -1,0 +1,9 @@
+Name:Strip Away
+ManaCost:1 U R
+Types:Instant
+K:Coalesce
+A:SP$ ChangeZone | ValidTgts$ Creature | Origin$ Battlefield | Destination$ Hand | SubAbility$ DBDamage | SpellDescription$ Return target creature to its owner's hand. CARDNAME deals damage equal to the creature's mana value to its owner.
+SVar:DBDamage:DB$ DealDamage | Defined$ TargetedOwner | NumDmg$ X
+SVar:X:Targeted$CardManaCost
+DeckHints:Ability$Exile
+Oracle:Coalesce (For every two cards you put into your graveyard from among cards you own in exile while casting this spell, this spell costs {1} less to cast.)\nReturn target creature to its owner's hand. Strip Away deals damage equal to the creature's mana value to its owner.

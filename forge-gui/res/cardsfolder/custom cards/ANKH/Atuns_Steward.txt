@@ -5,4 +5,4 @@ PT:4/3
 K:Flying
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigETB | TriggerDescription$ When CARDNAME enters, other creatures you control get +1/+1 until end of turn.
 SVar:TrigETB:DB$ PumpAll | ValidCards$ Creature.Other+YouCtrl | NumAtt$ 1 | NumDef$ 1
-Oracle:Flying\nWhen Atun’s Steward enters the battlefield, other creatures you control get +1/+1 until end of turn.
+Oracle:Flying\nWhen Atun's Steward enters the battlefield, other creatures you control get +1/+1 until end of turn.

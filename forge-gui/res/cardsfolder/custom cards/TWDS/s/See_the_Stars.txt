@@ -1,0 +1,9 @@
+Name:See the Stars
+ManaCost:6 W W U U
+Types:Sorcery
+A:SP$ AddTurn | NumTurns$ 1 | ExtraTurnDelayedTrigger$ DBDelTrig | ExtraTurnDelayedTriggerExecute$ TrigDraw | SpellDescription$ Take an extra turn after this one. At the beginning of that turn's upkeep, draw seven cards and gain 7 life.
+SVar:DBDelTrig:ThisTurn$ True | Mode$ Phase | Phase$ Upkeep | TriggerDescription$ At the beginning of that turn's upkeep, draw seven cards and gain 7 life.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 7 | SubAbility$ DBGainLife
+SVar:DBGainLife:DB$ GainLife | Defined$ You | LifeAmount$ 7
+DeckHas:Ability$LifeGain
+Oracle:Take an extra turn after this one. At the beginning of that turn's upkeep, draw seven cards and gain 7 life.

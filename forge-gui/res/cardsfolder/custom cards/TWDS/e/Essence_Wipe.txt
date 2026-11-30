@@ -1,0 +1,5 @@
+Name:Essence Wipe
+ManaCost:U R
+Types:Instant
+A:SP$ ChangeText | TargetType$ Spell | ValidTgts$ Creature | TgtZone$ Stack | TgtPrompt$ Select target creature spell | RemoveRulesText$ True | Duration$ Permanent | IsCurse$ True | SpellDescription$ Target creature spell loses all text.
+Oracle:Target creature spell loses all text.

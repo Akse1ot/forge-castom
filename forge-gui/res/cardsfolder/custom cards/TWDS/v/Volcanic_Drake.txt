@@ -1,0 +1,14 @@
+Name:Volcanic Drake
+ManaCost:X U R
+Types:Creature Drake
+PT:2/2
+K:Flying
+K:etbCounter:CHARGE:X
+SVar:X:Count$xPaid
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever you cast an instant or sorcery spell, this creature deals damage to each opponent equal to the number of charge counters on it.
+SVar:TrigDamage:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ Y
+SVar:Y:Count$CardCounters.CHARGE
+SVar:BuffedBy:Instant,Sorcery
+DeckHas:Ability$Counters
+DeckHints:Type$Instant|Sorcery & Ability$Proliferate
+Oracle:Flying\nThis creature enters with X charge counters on it.\nWhenever you cast an instant or sorcery spell, this creature deals damage to each opponent equal to the number of charge counters on it.

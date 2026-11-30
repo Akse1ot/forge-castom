@@ -1,0 +1,10 @@
+Name:Realm-Bound Blade
+ManaCost:3
+Types:Artifact Equipment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAttach | TriggerDescription$ When this Equipment enters, attach it to target creature you control.
+SVar:TrigAttach:DB$ Attach | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control.
+S:Mode$ Continuous | AffectedDefined$ Equipped | Affected$ Creature | AddPower$ X | AddToughness$ X | Description$ Equipped creature gets +1/+1 for each instant and sorcery card in your graveyard.
+SVar:X:Count$ValidGraveyard Instant.YouOwn,Sorcery.YouOwn
+K:Equip:2
+DeckHints:Type$Instant|Sorcery
+Oracle:When this Equipment enters, attach it to target creature you control.\nEquipped creature gets +1/+1 for each instant and sorcery card in your graveyard.\nEquip {2}

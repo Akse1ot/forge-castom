@@ -1,0 +1,7 @@
+Name:Spring Back
+ManaCost:U B
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Card | TargetType$ Spell | TgtZone$ Stack | TgtPrompt$ Select target spell | Origin$ Stack | Destination$ Hand | SubAbility$ DBDiscard | SpellDescription$ Return target spell to its owner's hand. That player discards a card.
+SVar:DBDiscard:DB$ Discard | Defined$ TargetedOwner | NumCards$ 1 | Mode$ TgtChoose
+DeckHas:Ability$Discard
+Oracle:Return target spell to its owner's hand. That player discards a card.

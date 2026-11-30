@@ -1,0 +1,8 @@
+Name:Lily Sira, the Fifthborn
+ManaCost:W B
+Types:Legendary Creature Elf Noble
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigLoseLife | TriggerDescription$ Whenever a creature you control dies, each opponent loses 1 life.
+SVar:TrigLoseLife:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1
+DeckHints:Ability$Sacrifice|Token
+Oracle:Whenever a creature you control dies, each opponent loses 1 life.

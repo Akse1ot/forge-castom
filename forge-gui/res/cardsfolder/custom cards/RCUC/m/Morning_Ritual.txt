@@ -1,0 +1,10 @@
+Name:Morning Ritual
+ManaCost:1 GW GW
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ At the beginning of your upkeep, create an exercise token and a food token. (An exercise token is an artifact with "{T}, Sacrifice this artifact: Target creature gets +1/+1 until end of turn.")
+SVar:TrigToken:DB$ Token | TokenScript$ c_a_exercise_sac,c_a_food_sac | TokenOwner$ You
+T:Mode$ TokenCreated | ValidPlayer$ You | ValidToken$ Card.token+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigLife | TriggerDescription$ Whenever you create a token, you gain 1 life.
+SVar:TrigLife:DB$ GainLife | Defined$ You | LifeAmount$ 1
+DeckHas:Ability$Token|LifeGain|Sacrifice & Type$Artifact|Food|Exercise
+DeckHints:Ability$Token
+Oracle:At the beginning of your upkeep, create an exercise token and a food token. (An exercise token is an artifact with "{T}, Sacrifice this artifact: Target creature gets +1/+1 until end of turn.")\nWhenever you create a token, you gain 1 life.

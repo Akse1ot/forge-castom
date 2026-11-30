@@ -21,12 +21,12 @@ Canister
 005 M Avatar of Authority @ Fredaugis
 006 C Border Sentry @ Nicholas Kole
 007 R Caretaker of the City @ elmolol
-008 C Census Enforcer @ Ignacio Baz&#225;n Lazcano
+008 C Census Enforcer @ Ignacio Bazan Lazcano
 009 R Clockwork Battlecrafter @ Liang Xing
 010 R Constant Scrutiny @ Noah Bradley
 011 U Consulate Emergency @ celarx
 012 C Consulate Faithful @ Gorrem
-013 C Courtroom Custodians @ 1oshuart
+013 C Courtroom Custodians @ Ioshuart
 014 C Crowd Dispersal @ brobossa
 015 C District Patroller @ Anna Malkova
 016 U Enforcer Knight @ Jaan-Paul van Eeden
@@ -35,7 +35,7 @@ Canister
 019 C Halt Innovation @ Kwok Shao Wen
 020 U Heroic Valor @ nosaj7541
 021 U House Arrest @ Damien Malinvaud
-022 C Hunting Roc @ Gonzalo Ord&#243;&#241;ez Arias
+022 C Hunting Roc @ Gonzalo Ordonez Arias
 023 C Induction Field @ darkenter
 024 U Isolated Citizen @ zartos at strikingly
 025 C Kindly Guard @ Hendry Iwanaga
@@ -47,7 +47,7 @@ Canister
 031 R Skyship Admiral @ arsenixc_fitire
 032 U Soldier of Tomorrow @ Luke Mancini
 033 C Sudden Armor @ Blake Henriksen
-034 U Suljet’s Perfection @ leadheavy
+034 U Suljet's Perfection @ leadheavy
 035 C Timid Citizen @ Cristi Balanescu
 036 R Transhumanism @ ryan_davio
 037 C Access Denied I @ Dmitry Desyatov
@@ -66,7 +66,7 @@ Canister
 050 C Hungry Hippo @ Patsy Lindamood
 051 C Ionosphere Hunter @ Tansie Stephens
 052 M Jace, Oath Keeper @ Noxypia
-053 C Jace’s Informant @ Luis Melo
+053 C Jace's Informant @ Luis Melo
 054 C Jump Ahead @ Jean-Paul Van Eeeden
 055 U Lurking Crustacean @ Alex Konstad
 056 C Magnetic Repulse @ Bogdan_MRK
@@ -103,7 +103,7 @@ Canister
 087 C Living Autopsy @ ahbeejieh
 088 U Make Obsolete @ arsenicinshell
 089 M Materialism @ realnam
-090 C Mortician’s Work @ Vadim Marchenkov
+090 C Mortician's Work @ Vadim Marchenkov
 091 C Naga Drowner @ Ryan Barger
 092 R Nothing Lost @ macrebisz
 093 C Outlands Abomination @ Mateusz Ozminski
@@ -113,7 +113,7 @@ Canister
 097 U Shady Consultant @ bayardwu
 098 C Sky Pirate @ Daniel Kamarudin
 099 C Stamp Out @ Christian Quinot
-100 C Subduing Strike @ St&#233;phane Ducher
+100 C Subduing Strike @ Stephane Ducher
 101 C Temple Rats @ Carl Frank
 102 C Tigrala Ravagers @ Hendry Iwanaga
 103 R Tiran, Judge of the Fifth Court @ EveVentrue
@@ -127,7 +127,7 @@ Canister
 111 C Chainbound Ogre @ Alagoth Games
 112 M Chandra, Heart of the Revolt @ Jason Chan
 113 U Chandras Catharsis @ Aldin Viray
-114 U Chandra’s Greater Fury @ Ronald Prasetya Darma
+114 U Chandra's Greater Fury @ Ronald Prasetya Darma
 115 C Civil Unrest @ Kentaro Kanamoto
 116 U Combustion Engineer @ ArtMagix
 117 R Crazy Conspiracy @ Thomas Wievegg
@@ -137,7 +137,7 @@ Canister
 121 U Flamewatcher Giant @ Grace Liu
 122 C Freedom Fighter @ sakimichan
 123 C Ghirapur Gearcrafter @ Victor Adame Minguez
-124 C Ghirapur Technician @ Ignacio Baz&#225;n Lazcano
+124 C Ghirapur Technician @ Ignacio Bazan Lazcano
 125 C Jintara Cannoneer @ Jubjubjedi
 126 U Meddling Instigator @ Igor Kieryluk
 127 C Munitions Thief @ Jason Nguyen
@@ -151,8 +151,8 @@ Canister
 135 R Rooftop Thief @ Mike Capprotti
 136 C Scouring Sands @ Dinhosaur
 137 C Sieze Supplies @ Luis Lasahido
-138 R Siv’s Legacy @ Sergey Mikrob
-139 U Siv’s Messenger @ Luis Melo
+138 R Siv's Legacy @ Sergey Mikrob
+139 U Siv's Messenger @ Luis Melo
 140 C Tigrala Pugilist @ Lorenz Hideyoshi Ruwwe
 141 U Unwilling Recruit @ Paul Guzenko
 142 C Vanara Thrillseeker @ Qiang Xiang
@@ -189,7 +189,7 @@ Canister
 173 U Primal Resistance @ Lorenz Hideyoshi Ruwwe
 174 C Rhox Savage @ Angel Palacios
 175 C Rise Up I @ NathanParkArt
-176 U Tigrala Wildfist @ Antonio Jos&#233; Manzanedo
+176 U Tigrala Wildfist @ Antonio Jose; Manzanedo
 177 R Untamed Hydra @ Darkcloud013
 178 C Vanara Terror @ DeviantMidget
 179 U Wealthy Man @ mariusbota
@@ -205,13 +205,13 @@ Canister
 189 R Consulate Baron @ Ryan Barger
 190 U Corrupt Lieutenant @ Benedick Bana
 191 U Galvanic Investiture @ Jose Vega
-192 R Garuda Windmaster @ Juan Arrabal Hern&#225;ndez
+192 R Garuda Windmaster @ Juan Arrabal Hernandez
 193 U Naga Spymaster @ John Stone
 194 R Outland Apex @ Kim Sung Hwan
 195 U Ruthless Collector @ Bopchara
 196 R Ruzzio and Aziria @ michalivan
 197 R Siv Katari, Rebel Technician @ Anthony Wolff
-198 U Siv’s Lieutenant @ hgjart
+198 U Siv's Lieutenant @ hgjart
 199 M Suljet, the Cog Mind @ Julie Dillon
 200 R Undercity Negotiator @ Saryth Chareonpanichkul
 201 R Valiant Effort @ junc
@@ -232,7 +232,7 @@ Canister
 216 C Explosive Apparatus @ Kwok Shao Wen
 217 C Gearcrafted Gardener @ Julie Dillon
 218 C Jetpack @ likaspapaya
-219 U Malfunctioning Ravager @ Rams&#233;s Mel&#233;ndez
+219 U Malfunctioning Ravager @ Ramses Melendez
 220 U Mana Drone @ Tobias Watzl
 221 U Matrix Resonator @ Luke Mancini
 222 C Mechanical Mutt @ Fatafortuna
@@ -275,4 +275,4 @@ Canister
 003 c_1_1_a_thopter_flying @ Vasilyna Holod
 
 [other]
-004 emblem_chandra_heart_of_the_revolt
+004 emblem_chandra_heart_of_the_revolt @ Jason Chan

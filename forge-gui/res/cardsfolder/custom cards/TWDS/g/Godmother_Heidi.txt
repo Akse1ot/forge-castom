@@ -1,0 +1,10 @@
+Name:Godmother Heidi
+ManaCost:2 W B
+Types:Legendary Creature Elf Noble
+PT:3/3
+R:Event$ Moved | ActiveZones$ Battlefield | Origin$ Battlefield | Destination$ Graveyard | ValidLKI$ Creature.YouCtrl+powerLTX | Optional$ True | OptionalDecider$ You | ReplaceWith$ Exile | Description$ If a creature you control with power less than CARDNAME's power would die, you may exile it instead.
+SVar:Exile:DB$ ChangeZone | Origin$ Battlefield | Destination$ Exile | Defined$ ReplacedCard
+SVar:X:Count$CardPower
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ At the beginning of your end step, put a card exiled with CARDNAME onto the battlefield under your control.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Exile | Destination$ Battlefield | ChangeType$ Card.ExiledWithSource | Hidden$ True | Mandatory$ True | ChangeNum$ 1 | GainControl$ True
+Oracle:If a creature you control with power less than Godmother Heidi's power would die, you may exile it instead.\nAt the beginning of your end step, put a card exiled with Godmother Heidi onto the battlefield under your control.

@@ -1,0 +1,10 @@
+Name:Spider-Jace
+ManaCost:1 U U
+Types:Legendary Creature Human Spider Wizard
+PT:1/3
+K:Flying
+K:Web-slinging:U
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When Spider-Jace enters, draw three cards then put two cards from your hand on top of your library.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 3 | SubAbility$ DBChangeZone
+SVar:DBChangeZone:DB$ ChangeZone | Origin$ Hand | Destination$ Library | ChangeType$ Card | ChangeNum$ 2 | LibraryPosition$ 0 | Mandatory$ True | Reorder$ True
+Oracle:Flying\nWeb-slinging {U} (You may cast this spell for {U} if you also return a tapped creature you control to its owner's hand.)\nWhen Spider-Jace enters, draw three cards then put two cards from your hand on top of your library.

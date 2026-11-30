@@ -1,0 +1,8 @@
+Name:Wistful Spirit
+ManaCost:G U
+Types:Creature Spirit
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ Landfall — Whenever a land enters under your control, mill four cards.
+SVar:TrigMill:DB$ Mill | NumCards$ 4 | Defined$ You
+DeckHas:Ability$Graveyard
+Oracle:Landfall — Whenever a land enters under your control, mill four cards.

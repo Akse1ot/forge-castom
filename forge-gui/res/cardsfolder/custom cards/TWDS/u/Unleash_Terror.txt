@@ -1,0 +1,8 @@
+Name:Unleash Terror
+ManaCost:1 U B
+Types:Sorcery
+A:SP$ ChooseCard | Cost$ 1 U B | Defined$ You | ChoiceZone$ Graveyard | Choices$ Card.nonLand | Amount$ 1 | AtRandom$ True | Mandatory$ True | Reveal$ True | SubAbility$ DBPlay | StackDescription$ SpellDescription | SpellDescription$ Choose a nonland card from all graveyards at random. If the chosen card is an instant or sorcery, you may cast it without paying its mana cost. If the chosen card is a permanent, you may put it onto the battlefield under your control.
+SVar:DBPlay:DB$ Play | Defined$ ChosenCard | ValidSA$ Spell | WithoutManaCost$ True | Optional$ True | ConditionDefined$ ChosenCard | ConditionPresent$ Instant,Sorcery | SubAbility$ DBPermanent
+SVar:DBPermanent:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | Optional$ True | ConditionDefined$ ChosenCard | ConditionPresent$ Permanent
+DeckHints:Ability$Mill|Discard|Surveil
+Oracle:Choose a nonland card from all graveyards at random. If the chosen card is an instant or sorcery, you may cast it without paying its mana cost. If the chosen card is a permanent, you may put it onto the battlefield under your control.

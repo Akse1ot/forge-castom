@@ -1,0 +1,15 @@
+Name:The Trinity
+ManaCost:5 W B
+Types:Legendary Creature Angel Noble
+PT:6/6
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ X | EffectZone$ All | Description$ The Trinity costs {1} less to cast for each legendary permanent you control.
+SVar:X:Count$Valid Permanent.Legendary+YouCtrl
+K:Flying
+K:Lifelink
+K:Vigilance
+K:Hexproof
+K:Indestructible
+S:Mode$ Continuous | Affected$ Permanent.Legendary+Other+YouCtrl | AddKeyword$ Hexproof & Indestructible | Description$ Other legendary permanents you control have hexproof and indestructible.
+SVar:BuffedBy:Permanent.Legendary
+DeckHints:Type$Legendary
+Oracle:The Trinity costs {1} less to cast for each legendary permanent you control.\nFlying, lifelink, vigilance, hexproof, indestructible\nOther legendary permanents you control have hexproof and indestructible.

@@ -1,0 +1,10 @@
+Name:Madilyn Sira, the Thirdborn
+ManaCost:2 W B
+Types:Legendary Creature Elf Noble
+PT:4/3
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Vessel.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigSacrifice | TriggerDescription$ Whenever a Vessel enters under your control, you may sacrifice a Vessel.
+SVar:TrigSacrifice:DB$ Sacrifice | Defined$ You | SacValid$ Vessel | Optional$ True
+DeckHas:Ability$Sacrifice
+DeckHints:Type$Vessel
+Oracle:Menace\nWhenever a Vessel enters under your control, you may sacrifice a Vessel.

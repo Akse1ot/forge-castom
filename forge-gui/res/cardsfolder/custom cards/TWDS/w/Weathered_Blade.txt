@@ -1,0 +1,12 @@
+Name:Weathered Blade
+ManaCost:1
+Types:Artifact Equipment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAttach | TriggerDescription$ When this Equipment enters, attach it to target creature you control.
+SVar:TrigAttach:DB$ Attach | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control.
+S:Mode$ Continuous | AffectedDefined$ Equipped | Affected$ Creature | AddPower$ X | AddToughness$ X | Description$ As long as an opponent has more cards in hand than you, equipped creature gets +X/+X, where X is the difference.
+SVar:X:SVar$Difference/LimitMin.0
+SVar:Difference:PlayerCountOpponents$HighestCardsInHand/Minus.Y
+SVar:Y:Count$ValidHand Card.YouOwn
+K:Equip:Discard<1/Card>
+DeckHas:Ability$Discard
+Oracle:When this Equipment enters, attach it to target creature you control.\nAs long as an opponent has more cards in hand than you, equipped creature gets +X/+X, where X is the difference.\nEquip—Discard a card.

@@ -14,6 +14,6 @@ Type=CUSTOM_SET
 007 U Elladan and Elrohir
 008 R Elrond, Kind as Summer
 009 R Council Chamber
-010 R Elrond’s Library
+010 R Elrond's Library
 011 R The Hall of Fire
 012 R The Last Homely House

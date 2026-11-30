@@ -1,0 +1,11 @@
+Name:Heart of Horror
+ManaCost:1 U B
+Types:Legendary Creature Nightmare
+PT:4/2
+K:Menace
+K:Deathtouch
+T:Mode$ Discarded | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you discard a card, target creature gets +X/+X and gains menace until end of turn, where X is that card's mana value.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Creature | NumAtt$ X | NumDef$ X | KW$ Menace
+SVar:X:TriggeredCard$CardManaCost
+DeckHints:Ability$Discard
+Oracle:Menace, deathtouch\nWhenever you discard a card, target creature gets +X/+X and gains menace until end of turn, where X is that card's mana value.

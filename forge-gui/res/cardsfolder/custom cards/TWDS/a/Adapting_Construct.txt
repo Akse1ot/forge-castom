@@ -1,0 +1,10 @@
+Name:Adapting Construct
+ManaCost:3
+Types:Artifact Creature Construct
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature enters or dies, return target artifact card from your graveyard to your hand.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | Secondary$ True | TriggerDescription$ When this creature enters or dies, return target artifact card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ValidTgts$ Artifact | TargetsWithDefinedController$ TriggeredCardController | TgtPrompt$ Select target artifact card from your graveyard.
+SVar:SacMe:1
+DeckHints:Type$Artifact
+Oracle:When this creature enters or dies, return target artifact card from your graveyard to your hand.

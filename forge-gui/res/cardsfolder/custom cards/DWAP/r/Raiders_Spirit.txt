@@ -6,4 +6,4 @@ T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.S
 SVar:TrigToken:DB$ Token | TokenAmount$ 2 | TokenScript$ b_2_1_berserker
 SVar:PlayMain1:TRUE
 DeckHas:Ability$Token
-Oracle:Creature tokens you control get +1/+1 and have vigilance.\nWhen Raider’s Spirit enters, create two 2/1 black Berserker creature tokens.
+Oracle:Creature tokens you control get +1/+1 and have vigilance.\nWhen Raider's Spirit enters, create two 2/1 black Berserker creature tokens.

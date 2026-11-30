@@ -1,0 +1,6 @@
+Name:Realm Ring
+ManaCost:3
+Types:Artifact
+A:AB$ Mana | Cost$ T | Produced$ C | Amount$ 2 | AILogic$ ManaRitual | AINoRecursiveCheck$ True | SpellDescription$ Add {C}{C}.
+DeckHints:Color$Colorless & Type$Artifact|Eldrazi|Karn|Ugin
+Oracle:{T}: Add {C}{C}.

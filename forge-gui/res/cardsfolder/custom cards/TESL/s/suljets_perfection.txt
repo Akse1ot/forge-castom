@@ -1,4 +1,4 @@
-Name:Suljet’s Perfection
+Name:Suljet's Perfection
 ManaCost:4 W
 Types:Sorcery
 A:SP$ Charm | MinCharmNum$ 1 | CharmNum$ 2 | Choices$ DBReturn,DBDestroy

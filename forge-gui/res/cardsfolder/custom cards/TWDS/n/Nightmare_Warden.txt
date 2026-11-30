@@ -1,0 +1,12 @@
+Name:Nightmare Warden
+ManaCost:3 U B
+Types:Creature Nightmare
+PT:5/5
+K:Flash
+T:Mode$ DamageDone | ValidSource$ Card.OppCtrl,Emblem.OppCtrl | ValidTarget$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigLoseLife | TriggerDescription$ Whenever a source an opponent controls deals damage to CARDNAME, that source's controller loses that much life.
+SVar:TrigLoseLife:DB$ LoseLife | Defined$ TriggeredSourceController | LifeAmount$ X
+SVar:X:TriggerCount$DamageAmount
+SVar:HasCombatEffect:TRUE
+K:Madness:2 U B
+DeckHints:Ability$Discard
+Oracle:Flash\nWhenever a source an opponent controls deals damage to this creature, that source's controller loses that much life.\nMadness {2}{U}{B}

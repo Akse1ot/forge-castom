@@ -1,0 +1,5 @@
+Name:Burning Port
+ManaCost:no cost
+Types:Land Swamp Mountain
+K:Echo:RW
+Oracle:({T}: Add {R} or {W}.)\nEcho {RW} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)

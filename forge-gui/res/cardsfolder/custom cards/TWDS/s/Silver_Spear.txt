@@ -1,0 +1,10 @@
+Name:Silver Spear
+ManaCost:4
+Types:Artifact Equipment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAttach | TriggerDescription$ When this Equipment enters, attach it to target creature you control.
+SVar:TrigAttach:DB$ Attach | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control.
+S:Mode$ Continuous | AffectedDefined$ Equipped | Affected$ Creature | AddPower$ 4 | AddToughness$ 4 | AddTrigger$ SpearTrigger | Description$ Equipped creature gets +4/+4 and has "Whenever this creature deals combat damage to a player, exile that player's graveyard."
+SVar:SpearTrigger:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ SpearExile | TriggerDescription$ Whenever this creature deals combat damage to a player, exile that player's graveyard.
+SVar:SpearExile:DB$ ChangeZoneAll | Defined$ TriggeredTarget | Origin$ Graveyard | Destination$ Exile | ChangeType$ Card
+K:Equip:3
+Oracle:When this Equipment enters, attach it to target creature you control.\nEquipped creature gets +4/+4 and has "Whenever this creature deals combat damage to a player, exile that player's graveyard."\nEquip {3}

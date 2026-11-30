@@ -7,4 +7,4 @@ T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.S
 SVar:TrigExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ValidTgts$ Card | SubAbility$ DBLoseLife | TgtPrompt$ Select target card in a graveyard | RememberChanged$ True | IsCurse$ True
 SVar:DBLoseLife:DB$ LoseLife | Defined$ RememberedOwner | LifeAmount$ 2 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-Oracle:Flying\nWhen Ashiok’s Phantasm enters the battlefield, you may exile target card from a graveyard. If you do, that card’s owner loses 2 life.
+Oracle:Flying\nWhen Ashiok's Phantasm enters the battlefield, you may exile target card from a graveyard. If you do, that card’s owner loses 2 life.

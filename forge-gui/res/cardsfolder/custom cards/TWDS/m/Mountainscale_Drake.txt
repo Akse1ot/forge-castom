@@ -1,0 +1,11 @@
+Name:Mountainscale Drake
+ManaCost:4 U R
+Types:Creature Drake
+PT:5/5
+K:Flying
+K:Haste
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever you cast an instant or sorcery spell, CARDNAME deals 3 damage to any target.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ 3
+SVar:BuffedBy:Instant,Sorcery
+DeckHints:Type$Instant|Sorcery
+Oracle:Flying, haste\nWhenever you cast an instant or sorcery spell, this creature deals 3 damage to any target.

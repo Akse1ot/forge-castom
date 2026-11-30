@@ -1,0 +1,5 @@
+Name:Memory Falls
+ManaCost:no cost
+Types:Land Swamp Mountain
+K:Echo:GU
+Oracle:({T}: Add {G} or {U}.)\nEcho {GU} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
