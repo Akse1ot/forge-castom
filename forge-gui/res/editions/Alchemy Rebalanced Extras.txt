@@ -1,0 +1,21 @@
+[metadata]
+Code=AREX
+Date=2026-11-30
+Name=Alchemy Rebalanced Extras
+Type=Custom_Set
+
+[cards]
+1 C A-Unholy Heat
+2 U A-Divide by Zero
+3 U A-Kumano Faces Kakkazan
+4 R A-Baba Lysaga, Night Witch
+5 R A-Esika's Chariot
+6 R A-Faceless Haven
+7 R A-Fires of Invention
+8 R A-Hullbreaker Horror
+9 R A-Luminarch Aspirant
+10 R A-Monster Manual
+11 M A-Alrund's Epiphany
+12 M A-Goldspan Dragon
+13 M A-Omnath, Locus of Creation
+14 M A-The Meathook Massacre
