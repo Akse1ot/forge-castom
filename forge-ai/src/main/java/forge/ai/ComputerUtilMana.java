@@ -87,15 +87,23 @@ public class ComputerUtilMana {
     static boolean canPayManaCostForAlternatives(final ManaCostBeingPaid cost, final SpellAbility sa,
             final Player ai, final boolean effect, final CardCollectionView sources, final int reservedLife) {
         final ManaCostBeingPaid trial = new ManaCostBeingPaid(cost);
+        final boolean xPayment = trial.getReplaceableX() > 0;
+        if (xPayment) {
+            trial.setOtherLifeForX(reservedLife);
+        }
         final List<SpellAbility> payment = payManaCost(trial, sa, ai, true, true, effect, sources);
         if (payment == null) {
             return false;
         }
-        // Conservatively reserve life for every Phyrexian shard; the trial does not report which used life.
-        int life = reservedLife;
-        for (ManaCostShard shard : cost.getUnpaidShards()) {
-            if (shard.isPhyrexian() || (shard.isBlack() && ai.hasKeyword("PayLifeInsteadOf:B"))) {
-                life += 2;
+        int life = reservedLife + trial.getLifeForX();
+        if (xPayment) {
+            life += trial.getLifeForOtherShards();
+        } else {
+            // Ordinary trials conservatively reserve life for each possible Phyrexian payment.
+            for (ManaCostShard shard : cost.getUnpaidShards()) {
+                if (shard.isPhyrexian() || (shard.isBlack() && ai.hasKeyword("PayLifeInsteadOf:B"))) {
+                    life += 2;
+                }
             }
         }
         for (SpellAbility manaAbility : payment) {
@@ -154,6 +162,30 @@ public class ComputerUtilMana {
     }
     public static boolean payManaCost(final Cost cost, final Player ai, final SpellAbility sa, final boolean effect) {
         return payManaCost(cost, sa, ai, false, 0, true, effect);
+    }
+
+    static boolean payManaCost(final ManaCost actual, final CostPartMana part, final SpellAbility sa, final Player ai) {
+        final CostPayment payment = XPayment.activePayment(ai, sa, part);
+        final ManaCostBeingPaid mana = calculateManaCost(new Cost(actual, false), sa, ai, false, 0, false, true,
+                payment == null ? null : part, payment == null ? 0 : payment.getOtherLifeForX());
+        if (payManaCost(mana, sa, ai, false, true, false) == null) {
+            return false;
+        }
+        if (payment != null && mana.getLifeForX() > 0) {
+            payment.reserveXLife(ai, mana.getLifeForX());
+        }
+        return true;
+    }
+
+    /** Returns the life burden of a playable X value, or -1 when the cost cannot be paid. */
+    public static int estimateXPaymentLife(final SpellAbility sa, final Player ai) {
+        final ManaCostBeingPaid mana = calculateManaCost(sa.getPayCosts(), sa, ai, true, 0, false);
+        final List<SpellAbility> sources = payManaCost(mana, sa, ai, true, true, false);
+        if (sources == null) {
+            return -1;
+        }
+        return mana.getLifeForX() + mana.getOtherLifeForX() + mana.getLifeForOtherShards()
+                + tapDamage(ai, sources) + sources.stream().mapToInt(ComputerUtilMana::getLifeCost).sum();
     }
     private static boolean payManaCost(final Cost cost, final SpellAbility sa, final Player ai, final boolean test, final int extraMana, boolean checkPlayable, final boolean effect) {
         ManaCostBeingPaid manaCost = calculateManaCost(cost, sa, ai, test, extraMana, effect);
@@ -926,6 +958,10 @@ public class ComputerUtilMana {
         boolean hasConverge = sa.getHostCard().hasConverge();
         Multimap<ManaCostShard, SpellAbility> sourcesForShards =
                 getSourcesForShards(cost, sa, ai, test, checkPlayable, hasConverge, availableSources);
+        final boolean canReplaceX = cost.getReplaceableX() > 0;
+        if (sourcesForShards == null && canReplaceX) {
+            sourcesForShards = ArrayListMultimap.create();
+        }
 
         int testEnergyPool = ai.getCounters(CounterEnumType.ENERGY);
         int testLifeSpent = 0;
@@ -1014,14 +1050,31 @@ public class ComputerUtilMana {
             }
 
             if (saPayment == null) {
+                if (canReplaceX && toPay == ManaCostShard.GENERIC) {
+                    final int units = cost.getGenericManaAmount();
+                    final int manaLife = test ? testLifeSpent + phyLifeToPay - 2 : 0;
+                    final int otherLife = cost.getOtherLifeForX() + manaLife;
+                    final int floor = ai.cantLoseForZeroOrLessLife() ? 0 : ComputerUtilCost.lifeToKeep(sa, 1);
+                    final int damage = tapDamage(ai, paymentList);
+                    if (units <= XPayment.maxLifeUnits(cost, ai, sa, otherLife)
+                            && (long) units * cost.getLifePerX() + otherLife + floor + damage <= XPayment.unreservedLife(ai)) {
+                        cost.payXWithLife(units);
+                        continue;
+                    }
+                }
                 boolean lifeInsteadOfBlack = toPay.isBlack() && ai.hasKeyword("PayLifeInsteadOf:B");
+                final int sharedLife = canReplaceX ? cost.getOtherLifeForX() + cost.getLifeForX()
+                        + (test ? testLifeSpent : 0) : 0;
                 if ((!toPay.isPhyrexian() && !lifeInsteadOfBlack)
-                        || !canPayLifeForManaShard(ai, sa, phyLifeToPay)) {
+                        || !canPayLifeForManaShard(ai, sa, phyLifeToPay + sharedLife)) {
                     // cannot pay
                     break;
                 }
                 if (test) {
                     phyLifeToPay += 2;
+                    if (canReplaceX) {
+                        cost.recordLifeForOtherShard(2);
+                    }
                 }
 
                 if (sa.hasParam("AIPhyrexianPayment")) {
@@ -2061,6 +2114,11 @@ public class ComputerUtilMana {
     }
 
     private static ManaCostBeingPaid calculateManaCost(final Cost cost, final SpellAbility sa, final Player payer, final boolean test, final int extraMana, final boolean effect, final boolean adjusted) {
+        return calculateManaCost(cost, sa, payer, test, extraMana, effect, adjusted, null, 0);
+    }
+
+    private static ManaCostBeingPaid calculateManaCost(final Cost cost, final SpellAbility sa, final Player payer, final boolean test,
+            final int extraMana, final boolean effect, final boolean adjusted, final CostPartMana paymentPart, final int otherLife) {
         Card host = sa.getHostCard();
         Zone castFromBackup = null;
         if (test && sa.isSpell() && !host.isInZone(ZoneType.Stack)) {
@@ -2109,6 +2167,10 @@ public class ComputerUtilMana {
             }
             if (xCounter > 0) {
                 manaCost.setXManaCostPaid(manaToAdd / xCounter, xColor);
+                XPayment.prepare(manaCost, test ? manapart : paymentPart, sa, manaToAdd / xCounter, effect);
+                if (manaCost.getLifePerX() > 0) {
+                    manaCost.setOtherLifeForX(test ? XPayment.minimumLife(payCosts, sa) : otherLife);
+                }
             } else {
                 manaCost.increaseShard(ManaCostShard.parseNonGeneric(xColor), manaToAdd);
             }

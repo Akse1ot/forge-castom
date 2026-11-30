@@ -541,7 +541,7 @@ Type=CUSTOM_SET
 
 560 U Spirit Realm Banshee
 564 M Surrender
-
+565 M Sweet Surrender
 566 M Terrible Emanations
 567 R Terror of Humanity
 568 R The Consumers

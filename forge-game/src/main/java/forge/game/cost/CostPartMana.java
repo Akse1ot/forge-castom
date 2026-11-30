@@ -34,6 +34,7 @@ public class CostPartMana extends CostPart {
     private static final long serialVersionUID = 1L;
     // "Leftover"
     private final ManaCost cost;
+    private int baseXSymbols;
     private int xMin = 0;
     private boolean isExiledCreatureCost = false;
     private boolean isEnchantedCreatureCost = false;
@@ -51,6 +52,7 @@ public class CostPartMana extends CostPart {
      */
     public CostPartMana(final ManaCost cost, String restriction) {
         this.cost = cost;
+        this.baseXSymbols = cost.countX();
         if (restriction != null && restriction.startsWith("XMin")) this.xMin = Integer.parseInt(restriction.substring(4));
         this.isExiledCreatureCost = "Exiled".equalsIgnoreCase(restriction);
         this.isEnchantedCreatureCost = "EnchantedCost".equalsIgnoreCase(restriction);
@@ -60,6 +62,7 @@ public class CostPartMana extends CostPart {
     // This version of the constructor allows to explicitly set exiledCreatureCost/enchantedCreatureCost, used only when copying costs
     public CostPartMana(final ManaCost cost, boolean exiledCreatureCost, boolean enchantedCreatureCost, int xMin) {
         this.cost = cost;
+        this.baseXSymbols = cost.countX();
         this.xMin = xMin;
         this.isExiledCreatureCost = exiledCreatureCost;
         this.isEnchantedCreatureCost = enchantedCreatureCost;
@@ -102,6 +105,14 @@ public class CostPartMana extends CostPart {
 
     public final int getAmountOfX() {
         return this.cost.countX();
+    }
+
+    public int getBaseXSymbols() {
+        return baseXSymbols;
+    }
+
+    void setBaseXSymbols(final int count) {
+        baseXSymbols = count;
     }
 
     /**

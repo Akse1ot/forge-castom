@@ -18,6 +18,7 @@ import forge.game.ability.ApiType;
 import forge.game.ability.IHasForgeParams;
 import forge.game.ability.SpellAbilityEffect;
 import forge.game.cost.TaggedOptionalCostAdjustment;
+import forge.game.cost.XPayment;
 import forge.game.replacement.ReplacementType;
 import forge.game.spellability.SpellAbility;
 import forge.game.spellability.SpellAbilityCondition;
@@ -42,7 +43,8 @@ public final class CardScriptParams {
      */
     public static final List<Class<?>> FRAMEWORK = List.of(AbilityFactory.class, AbilityUtils.class,
         CardTraitBase.class, SpellAbility.class, SpellAbilityCondition.class, SpellAbilityRestriction.class,
-        TargetRestrictions.class, SpellAbilityEffect.class, SpellAbilityAi.class, TaggedOptionalCostAdjustment.class);
+        TargetRestrictions.class, SpellAbilityEffect.class, SpellAbilityAi.class, TaggedOptionalCostAdjustment.class,
+        XPayment.class);
 
     /** Params scanned from the engine bytecode, by handler. */
     record Scanned(Set<String> framework, Map<ApiType, Set<String>> apis, Map<TriggerType, Set<String>> triggers,

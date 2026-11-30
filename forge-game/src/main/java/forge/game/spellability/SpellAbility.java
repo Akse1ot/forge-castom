@@ -1595,9 +1595,7 @@ public abstract class SpellAbility extends CardTraitBase implements ISpellAbilit
         if (newSA == null) {
             return null; // the ability was not copyable, e.g. a Suspend SA may get here
         }
-        final Cost newCost = newSA.getPayCosts().copyWithNoMana();
-        newCost.add(abCost);
-        newSA.setPayCosts(newCost);
+        newSA.setPayCosts(newSA.getPayCosts().copyWithReplacedMana(abCost));
         return newSA;
     }
 

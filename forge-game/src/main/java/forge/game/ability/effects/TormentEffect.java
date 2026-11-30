@@ -30,6 +30,10 @@ public class TormentEffect extends SpellAbilityEffect {
         if (amount > 1) {
             sb.append(" ").append(amount).append(" times");
         }
+        if (sa.hasParam("XPayment")) {
+            final Integer x = sa.getXManaCostPaid();
+            sb.append(" (X = ").append(x == null ? 0 : x).append(")");
+        }
 
         sb.append(".");
         return sb.toString();

@@ -1,0 +1,6 @@
+Name:Sweet Surrender
+ManaCost:X B R
+Types:Sorcery
+A:SP$ Torment | Defined$ Opponent | Amount$ X | XPayment$ Life:3 | SpellDescription$ Torment each opponent X times.
+SVar:X:Count$xPaid
+Oracle:You may pay 3 life rather than {1} for X.\nTorment each opponent X times. (To torment a player, that player loses 3 life unless they sacrifice a permanent or discard a card.)

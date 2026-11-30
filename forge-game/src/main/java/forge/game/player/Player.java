@@ -33,6 +33,7 @@ import forge.game.ability.ApiType;
 import forge.game.ability.effects.DetachedCardEffect;
 import forge.game.ability.effects.RollDiceEffect;
 import forge.game.card.*;
+import forge.game.cost.XPayment;
 import forge.game.event.*;
 import forge.game.keyword.*;
 import forge.game.mana.ManaPool;
@@ -631,6 +632,9 @@ public class Player extends GameEntity implements Comparable<Player> {
 
     public final boolean canPayLife(final int lifePayment, final boolean effect, SpellAbility cause) {
         if (lifePayment > 0 && life < lifePayment) {
+            return false;
+        }
+        if (lifePayment > 0 && !XPayment.fitsPendingLife(this, lifePayment)) {
             return false;
         }
         return lifePayment <= 0 || !StaticAbilityCantGainLosePayLife.anyCantPayLife(this, effect, cause)

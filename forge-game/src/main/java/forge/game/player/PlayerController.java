@@ -353,6 +353,9 @@ public abstract class PlayerController {
     }
 
     public abstract int chooseNumber(SpellAbility sa, String title, int min, int max);
+    public Integer chooseXPayment(final SpellAbility sa, final String title, final int max) {
+        return chooseNumber(sa, title, 0, max);
+    }
     public abstract int chooseNumber(SpellAbility sa, String title, List<Integer> values, Player relatedPlayer);
     public int chooseNumber(SpellAbility sa, String string, int min, int max, Map<String, Object> params) {
         return chooseNumber(sa, string, min, max);

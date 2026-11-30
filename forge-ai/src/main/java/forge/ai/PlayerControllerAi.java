@@ -1525,6 +1525,9 @@ public class PlayerControllerAi extends PlayerController {
 
     @Override
     public boolean payManaCost(ManaCost toPay, CostPartMana costPartMana, SpellAbility sa, String prompt /* ai needs hints as well */, ManaConversionMatrix matrix, boolean effect) {
+        if (!effect && XPayment.lifePerUnit(sa) > 0) {
+            return ComputerUtilMana.payManaCost(toPay, costPartMana, sa, player);
+        }
         return ComputerUtilMana.payManaCost(new Cost(toPay, effect), player, sa, effect);
     }
 

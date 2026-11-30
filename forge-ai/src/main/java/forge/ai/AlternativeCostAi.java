@@ -17,11 +17,14 @@ import java.util.*;
 final class AlternativeCostAi {
     private final List<CostPart> obligations = new ArrayList<>();
     private boolean deferred = true;
+    private CostPartMana baseMana;
 
     void prepare(final List<CostPart> parts, final boolean defer) {
         obligations.clear();
         add(parts);
         deferred = defer;
+        baseMana = parts.stream().filter(CostPartMana.class::isInstance).map(CostPartMana.class::cast)
+                .findFirst().orElse(null);
     }
 
     private void add(final List<CostPart> parts) {
@@ -89,7 +92,11 @@ final class AlternativeCostAi {
                     Cost payment = new Cost(ManaCost.ZERO, ability.isAbility());
                     payment.getCostParts().clear();
                     payment.getCostParts().add(mana);
-                    total.addManaCost(ComputerUtilMana.calculateManaCostForPayment(payment, ability, player, effect).toManaCost());
+                    final ManaCostBeingPaid adjusted = ComputerUtilMana.calculateManaCostForPayment(payment, ability, player, effect);
+                    total.addManaCost(adjusted.toManaCost());
+                    if (mana == baseMana) {
+                        total.includeXLifeEligibility(adjusted);
+                    }
                 }
             }
             CardCollection sources = ComputerUtilMana.getAvailableManaSources(player, true);

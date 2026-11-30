@@ -737,6 +737,14 @@ public class Cost implements Serializable {
     public final Cost copyWithDefinedMana(String manaCost) {
         return copyWithDefinedMana(new ManaCost(manaCost));
     }
+
+    public final Cost copyWithReplacedMana(final Cost replacement) {
+        final Cost result = copyWithNoMana().add(replacement);
+        if (replacement.hasManaCost() && result.hasManaCost()) {
+            result.getCostMana().setBaseXSymbols(replacement.getCostMana().getBaseXSymbols());
+        }
+        return result;
+    }
     public final Cost copyWithDefinedMana(ManaCost manaCost) {
         final CostPartMana oldMana = getCostMana();
         Cost toRet = copyWithNoMana();
@@ -1142,6 +1150,11 @@ public class Cost implements Serializable {
                 }
                 // a cost increase does not change how much of a waterbend cost can be paid by tapping
                 getCostMana().setMaxWaterbend(mPart.getMaxWaterbend() != null ? mPart.getMaxWaterbend() : mPartOld.getMaxWaterbend());
+                getCostMana().setBaseXSymbols(mPartOld.getBaseXSymbols());
+            } else if (part instanceof CostPartMana addedMana && addedMana.getBaseXSymbols() > 0) {
+                final CostPartMana additionalMana = (CostPartMana) addedMana.copy();
+                additionalMana.setBaseXSymbols(0);
+                costParts.add(additionalMana);
             } else if (part instanceof CostPutCounter || (mergeAdditional && // below usually not desired because they're from different causes
                     (part instanceof CostDiscard || part instanceof CostDraw ||
                     part instanceof CostAddMana || part instanceof CostPayLife ||

@@ -4,11 +4,13 @@ import forge.ai.AiAbilityDecision;
 import forge.ai.AiPlayDecision;
 import forge.ai.ComputerUtil;
 import forge.ai.ComputerUtilCard;
+import forge.ai.ComputerUtilMana;
 import forge.ai.SpellAbilityAi;
 import forge.game.ability.AbilityUtils;
 import forge.game.ability.TormentUtil;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
+import forge.game.cost.XPayment;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.player.PlayerCollection;
@@ -236,6 +238,64 @@ public class TormentAi extends SpellAbilityAi {
         return score;
     }
 
+    private static boolean choosePaidX(final Player ai, final SpellAbility sa) {
+        if (sa.getPayCosts() == null || !sa.getPayCosts().hasManaCost()
+                || sa.getPayCosts().getCostMana().getBaseXSymbols() == 0) {
+            sa.setXManaCostPaid(0);
+            return false;
+        }
+        final PlayerCollection opponents = getAffectedPlayers(sa);
+        int usefulX = 0;
+        for (final Player opponent : opponents) {
+            if (opponent.isOpponentOf(ai) && opponent.canLoseLife()) {
+                final int shields = TormentUtil.getDiscardableCards(opponent, sa, true).size()
+                        + TormentUtil.getSacrificablePermanents(opponent, sa, true).size();
+                usefulX = Math.max(usefulX, shields + Math.max(1, (opponent.getLife() + 2) / 3));
+            }
+        }
+        final var bounds = AbilityUtils.getAnnouncementBounds(sa, "X");
+        final Integer nonManaLimit = sa.getPayCosts().getMaxForNonManaX(sa, ai, false);
+        usefulX = Math.min(usefulX, bounds.getMaximum());
+        if (nonManaLimit != null) {
+            usefulX = Math.min(usefulX, nonManaLimit);
+        }
+        int bestX = 0;
+        long bestScore = 0;
+        int bestLife = Integer.MAX_VALUE;
+        for (int x = Math.max(1, bounds.getMinimum()); x <= usefulX; x++) {
+            sa.setXManaCostPaid(x);
+            final int life = ComputerUtilMana.estimateXPaymentLife(sa, ai);
+            if (life < 0 || (life > 0 && life >= ai.getLife() && !ai.cantLoseForZeroOrLessLife())) {
+                break;
+            }
+            long benefit = 0;
+            boolean lethal = false;
+            for (final Player opponent : opponents) {
+                if (!opponent.isOpponentOf(ai) || !opponent.canLoseLife()) {
+                    continue;
+                }
+                final int shields = TormentUtil.getDiscardableCards(opponent, sa, true).size()
+                        + TormentUtil.getSacrificablePermanents(opponent, sa, true).size();
+                final int affectedX = Math.min(x, shields + Math.max(1, (opponent.getLife() + 2) / 3));
+                final int lifeRounds = Math.max(0, affectedX - shields);
+                benefit += (long) (affectedX - lifeRounds) * evaluateTorment(opponent, sa, true) + 30L * lifeRounds;
+                if (lifeRounds > 0 && 3L * lifeRounds >= opponent.getLife() && !opponent.cantLoseForZeroOrLessLife()) {
+                    lethal = true;
+                    benefit += 1000;
+                }
+            }
+            final int lifeWeight = life > 0 && ComputerUtil.aiLifeInDanger(ai, false, life) && !lethal ? 25 : 10;
+            final long score = benefit - (long) lifeWeight * life;
+            if (score > bestScore || (score == bestScore && score > 0 && life < bestLife)) {
+                bestScore = score;
+                bestLife = life;
+                bestX = x;
+            }
+        }
+        sa.setXManaCostPaid(bestX);
+        return bestX > 0;
+    }
+
     @Override
     protected AiAbilityDecision checkApiLogic(
             final Player ai,
@@ -247,7 +307,7 @@ public class TormentAi extends SpellAbilityAi {
             );
         }
 
-        if (evaluateAbility(ai, sa, true) <= 0) {
+        if (XPayment.lifePerUnit(sa) > 0 ? !choosePaidX(ai, sa) : evaluateAbility(ai, sa, true) <= 0) {
             return new AiAbilityDecision(
                     0,
                     AiPlayDecision.CantPlayAi

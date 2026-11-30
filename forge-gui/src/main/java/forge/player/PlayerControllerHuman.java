@@ -696,6 +696,11 @@ public class PlayerControllerHuman extends PlayerController implements IGameCont
     }
 
     @Override
+    public Integer chooseXPayment(final SpellAbility sa, final String title, final int max) {
+        return getGui().getInteger(title, 0, max, Math.min(9, max));
+    }
+
+    @Override
     public int chooseNumber(final SpellAbility sa, final String title, final List<Integer> choices,
                             final Player relatedPlayer) {
         return getGui().one(title, choices);

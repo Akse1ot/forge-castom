@@ -91,6 +91,10 @@ public class CostOr extends CostPart {
         if (parts.size() != decision.nested.size()) {
             return false;
         }
+        if (decision.matrix instanceof CostPayment payment && payment.getPendingXLife(payer) > 0
+                && !payer.canPayLife(XPayment.decidedLife(this, decision, sa), effect, sa)) {
+            return false;
+        }
 
         for (int i = 0; i < parts.size(); i++) {
             final CostPart part = parts.get(i);

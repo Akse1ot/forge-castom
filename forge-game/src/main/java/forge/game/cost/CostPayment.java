@@ -53,6 +53,50 @@ public class CostPayment extends ManaConversionMatrix {
     private final Cost cost;
     private Cost adjustedCost;
     private final SpellAbility ability;
+    private int lifeForX;
+    private int otherLifeForX;
+    private Player xLifePayer;
+
+    public int getOtherLifeForX() {
+        return otherLifeForX;
+    }
+
+    private Map<CostPart, Integer> estimateOtherLifeForX(final List<CostPart> parts, final boolean effect) {
+        if (effect || XPayment.lifePerUnit(ability) == 0) {
+            return Map.of();
+        }
+        final Map<CostPart, Integer> lifeByPart = new IdentityHashMap<>();
+        for (final CostPart part : parts) {
+            lifeByPart.put(part, XPayment.minimumLife(part, ability));
+        }
+        otherLifeForX = lifeByPart.values().stream().mapToInt(Integer::intValue).sum();
+        return lifeByPart;
+    }
+
+    public int getPendingXLife(final Player payer) {
+        return payer == xLifePayer && lifeForX > 0 ? lifeForX + otherLifeForX : 0;
+    }
+
+    public void reserveXLife(final Player payer, final int amount) {
+        xLifePayer = payer;
+        lifeForX = amount;
+    }
+
+    private boolean payXLife() {
+        if (lifeForX == 0) {
+            return true;
+        }
+        final int amount = lifeForX;
+        lifeForX = 0;
+        final int alreadyPaid = ability.getAmountLifePaid();
+        ability.setPaidLife(0);
+        if (!xLifePayer.payLife(amount, ability, false)) {
+            ability.setPaidLife(alreadyPaid);
+            return false;
+        }
+        ability.setPaidLife(alreadyPaid + ability.getAmountLifePaid());
+        return true;
+    }
     private final List<CostPart> paidCostParts = Lists.newArrayList();
 
     public static void handleCoalesce(
@@ -264,6 +308,7 @@ public class CostPayment extends ManaConversionMatrix {
      * </p>
      */
     public final void refundPayment() {
+        lifeForX = 0;
         Card sourceCard = this.ability.getHostCard();
         for (final CostPart part : this.paidCostParts) {
             part.refund(sourceCard);
@@ -306,6 +351,7 @@ public class CostPayment extends ManaConversionMatrix {
         }
 
         costParts = CausalityCostHelper.exileLast(costParts, ability);
+        final Map<CostPart, Integer> lifeByPart = estimateOtherLifeForX(costParts, decisionMaker.isEffect());
         decisionMaker.setPaymentContext(costParts, false);
         final Game game =
                 decisionMaker.getPlayer().getGame();
@@ -319,6 +365,9 @@ public class CostPayment extends ManaConversionMatrix {
             }
             for (final CostPart part : costParts) {
                 try {
+                    if (!lifeByPart.isEmpty()) {
+                        otherLifeForX -= lifeByPart.get(part);
+                    }
                     // Wrap the cost and push onto the cost stack
                     game.costPaymentStack.push(
                             part,
@@ -350,7 +399,7 @@ public class CostPayment extends ManaConversionMatrix {
                 }
             }
 
-            if (!commitPayGenericWithReturn()) {
+            if (!commitPayGenericWithReturn() || !payXLife()) {
                 return false;
             }
 
@@ -370,6 +419,7 @@ public class CostPayment extends ManaConversionMatrix {
         } finally {
             causality.close();
             if (!success) {
+                lifeForX = 0;
                 releasePayGenericWithReturn();
                 CausalityCostHelper.clearUnpaid(ability);
             }
@@ -408,6 +458,9 @@ public class CostPayment extends ManaConversionMatrix {
             }
             final Map<Card, Boolean> decisionZoneReservations =
                     new IdentityHashMap<>();
+            final boolean xPayment = !decisionMaker.isEffect() && XPayment.lifePerUnit(ability) > 0;
+            final Map<CostPart, Integer> immediateLife = decisionMaker.paysRightAfterDecision()
+                    ? estimateOtherLifeForX(parts, decisionMaker.isEffect()) : Map.of();
 
             try {
                 for (final CostPart part : parts) {
@@ -424,6 +477,9 @@ public class CostPayment extends ManaConversionMatrix {
                     try {
                         // wrap the payment and push onto the cost stack
                         game.costPaymentStack.push(part, this);
+                        if (!immediateLife.isEmpty()) {
+                            otherLifeForX -= immediateLife.get(part);
+                        }
 
                         if (decisionMaker.paysRightAfterDecision()
                                 && !part.payAsDecided(
@@ -481,11 +537,17 @@ public class CostPayment extends ManaConversionMatrix {
                 }
             }
 
+            if (xPayment) {
+                otherLifeForX = parts.stream().mapToInt(part -> XPayment.decidedLife(part, decisions.get(part), ability)).sum();
+            }
             try {
                 for (final CostPart part : parts) {
                     // wrap the payment and push onto the cost stack
                     try {
                         game.costPaymentStack.push(part, this);
+                        if (xPayment) {
+                            otherLifeForX -= XPayment.decidedLife(part, decisions.get(part), ability);
+                        }
 
                         causality.forPart(part);
                         if (!causality.validateDecision(part, decisions.get(part), decisionMaker.isEffect())) {
@@ -511,7 +573,7 @@ public class CostPayment extends ManaConversionMatrix {
                     }
                 }
 
-                if (!commitPayGenericWithReturn()) {
+                if (!commitPayGenericWithReturn() || !payXLife()) {
                     return false;
                 }
 
@@ -527,6 +589,7 @@ public class CostPayment extends ManaConversionMatrix {
         } finally {
             causality.close();
             if (!success) {
+                lifeForX = 0;
                 releasePayGenericWithReturn();
                 CausalityCostHelper.clearUnpaid(ability);
             }

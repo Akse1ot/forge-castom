@@ -120,6 +120,11 @@ public class ManaCostBeingPaid {
     private Map<String, Integer> xManaCostPaidByColor;
     private byte sunburstMap = 0;
     private int cntX = 0;
+    private int lifePerX;
+    private int replaceableX;
+    private int lifeForX;
+    private int otherLifeForX;
+    private int lifeForOtherShards;
 
     /**
      * Copy constructor
@@ -134,6 +139,11 @@ public class ManaCostBeingPaid {
         }
         sunburstMap = manaCostBeingPaid.sunburstMap;
         cntX = manaCostBeingPaid.cntX;
+        lifePerX = manaCostBeingPaid.lifePerX;
+        replaceableX = manaCostBeingPaid.replaceableX;
+        lifeForX = manaCostBeingPaid.lifeForX;
+        otherLifeForX = manaCostBeingPaid.otherLifeForX;
+        lifeForOtherShards = manaCostBeingPaid.lifeForOtherShards;
     }
 
     public ManaCostBeingPaid(ManaCost manaCost) {
@@ -248,6 +258,69 @@ public class ManaCostBeingPaid {
             shard = ManaCostShard.parseNonGeneric(xColor);
         }
         increaseShard(shard, xCost, true);
+    }
+
+    public void enableXLifePayment(final int units, final int lifePerUnit) {
+        final ShardCount generic = unpaidShards.get(ManaCostShard.GENERIC);
+        if (generic != null && units > 0) {
+            lifePerX = lifePerUnit;
+            replaceableX = Math.min(units, generic.xCount);
+        }
+    }
+
+    public int getReplaceableX() {
+        final ShardCount generic = unpaidShards.get(ManaCostShard.GENERIC);
+        return generic == null ? 0 : Math.min(replaceableX, generic.xCount);
+    }
+
+    public int getLifePerX() {
+        return lifePerX;
+    }
+
+    /** Preserves the eligible subset when a cost preview aggregates several mana payments. */
+    public void includeXLifeEligibility(final ManaCostBeingPaid base) {
+        final int eligible = base.getReplaceableX();
+        if (eligible > 0) {
+            unpaidShards.get(ManaCostShard.GENERIC).xCount += eligible;
+            enableXLifePayment(eligible, base.lifePerX);
+        }
+    }
+
+    public int getLifeForX() {
+        return lifeForX;
+    }
+
+    public int getOtherLifeForX() {
+        return otherLifeForX;
+    }
+
+    public void setOtherLifeForX(final int life) {
+        otherLifeForX = life;
+    }
+
+    public int getLifeForOtherShards() {
+        return lifeForOtherShards;
+    }
+
+    public void recordLifeForOtherShard(final int life) {
+        lifeForOtherShards += life;
+    }
+
+    public void disableXLifePayment() {
+        replaceableX = 0;
+    }
+
+    public void payXWithLife(final int units) {
+        if (units < 0 || units > getReplaceableX()) {
+            throw new IllegalArgumentException("Invalid X payment: " + units);
+        }
+        if (units > 0) {
+            final ShardCount generic = unpaidShards.get(ManaCostShard.GENERIC);
+            replaceableX = getReplaceableX() - units;
+            generic.xCount -= units;
+            lifeForX += units * lifePerX;
+            decreaseGenericMana(units);
+        }
     }
 
     public final void increaseGenericMana(final int toAdd) {
@@ -416,6 +489,9 @@ public class ManaCostBeingPaid {
             sc.xCount = 0;
             sc.totalCount = 0;
             unpaidShards.remove(shard);
+            if (shard == ManaCostShard.GENERIC) {
+                replaceableX = 0;
+            }
             // try to remove difference from the rest
             this.decreaseShard(shard, difference);
             return;
@@ -424,6 +500,9 @@ public class ManaCostBeingPaid {
         sc.totalCount -= manaToSubtract;
         if (sc.xCount > sc.totalCount) {
             sc.xCount = sc.totalCount; //only decrease xCount if it would otherwise be greater than totalCount
+        }
+        if (shard == ManaCostShard.GENERIC) {
+            replaceableX = Math.min(replaceableX, sc.xCount);
         }
     }
 
@@ -565,7 +644,8 @@ public class ManaCostBeingPaid {
             return null;
         }
         ShardCount sc = unpaidShards.get(chosenShard);
-        if (sc != null && sc.xCount > 0) {
+        if (sc != null && sc.xCount > 0
+                && (chosenShard != ManaCostShard.GENERIC || lifePerX == 0 || sc.totalCount == sc.xCount)) {
             //if there's any X part of the cost for the chosen shard, pay it off first and track what color was spent to pay X
             sc.xCount--;
             String color = MagicColor.toShortString(colorMask);

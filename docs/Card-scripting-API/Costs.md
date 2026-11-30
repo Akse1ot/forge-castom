@@ -53,6 +53,26 @@ Only used by *Karplusan Minotaur*.
 
 # Mana
 
+## Paying life for X
+
+`XPayment$ Life:3` lets the caster pay 3 life for each surviving generic mana unit contributed by
+X in the chosen mana cost or alternative cost. The amount after `Life:` is a positive integer.
+Use `SVar:X:Count$xPaid` when the player announces X. Changing how the cost is paid leaves
+that value and the printed mana cost intact.
+
+Apply increases, reductions and effects such as Trinisphere before making the payment.
+Generic reductions consume ordinary generic mana before consuming units of X.
+Fixed mana, additional costs and increases do not acquire the option from `XPayment`.
+Two base X symbols at X = 2 give four potential units before reductions.
+Convoke, Delve, Improvise and other payment methods consume the same outstanding cost.
+An alternative cost without X and a cast without paying the mana cost give X = 0
+when the spell does not define its own X.
+
+The human interface asks how many units to replace and shows the remaining mana.
+AI mana payment uses mana where available and can use life for the eligible remainder.
+An AI handler choosing X can use `ComputerUtilMana.estimateXPaymentLife` to compare
+affordability and life expenditure. `TormentAi` uses it for Sweet Surrender.
+
 ## Initial dynamic alternative costs
 
 `Madness:ManaCost:2` grants Madness whose initial cost is the mana cost of the spell being cast,

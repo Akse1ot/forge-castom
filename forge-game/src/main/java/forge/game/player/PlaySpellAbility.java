@@ -484,6 +484,8 @@ public class PlaySpellAbility {
     public static boolean payManaCost(final PlayerController controller, final ManaCost realCost, final CostPartMana mc, final SpellAbility ability, final Player activator, String prompt, ManaConversionMatrix matrix, boolean effect) {
         final Card source = ability.getHostCard();
         ManaCostBeingPaid toPay = new ManaCostBeingPaid(realCost);
+        final CostPayment xPayment = !effect && ability.hasParam("XPayment")
+                ? XPayment.activePayment(activator, ability, mc) : null;
 
         String xInCard = ability.getParamOrDefault("XAlternative", ability.getSVar("X"));
         String xColor = ability.getXColor();
@@ -497,6 +499,9 @@ public class PlaySpellAbility {
         }
         else if (ability.getXManaCostPaid() != null) { //ensure pre-announced X value retained
             toPay.setXManaCostPaid(ability.getXManaCostPaid(), xColor);
+        }
+        if (xPayment != null && ability.getXManaCostPaid() != null) {
+            XPayment.prepare(toPay, mc, ability, ability.getXManaCostPaid(), effect);
         }
 
         CardCollection cardsToDelve = new CardCollection();
@@ -518,6 +523,24 @@ public class PlaySpellAbility {
                 return false;
             }
             emerge = ability.getSacrificedAsEmerge();
+        }
+        if (toPay.getReplaceableX() > 0) {
+            final int max = XPayment.maxLifeUnits(toPay, activator, ability, xPayment.getOtherLifeForX());
+            if (max > 0) {
+                final Integer units = controller.chooseXPayment(ability, Localizer.getInstance().getMessage(
+                        "lblChooseXLifeUnits", ability.getXManaCostPaid(), toPay.getLifePerX()), max);
+                if (units == null) {
+                    return handleOfferingConvokeAndDelve(ability, cardsToDelve, true);
+                }
+                toPay.payXWithLife(units);
+                xPayment.reserveXLife(activator, toPay.getLifeForX());
+                if (toPay.getLifeForX() > 0) {
+                    final String lifePrompt = Localizer.getInstance().getMessage("lblReservedLifeForX",
+                            ability.getXManaCostPaid(), toPay.getLifeForX());
+                    prompt = prompt == null ? lifePrompt : prompt + "\n" + lifePrompt;
+                }
+            }
+            toPay.disableXLifePayment(); // Auto pays the remainder of the human's selected split.
         }
         if (!toPay.isPaid()) {
             // if matrix still null it's effect payment
@@ -694,7 +717,7 @@ public class PlaySpellAbility {
                 if (ability.isAnnouncing("X")) {
                     needX = ability.getPayCosts().hasXInAnyCostPart();
                     // CR 601.4
-                    if (!announceValuesLikeX()) {
+                    if (!announceValuesLikeX(isFree)) {
                         game.clearTopLibsCast(ability);
                         return false;
                     }
@@ -781,7 +804,7 @@ public class PlaySpellAbility {
         // This line makes use of short-circuit evaluation of boolean values, that is each subsequent argument
         // is only executed or evaluated if the first argument does not suffice to determine the value of the expression
         // because of Selective Snare do announceType first
-        boolean preCostRequisites = announceType() && announceValuesLikeX() &&
+        boolean preCostRequisites = announceType() && announceValuesLikeX(isFree) &&
             ability.checkRestrictions(player) &&
             CausalityCostHelper.prepare(ability) &&
             (!mayChooseTargets || ability.setupTargets()) &&
@@ -855,11 +878,13 @@ public class PlaySpellAbility {
         return true;
     }
 
-    private boolean announceValuesLikeX() {
+    private boolean announceValuesLikeX(final boolean isFree) {
         if (ability.isCopied() || ability.isWrapper()) { return true; } //don't re-announce for spell copies
 
         final Cost cost = ability.getPayCosts();
         final Card card = ability.getHostCard();
+        final boolean zeroX = needX && ability.isSpell() && ability.hasParam("XPayment") && card.getManaCost().countX() > 0
+                && (isFree || !cost.hasManaCost() || cost.getCostMana().getBaseXSymbols() == 0);
 
         // Announcing Requirements like Choosing X or Multikicker
         // SA Params as comma delimited list
@@ -867,6 +892,9 @@ public class PlaySpellAbility {
         if (announce != null && needX) {
             for (final String aVar : announce.split(",")) {
                 final String varName = aVar.trim();
+                if (zeroX && "X".equalsIgnoreCase(varName)) {
+                    continue;
+                }
                 Range<Integer> range = AbilityUtils.getAnnouncementBounds(ability, varName);
 
                 final Integer value = controller.announceRequirements(ability, range.getMinimum(), range.getMaximum(), varName);
@@ -885,6 +913,10 @@ public class PlaySpellAbility {
         }
 
         if (needX) {
+            if (zeroX) {
+                ability.setXManaCostPaid(0);
+                return true;
+            }
             if (cost.hasXInAnyCostPart()) {
                 final String sVar = ability.getParamOrDefault("XAlternative", ability.getSVar("X")); //only prompt for new X value if card doesn't determine it another way
                 // check if X != 0 is even allowed or the X shard got removed

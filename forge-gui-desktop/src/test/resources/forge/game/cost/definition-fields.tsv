@@ -25,6 +25,7 @@ CostPartMana.isExiledCreatureCost	boolean	false	false	definition
 CostPartMana.isEnchantedCreatureCost	boolean	false	false	definition
 CostPartMana.isCostPayAnyNumberOfTimes	boolean	false	false	definition
 CostPartMana.maxWaterbend	java.lang.String	false	false	definition
+CostPartMana.baseXSymbols	int	false	false	definition
 CostPartWithList.lkiList	forge.game.card.CardCollection	true	false	runtime
 CostPartWithList.cardList	forge.game.card.CardCollection	true	false	runtime
 CostPartWithList.intrinsic	boolean	false	false	definition
