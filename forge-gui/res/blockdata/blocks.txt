@@ -169,3 +169,7 @@ Reality Fracture, 3/6/FRA, FRA
 Alchemy: Reality Fracture, 3/6/FRA, YFRA
 Mystery Booster Commander Edition, 3/6/FRA, MBC
 Star Trek, 3/6/TRK, TRK
+
+# Historical Arena Drafts 2022 (candidate)
+Streets of New Capenna - Planeshifted (2022-10-13), 3/6/SNC, Meta-S(SNC Planeshifted 2022)Planeshifted
+Alchemy Horizons Baldur's Gate - Historical (2022-08-11), 3/6/HBG, Meta-Random(S(HBG Historical Normal)Normal;S(HBG Historical Normal)Normal;S(HBG Historical Normal)Normal;S(HBG Historical Normal)Normal;S(HBG Historical Normal)Normal;S(HBG Historical Normal)Normal;S(HBG Historical Normal)Normal;S(HBG Historical Normal)Normal;S(HBG Historical Normal)Normal;S(HBG Historical Normal)Normal;S(HBG Historical Normal)Normal;S(HBG Historical Normal)Normal;S(HBG Historical Specialize U)SpecializeU;S(HBG Historical Specialize U)SpecializeU;S(HBG Historical Specialize U)SpecializeU;S(HBG Historical Specialize U)SpecializeU;S(HBG Historical Specialize U)SpecializeU;S(HBG Historical Specialize U)SpecializeU;S(HBG Historical Specialize U)SpecializeU;S(HBG Historical Specialize U)SpecializeU;S(HBG Historical Specialize U)SpecializeU;S(HBG Historical Specialize U)SpecializeU;S(HBG Historical Specialize RM)SpecializeRM;S(HBG Historical Specialize RM)SpecializeRM;S(HBG Historical Specialize RM)SpecializeRM)Historical

@@ -582,3 +582,9 @@ MID Token Aggression 2: 1 wholeSheet("MID Token Aggression 2"), 1 RareMythic:fro
 
 # Grim Tidings - Iamur Block draft booster
 Grim Tidings Draft Booster: 10 Common GMTG, 3 Uncommon GMTG, 1 RareMythic GMTG, 1 BasicLand GMTG
+
+# Historical Arena Drafts 2022 (candidate)
+SNC Planeshifted 2022: 10 fromSheet("SNC Planeshifted Common"), 3 fromSheet("SNC Planeshifted Uncommon"), 1 fromSheet("SNC Planeshifted RareMythic")
+HBG Historical Normal: 10 fromSheet("HBG Historical Common"), 3 fromSheet("HBG Historical Uncommon"), 1 fromSheet("HBG Historical RareMythic")
+HBG Historical Specialize U: 10 fromSheet("HBG Historical Common"), 2 fromSheet("HBG Historical Uncommon"), 1 fromSheet("HBG Historical SpecializeUncommon"), 1 fromSheet("HBG Historical RareMythic")
+HBG Historical Specialize RM: 10 fromSheet("HBG Historical Common"), 3 fromSheet("HBG Historical Uncommon"), 1 fromSheet("HBG Historical SpecializeRareMythic")
