@@ -413,6 +413,7 @@ Chorus
 Lesson
 Omen
 Skill
+Tarot
 Trap
 Vengeance
 [EnchantmentTypes]
