@@ -45,7 +45,9 @@ public class ChooseColorsForNextSpellEffect extends SpellAbilityEffect {
             return;
         }
 
-        player.setNextSpellAddColors(chosen);
+        final ColorSet pending = player.getNextSpellAddColors();
+        player.setNextSpellAddColors(pending == null ? chosen
+                : ColorSet.fromMask(pending.getColor() | chosen.getColor()));
     }
 
     private static int getColorCountParam(final SpellAbility sa, final String param, final int defaultValue) {

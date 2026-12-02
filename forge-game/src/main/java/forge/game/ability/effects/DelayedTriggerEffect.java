@@ -12,6 +12,7 @@ import forge.game.ability.SpellAbilityEffect;
 import forge.game.card.Card;
 import forge.game.player.Player;
 import forge.game.spellability.AbilitySub;
+import forge.game.spellability.ResonanceHelper;
 import forge.game.spellability.SpellAbility;
 import forge.game.trigger.Trigger;
 import forge.game.trigger.TriggerHandler;
@@ -80,6 +81,7 @@ public class DelayedTriggerEffect extends SpellAbilityEffect {
 
             delTrig.setOverridingAbility(overridingSA);
         }
+        ResonanceHelper.inheritDelayedContext(sa, delTrig, delTrig.getOverridingAbility());
         final TriggerHandler trigHandler  = game.getTriggerHandler();
         if (mapParams.containsKey("DelayedTriggerDefinedPlayer")) { // on sb's next turn
             Player p = Iterables.getFirst(AbilityUtils.getDefinedPlayers(host, mapParams.get("DelayedTriggerDefinedPlayer"), sa), null);

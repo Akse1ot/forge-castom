@@ -760,6 +760,7 @@ public class PlaySpellAbility {
 
         if (!skipStack) {
             NextSpellColorHelper.prepareSpellColor(player, ability);
+            ResonanceHelper.applyDirectColorOverrideForSpellCast(ability);
         }
 
         causality.track(ability);
@@ -808,6 +809,7 @@ public class PlaySpellAbility {
             ability.checkRestrictions(player) &&
             CausalityCostHelper.prepare(ability) &&
             (!mayChooseTargets || ability.setupTargets()) &&
+            NextSpellColorHelper.hasLegalPreparedTargets(ability) &&
             ability.canCastTiming(player) &&
             ability.isLegalAfterStack();
 

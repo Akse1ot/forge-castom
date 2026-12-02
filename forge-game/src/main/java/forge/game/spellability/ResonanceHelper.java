@@ -1,17 +1,18 @@
 package forge.game.spellability;
 
-import com.google.common.collect.Maps;
+import com.google.common.collect.Lists;
+import com.google.common.primitives.Ints;
 import forge.card.CardStateName;
 import forge.card.ColorSet;
 import forge.game.Game;
 import forge.game.ability.AbilityFactory;
 import forge.game.ability.AbilityFactory.AbilityRecordType;
-import forge.game.ability.ApiType;
 import forge.game.ability.AbilityUtils;
 import forge.game.card.Card;
 import forge.game.card.CardState;
 import forge.game.player.Player;
 import forge.game.player.PlayerActionConfirmMode;
+import forge.game.trigger.Trigger;
 import forge.game.zone.ZoneType;
 
 import java.util.*;
@@ -25,10 +26,11 @@ public final class ResonanceHelper {
     // SVars
     // =====================================================================
     private static final String SVAR_RESONANCE_COLORS = "ResonanceColors";
-    private static final String SVAR_RESONANCE_COLOR_TS = "ResonanceColorTS";
+    static final String SVAR_RESONANCE_COLOR_TS = "ResonanceColorTS";
     private static final String SVAR_RESONANCE_COMMIT_IDS = "ResonanceCommitIds";
     private static final String SVAR_RESONANCE_PREPARED = "ResonancePrepared";
     private static final String SVAR_RESONANCE_EFFECT = "ResonanceEffect";
+    private static final ThreadLocal<RememberedScope> REMEMBERED_SCOPE = new ThreadLocal<>();
 
     /** Owns only Resonance changes; the caller keeps the normal payment and stack lifecycle. */
     public static final class CastAttempt implements AutoCloseable {
@@ -45,6 +47,15 @@ public final class ResonanceHelper {
 
         public boolean isPrepared() {
             return !getCommitIds(original).isEmpty();
+        }
+
+        public boolean hasTransferredEffects() {
+            for (AbilitySub part = original.getSubAbility(); part != null; part = part.getSubAbility()) {
+                if (isTransferred(part)) {
+                    return true;
+                }
+            }
+            return false;
         }
 
         public void commit(SpellAbility current) {
@@ -128,7 +139,7 @@ public final class ResonanceHelper {
         SpellAbility previous = root;
         for (AbilitySub sub = root.getSubAbility(); sub != null;) {
             AbilitySub next = sub.getSubAbility();
-            if ("True".equals(sub.getSVar(SVAR_RESONANCE_EFFECT))) {
+            if (isTransferred(sub)) {
                 previous.setSubAbility(next);
             } else {
                 previous = sub;
@@ -330,138 +341,196 @@ public final class ResonanceHelper {
             // === MERGE EFFECTS ===
             for (SpellAbility saA : allSA) {
 
-                Map<String, String> paramsA = Maps.newHashMap();
-                if (saA.getMapParams() != null) {
-                    paramsA.putAll(saA.getMapParams());
-                }
-
-                AbilityRecordType recType = AbilityRecordType.getRecordType(paramsA);
-                if (recType == null) {
-                    System.err.println("[Resonance] Unknown ability type in " + resCard.getName());
-                    continue;
-                }
-
-                ApiType apiA = recType.getApiTypeOf(paramsA);
-                if (apiA == null) {
-                    System.err.println("[Resonance] Cannot determine ApiType for " + resCard.getName());
-                    continue;
-                }
-
-                SpellAbility subSa;
-                try {
-                    subSa = AbilityFactory.getAbility(
-                            AbilityRecordType.SubAbility,
-                            apiA,
-                            paramsA,
-                            null,
-                            hostState,
-                            hostState
-                    );
-                } catch (Exception e) {
-                    System.err.println("[Resonance] Failed building sub-ability: " + e);
-                    continue;
-                }
-
-                if (!(subSa instanceof AbilitySub)) {
-                    System.err.println("[Resonance] Built ability is not a sub-ability for " + resCard.getName());
-                    continue;
-                }
-
-                AbilitySub sub = (AbilitySub) subSa;
+                final Map<String, String> params = new HashMap<>(saA.getMapParams());
+                final AbilitySub sub = (AbilitySub) AbilityFactory.getAbility(
+                        AbilityRecordType.SubAbility, saA.getApi(), params, null, hostState, saA);
+                // Query each effective value before rebinding the graph to the recipient.
+                final Map<String, String> definitions = new HashMap<>();
+                saA.getSVars().keySet().forEach(name -> definitions.put(name, saA.getSVar(name)));
+                bindDonorDefinitions(sub, hostState, definitions, Long.toString(game.getNextTimestamp()));
                 sub.setActivatingPlayer(activator);
-                for (SpellAbility part = sub; part != null; part = part.getSubAbility()) {
-                    part.setSVar(SVAR_RESONANCE_EFFECT, "True");
-                }
                 appendTargetPromptContext(sub, "Resonance from " + resCard.getName());
                 root.appendSubAbility(sub);
             }
 
-            // Declining an optional effect still consumes its source on a successful cast.
-            if (chooseEffects != null && originalTail.getSubAbility() != null
-                    && !chooseEffects(root, originalTail.getSubAbility(), chooseEffects)) {
-                originalTail.setSubAbility(null);
-                markForCommit(root, resCard);
-                continue;
-            }
-
-            // === REMEMBER COLORS (MASK-BASED) ===
-            ColorSet colorsA = resCard.getColor();
-            if (!colorsA.isColorless()) {
-
-                final int maskA = colorsA.getColor();
-                final String existing = root.getSVar(SVAR_RESONANCE_COLORS);
-
-                if (existing == null || existing.isEmpty()) {
-                    root.setSVar(SVAR_RESONANCE_COLORS, Integer.toString(maskA));
-                } else {
-                    try {
-                        int maskExisting = Integer.parseInt(existing);
-                        int merged = maskExisting | maskA;
-                        root.setSVar(SVAR_RESONANCE_COLORS, Integer.toString(merged));
-                    } catch (NumberFormatException e) {
-                        // fallback: reset to current mask
-                        root.setSVar(SVAR_RESONANCE_COLORS, Integer.toString(maskA));
-                    }
+            final String previousColors = root.getSVar(SVAR_RESONANCE_COLORS);
+            final int previousMask = previousColors.isEmpty() ? 0 : Integer.parseInt(previousColors);
+            final int colors = previousMask | resCard.getColor().getColor();
+            if (colors != previousMask) {
+                root.setSVar(SVAR_RESONANCE_COLORS, Integer.toString(colors));
+                if (chooseEffects != null) {
+                    clearDirectColorOverrideForSpellCast(root);
+                    applyDirectColorOverrideForSpellCast(root);
                 }
             }
 
+            // A declined or untargetable optional contribution still waits for a successful cast.
+            if (chooseEffects != null && originalTail.getSubAbility() != null
+                    && !chooseEffects(root, originalTail.getSubAbility(), chooseEffects)) {
+                originalTail.setSubAbility(null);
+                if (colors != previousMask) {
+                    clearDirectColorOverrideForSpellCast(root);
+                    root.setSVar(SVAR_RESONANCE_COLORS, previousColors);
+                    applyDirectColorOverrideForSpellCast(root);
+                }
+            }
             markForCommit(root, resCard);
-
-            System.out.println("[Resonance] Applied " + resCard.getName()
-                    + " to " + host.getName());
         }
 
         return root;
     }
 
-    // =====================================================================
-    // DIRECT COLOR OVERRIDE
-    // =====================================================================
-    public static void applyDirectColorOverrideForSpellCast(final SpellAbility sp) {
-
-        if (sp == null || !sp.isSpell()) return;
-
-        final String colors = sp.getSVar(SVAR_RESONANCE_COLORS);
-        if (colors == null || colors.isEmpty()) return;
-
-        if (sp.getSVar(SVAR_RESONANCE_COLOR_TS) != null
-                && !sp.getSVar(SVAR_RESONANCE_COLOR_TS).isEmpty()) {
-            return;
+    private static void bindDonorDefinitions(SpellAbility part, CardState hostState,
+            Map<String, String> definitions, String graph) {
+        part.setCardState(hostState);
+        part.setSVars(definitions);
+        part.setSVar(SVAR_RESONANCE_EFFECT, graph);
+        if (part.getSubAbility() != null) {
+            bindDonorDefinitions(part.getSubAbility(), hostState, definitions, graph);
         }
-
-        final Card host = sp.getHostCard();
-        if (host == null || host.getGame() == null) return;
-
-        final long ts = host.getGame().getNextTimestamp();
-        int mask;
-        try {
-            mask = Integer.parseInt(colors);
-        } catch (NumberFormatException e) {
-            return;
-        }
-
-        host.addColor(ColorSet.fromMask(mask), true, ts, null);
-        sp.setSVar(SVAR_RESONANCE_COLOR_TS, Long.toString(ts));
+        part.getAdditionalAbilities().values().forEach(child -> bindDonorDefinitions(child, hostState, definitions, graph));
+        part.getAdditionalAbilityLists().values().forEach(children ->
+                children.forEach(child -> bindDonorDefinitions(child, hostState, definitions, graph)));
     }
 
-    public static void clearDirectColorOverrideForSpellCast(final SpellAbility sp) {
+    public static boolean needsRememberedScope(SpellAbility part) {
+        return REMEMBERED_SCOPE.get() != null || isTransferred(part);
+    }
 
-        if (sp == null) return;
-
-        final String tsStr = sp.getSVar(SVAR_RESONANCE_COLOR_TS);
-        if (tsStr == null || tsStr.isEmpty()) return;
-
-        final Card host = sp.getHostCard();
-        if (host == null) {
-            sp.setSVar(SVAR_RESONANCE_COLOR_TS, "");
+    public static void resolveWithRememberedScope(SpellAbility part, Runnable resolve) {
+        RememberedScope outer = REMEMBERED_SCOPE.get();
+        Card host = part.getHostCard();
+        String graph = part.getSVar(SVAR_RESONANCE_EFFECT);
+        if (outer != null && outer.host == host && outer.graph.equals(graph)
+                && outer.root == part.getRootAbility()) {
+            resolve.run();
             return;
         }
-
+        List<Object> suspended = outer == null ? null : outer.suspend();
+        RememberedScope current = isTransferred(part) ? new RememberedScope(host, graph, part.getRootAbility()) : null;
+        if (current == null) {
+            REMEMBERED_SCOPE.remove();
+        } else {
+            REMEMBERED_SCOPE.set(current);
+        }
         try {
-            long ts = Long.parseLong(tsStr);
-            host.removeColor(ts, 0L);
-        } catch (NumberFormatException ignored) {}
+            resolve.run();
+        } finally {
+            if (current != null) {
+                current.restore();
+            }
+            if (outer == null) {
+                REMEMBERED_SCOPE.remove();
+            } else {
+                outer.resume(suspended);
+                REMEMBERED_SCOPE.set(outer);
+            }
+        }
+    }
 
-        sp.setSVar(SVAR_RESONANCE_COLOR_TS, "");
+    private static final class RememberedScope {
+        private final Card host;
+        private final String graph;
+        private final SpellAbility root;
+        private List<Object> hostMemory;
+
+        private RememberedScope(Card host, String graph, SpellAbility root) {
+            this.host = host;
+            this.graph = graph;
+            this.root = root;
+            hostMemory = Lists.newArrayList(host.getRemembered());
+            host.clearRemembered();
+        }
+
+        private List<Object> suspend() {
+            List<Object> memory = Lists.newArrayList(host.getRemembered());
+            restore();
+            return memory;
+        }
+
+        private void resume(List<Object> memory) {
+            // An intervening ordinary ability can have legitimately changed the recipient's memory.
+            hostMemory = Lists.newArrayList(host.getRemembered());
+            setRemembered(memory);
+        }
+
+        private void restore() {
+            setRemembered(hostMemory);
+        }
+
+        private void setRemembered(List<Object> memory) {
+            host.clearRemembered();
+            host.addRemembered(memory);
+        }
+    }
+
+    public static void rememberTransferredTargets(SpellAbility part) {
+        // The stack only handles RememberTargets on its root.
+        if (part.hasParam("RememberTargets") && isTransferred(part)) {
+            AbilityUtils.handleRemembering(part);
+        }
+    }
+
+    /** A delayed contribution can outlive the recipient and other donors can replace its remembered objects. */
+    public static void inheritDelayedContext(SpellAbility source, Trigger trigger, SpellAbility execution) {
+        if (!isTransferred(source)) {
+            return;
+        }
+        trigger.setSVars(source.getSVars());
+        if (execution != null && !source.hasParam("RememberObjects") && useDelayedRemembered(execution)) {
+            source.getHostCard().getRemembered().forEach(trigger::addRemembered);
+            clearDelayedHostCleanup(execution);
+        }
+    }
+
+    private static boolean useDelayedRemembered(SpellAbility part) {
+        String defined = part.getParam("Defined");
+        boolean usesRemembered = "Remembered".equals(defined) || "RememberedCard".equals(defined);
+        if (usesRemembered) {
+            part.putParam("Defined", "DelayTriggerRemembered");
+            part.getOriginalMapParams().put("Defined", "DelayTriggerRemembered");
+        }
+        if (part.getSubAbility() != null) {
+            usesRemembered |= useDelayedRemembered(part.getSubAbility());
+        }
+        for (SpellAbility child : part.getAdditionalAbilities().values()) {
+            usesRemembered |= useDelayedRemembered(child);
+        }
+        for (var choices : part.getAdditionalAbilityLists().values()) {
+            for (SpellAbility child : choices) {
+                usesRemembered |= useDelayedRemembered(child);
+            }
+        }
+        return usesRemembered;
+    }
+
+    private static void clearDelayedHostCleanup(SpellAbility execution) {
+        for (SpellAbility part = execution; part != null; part = part.getSubAbility()) {
+            if (part.hasParam("ClearRemembered")) {
+                // The delayed copy owns its remembered list; the recipient's list belongs to its other effects.
+                part.removeParam("ClearRemembered");
+                part.getOriginalMapParams().remove("ClearRemembered");
+            }
+        }
+    }
+
+    private static boolean isTransferred(SpellAbility part) {
+        String graph = part.getSVar(SVAR_RESONANCE_EFFECT);
+        return graph != null && !graph.isEmpty();
+    }
+
+    public static void applyDirectColorOverrideForSpellCast(final SpellAbility spell) {
+        if (spell == null) {
+            return;
+        }
+        final String colors = spell.getSVar(SVAR_RESONANCE_COLORS);
+        final Integer mask = colors == null ? null : Ints.tryParse(colors);
+        if (mask != null) {
+            NextSpellColorHelper.applyColorOverride(spell, ColorSet.fromMask(mask), SVAR_RESONANCE_COLOR_TS);
+        }
+    }
+
+    public static void clearDirectColorOverrideForSpellCast(final SpellAbility spell) {
+        NextSpellColorHelper.clearColorOverride(spell, SVAR_RESONANCE_COLOR_TS);
     }
 }

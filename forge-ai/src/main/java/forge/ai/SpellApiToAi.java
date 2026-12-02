@@ -59,6 +59,7 @@ public enum SpellApiToAi {
             .put(ApiType.Charm, CharmAi.class)
             .put(ApiType.ChooseCard, ChooseCardAi.class)
             .put(ApiType.ChooseColor, ChooseColorAi.class)
+            .put(ApiType.ChooseColorsForNextSpell, ChooseColorsForNextSpellAi.class)
             .put(ApiType.ChooseDirection, ChooseDirectionAi.class)
             .put(ApiType.ChooseEvenOdd, ChooseEvenOddAi.class)
             .put(ApiType.ChooseNumber, ChooseNumberAi.class)

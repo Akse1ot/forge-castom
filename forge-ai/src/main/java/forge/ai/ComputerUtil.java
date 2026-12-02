@@ -174,25 +174,31 @@ public class ComputerUtil {
             }
             return false;
         }
-        if (chooseTargets != null) {
-            chooseTargets.accept(sa);
-            if (!sa.isTargetNumberValid()) {
-                NextSpellColorHelper.rollbackPreparedSpellColor(sa);
-                if (CausalityCostHelper.isEnabled(sa)) {
-                    GameActionUtil.rollbackAbility(sa, hz, zonePosition, new CostPayment(sa.getPayCosts(), sa), source, waitingMark, refreeze);
-                } else {
-                    // the spell is already in the stack zone: it has to go back, or it is lost
-                    abandonCast(game, sa, hz, movedToStack, new CostPayment(sa.getPayCosts(), sa));
-                }
-                return false;
-            }
-        }
         try (ResonanceHelper.CastAttempt resonance = ResonanceHelper.prepareCast(game, ai, sa,
                 effects -> ai.getController().chooseTargetsFor(effects))) {
+            if (chooseTargets != null) {
+                chooseTargets.accept(sa);
+                if (!sa.isTargetNumberValid()) {
+                    final CostPayment failedPayment = new CostPayment(sa.getPayCosts(), sa);
+                    if (resonance.hasTransferredEffects() || NextSpellColorHelper.hasPreparedSpellColor(sa)) {
+                        rollbackResonanceCast(resonance, sa, hz, zonePosition, failedPayment, source, waitingMark, refreeze);
+                    } else {
+                        resonance.rollback(sa);
+                        if (CausalityCostHelper.isEnabled(sa)) {
+                            GameActionUtil.rollbackAbility(sa, hz, zonePosition, failedPayment, source, waitingMark, refreeze);
+                        } else {
+                            // The spell is already in the stack zone and must go back to its original zone.
+                            abandonCast(game, sa, hz, movedToStack, failedPayment);
+                        }
+                    }
+                    return false;
+                }
+            }
             // Spell Permanents inherit their cost from Mana Cost
             final Cost cost = sa.getPayCosts();
-            if ((validateAfterResonance || resonance.isPrepared() || CausalityCostHelper.isEnabled(sa))
-                    && !game.getStack().hasLegalTargeting(sa)) {
+            if (!NextSpellColorHelper.hasLegalPreparedTargets(sa)
+                    || ((validateAfterResonance || resonance.isPrepared() || CausalityCostHelper.isEnabled(sa))
+                        && !game.getStack().hasLegalTargeting(sa))) {
                 rollbackResonanceCast(resonance, sa, hz, zonePosition, new CostPayment(cost, sa), source, waitingMark, refreeze);
                 return false;
             }
@@ -213,7 +219,8 @@ public class ComputerUtil {
                 return true;
             }
 
-            if (resonance.isPrepared() || CausalityCostHelper.isEnabled(sa)) {
+            if (resonance.isPrepared() || CausalityCostHelper.isEnabled(sa)
+                    || NextSpellColorHelper.hasPreparedSpellColor(sa)) {
                 rollbackResonanceCast(resonance, sa, hz, zonePosition, pay, source, waitingMark, refreeze);
                 if (!refreeze) {
                     game.getStack().unfreezeStack();
@@ -431,8 +438,9 @@ public class ComputerUtil {
 
         try (ResonanceHelper.CastAttempt resonance = ResonanceHelper.prepareCast(game, ai, sa,
                 effects -> ai.getController().chooseTargetsFor(effects))) {
-            if ((resonance.isPrepared() || CausalityCostHelper.isEnabled(sa))
-                    && !game.getStack().hasLegalTargeting(sa)) {
+            if (!NextSpellColorHelper.hasLegalPreparedTargets(sa)
+                    || ((resonance.isPrepared() || CausalityCostHelper.isEnabled(sa))
+                        && !game.getStack().hasLegalTargeting(sa))) {
                 rollbackResonanceCast(resonance, sa, fromZone, zonePosition, pay, source, waitingMark, refreeze);
                 return false;
             }
@@ -450,7 +458,8 @@ public class ComputerUtil {
                 NextSpellColorHelper.commitPreparedSpellColor(ai, sa);
                 return true;
             }
-            if (resonance.isPrepared() || CausalityCostHelper.isEnabled(sa)) {
+            if (resonance.isPrepared() || CausalityCostHelper.isEnabled(sa)
+                    || NextSpellColorHelper.hasPreparedSpellColor(sa)) {
                 rollbackResonanceCast(resonance, sa, fromZone, zonePosition, pay, source, waitingMark, refreeze);
                 if (!refreeze) {
                     game.getStack().unfreezeStack();

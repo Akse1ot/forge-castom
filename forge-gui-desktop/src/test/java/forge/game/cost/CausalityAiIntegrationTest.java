@@ -186,6 +186,38 @@ public class CausalityAiIntegrationTest extends AITest {
     }
 
     @DataProvider
+    public Object[][] callbackCancellation() {
+        return new Object[][] {{false}, {true}};
+    }
+
+    @Test(dataProvider = "callbackCancellation")
+    public void cancelledTargetCallbackUsesCausalityRollbackWithoutCustomColors(boolean nested) {
+        Fixture f = fixture();
+        List<Card> materials = artifacts(f, 4);
+        Card target = addCard("Akroma's Memorial", f.opponent());
+        mana(f, 0, true);
+        assertEquals(evaluate(f), AiPlayDecision.WillPlay);
+        SpellAbility outer = target.getFirstSpellAbility();
+        if (nested) {
+            f.game().getStack().freezeStack(outer);
+        }
+        assertFalse(ComputerUtil.handlePlayingSpellAbility(f.ai(), f.spell(), sa -> {
+            sa.resetTargets();
+            sa.setXManaCostPaid(9);
+        }));
+        assertNull(f.spell().getXManaCostPaid(), "The usual Causality rollback clears announced values");
+        assertNull(f.spell().getCausalitySelection());
+        assertTrue(f.spell().getHostCard().isInZone(ZoneType.Hand));
+        assertTrue(materials.stream().allMatch(c -> c.isInZone(ZoneType.Graveyard)));
+        assertEquals(f.ai().getManaPool().totalMana(), 1);
+        assertEquals(f.game().getStack().isFrozen(), nested);
+        if (nested) {
+            f.game().getStack().unfreezeStack();
+        }
+        castAndResolve(f, target, 4);
+    }
+
+    @DataProvider
     public Object[][] overlappingCosts() {
         return new Object[][] {{5, 0, 4}, {4, 1, 3}, {4, 0, 0}};
     }

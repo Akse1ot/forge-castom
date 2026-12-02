@@ -1514,6 +1514,14 @@ public class AbilityUtils implements IHasForgeParams {
     }
 
     private static void resolveApiAbility(final SpellAbility sa, final Game game) {
+        if (ResonanceHelper.needsRememberedScope(sa)) {
+            ResonanceHelper.resolveWithRememberedScope(sa, () -> resolveApiAbilityInContext(sa, game));
+        } else {
+            resolveApiAbilityInContext(sa, game);
+        }
+    }
+
+    private static void resolveApiAbilityInContext(final SpellAbility sa, final Game game) {
         final Card card = sa.getHostCard();
 
         String msg = "AbilityUtils:resolveApiAbility: try to resolve API ability";
@@ -1529,6 +1537,7 @@ public class AbilityUtils implements IHasForgeParams {
 
         // check conditions
         if (sa.metConditions()) {
+            ResonanceHelper.rememberTransferredTargets(sa);
             if (sa.isWrapper() || StringUtils.isBlank(sa.getParam("UnlessCost"))) {
                 sa.resolve();
             } else {

@@ -37,16 +37,9 @@ public final class NextSpellColorHelper {
             return;
         }
 
-        final Card host = sa.getHostCard();
-        if (host == null || host.getGame() == null) {
-            return;
+        if (applyColorOverride(sa, colors, SVAR_NEXT_COLOR_TS)) {
+            sa.setSVar(SVAR_NEXT_COLOR_MASK, Integer.toString(colors.getColor()));
         }
-
-        final long timestamp = host.getGame().getNextTimestamp();
-        host.addColor(colors, true, timestamp, null);
-
-        sa.setSVar(SVAR_NEXT_COLOR_MASK, Integer.toString(colors.getColor()));
-        sa.setSVar(SVAR_NEXT_COLOR_TS, Long.toString(timestamp));
     }
 
     /**
@@ -59,11 +52,15 @@ public final class NextSpellColorHelper {
         if (caster == null || sa == null) {
             return;
         }
-        if (!hasValue(sa, SVAR_NEXT_COLOR_MASK)) {
+        if (!hasPreparedSpellColor(sa)) {
             return;
         }
 
         caster.clearNextSpellAddColors();
+    }
+
+    public static boolean hasPreparedSpellColor(SpellAbility spell) {
+        return hasValue(spell, SVAR_NEXT_COLOR_MASK);
     }
 
     /**
@@ -76,27 +73,53 @@ public final class NextSpellColorHelper {
         clearDirectColorOverrideForSpellCast(sa);
     }
 
-    /**
-     * Remove the temporary color override when the spell leaves the stack.
-     */
-    public static void clearDirectColorOverrideForSpellCast(final SpellAbility sa) {
-        if (sa == null) {
-            return;
+    static boolean applyColorOverride(SpellAbility sa, ColorSet colors, String marker) {
+        final Card host = sa.getHostCard();
+        if (!sa.isSpell() || host == null || host.getGame() == null || hasValue(sa, marker)) {
+            return false;
         }
+        long timestamp = host.getGame().getNextTimestamp();
+        host.addColor(colors, true, timestamp, null);
+        sa.setSVar(marker, Long.toString(timestamp));
+        return true;
+    }
 
-        final String tsStr = sa.getSVar(SVAR_NEXT_COLOR_TS);
-        if (tsStr != null && !tsStr.isEmpty()) {
-            final Card host = sa.getHostCard();
-            if (host != null) {
-                try {
-                    host.removeColor(Long.parseLong(tsStr), 0L);
-                } catch (NumberFormatException ignored) {
-                    // Ignore malformed internal state and still clear the markers below.
+    /** Recheck selected objects when either custom cast effect changed the spell's colors. */
+    public static boolean hasLegalPreparedTargets(SpellAbility spell) {
+        if (!hasValue(spell, SVAR_NEXT_COLOR_TS) && !hasValue(spell, ResonanceHelper.SVAR_RESONANCE_COLOR_TS)) {
+            return true;
+        }
+        for (SpellAbility part = spell; part != null; part = part.getSubAbility()) {
+            if (part.usesTargeting()) {
+                for (var target : part.getTargets()) {
+                    if (!part.canTarget(target, true)) {
+                        return false;
+                    }
                 }
             }
         }
+        return true;
+    }
 
-        sa.setSVar(SVAR_NEXT_COLOR_TS, null);
-        sa.setSVar(SVAR_NEXT_COLOR_MASK, null);
+    public static void clearDirectColorOverrideForSpellCast(final SpellAbility sa) {
+        if (sa != null) {
+            clearColorOverride(sa, SVAR_NEXT_COLOR_TS);
+            sa.setSVar(SVAR_NEXT_COLOR_MASK, null);
+        }
+    }
+
+    static void clearColorOverride(SpellAbility sa, String marker) {
+        if (!hasValue(sa, marker)) {
+            return;
+        }
+        final Card host = sa.getHostCard();
+        if (host != null) {
+            try {
+                host.removeColor(Long.parseLong(sa.getSVar(marker)), 0L);
+            } catch (NumberFormatException ignored) {
+                // There is no timestamped color effect to remove for an invalid marker.
+            }
+        }
+        sa.setSVar(marker, "");
     }
 }

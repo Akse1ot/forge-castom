@@ -1331,12 +1331,14 @@ public class ComputerUtilCard {
             chosen.add(getMostProminentColor(ai.getAllCards(), colorChoices));
         }
         if (ApiType.ChooseColorsForNextSpell.equals(sa.getApi()) && max > 1) {
+            int desired = Math.max(2, min);
             addMostProminentColors(
                     chosen,
                     getColorByProminence(CardLists.filterControlledBy(game.getCardsInGame(), ai)),
                     colorChoices,
-                    max
+                    desired
             );
+            addMostProminentColors(chosen, colorChoices, colorChoices, desired);
         }
 
         return normalizeColorChoiceList(chosen, colorChoices, min, max);
