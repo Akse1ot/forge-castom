@@ -130,7 +130,6 @@ public class BoosterDraft implements IBoosterDraft {
                     this.product.add(s);
                 }
                 IBoosterDraft.LAND_SET_CODE[0] = CardEdition.Predicates.getRandomSetWithAllBasicLands(FModel.getMagicDb().getEditions());
-                IBoosterDraft.CUSTOM_RANKINGS_FILE[0] = null;
                 break;
 
             case Block: // Draft from cards by block or set
@@ -218,7 +217,6 @@ public class BoosterDraft implements IBoosterDraft {
                 }
 
                 IBoosterDraft.LAND_SET_CODE[0] = block.getLandSet();
-                IBoosterDraft.CUSTOM_RANKINGS_FILE[0] = null;
                 break;
 
             case Custom:
@@ -364,13 +362,14 @@ public class BoosterDraft implements IBoosterDraft {
                 IBoosterDraft.LAND_SET_CODE[0] = chosen.hasBasicLands() ? chosen
                         : CardEdition.Predicates.getRandomSetWithAllBasicLands(FModel.getMagicDb().getEditions());
 
-                // подключаем ранкинги для set-draft
-                IBoosterDraft.CUSTOM_RANKINGS_FILE[0] = chosen.getCode() + ".rnk";
-
                 break;
             }
         }
 
+        // Only cube modes override the standard rankings resolved by each printing's edition code.
+        if (draftFormat != LimitedPoolType.Custom && draftFormat != LimitedPoolType.Import) {
+            IBoosterDraft.CUSTOM_RANKINGS_FILE[0] = null;
+        }
         return true;
     }
 
