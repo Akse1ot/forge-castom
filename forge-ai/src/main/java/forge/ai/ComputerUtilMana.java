@@ -1398,7 +1398,7 @@ public class ComputerUtilMana {
         if (mp == null) {
             return 0;
         }
-        final Set<String> reflected = CardUtil.getReflectableManaColors(ma);
+        final Set<String> reflected = RevealManaAi.reflectedColors(ma, ai);
         int mask = triggeredColors(ma, ai);
         for (final byte c : MagicColor.WUBRG) {
             if (mp.canProduce(MagicColor.toShortString(c), part) || reflected.contains(MagicColor.toLongString(c))) {
@@ -1770,7 +1770,7 @@ public class ComputerUtilMana {
         }
 
         if (ma.getApi() == ApiType.ManaReflected) {
-            Set<String> reflected = CardUtil.getReflectableManaColors(ma);
+            Set<String> reflected = RevealManaAi.reflectedColors(ma, ai, sa.isSpell() ? sa.getHostCard() : null);
 
             for (byte c : MagicColor.WUBRGC) {
                 if (toPay == ManaCostShard.COLORED_X && !ManaCostBeingPaid.canColoredXShardBePaidByColor(MagicColor.toShortString(c), xManaCostPaidByColor)) {
@@ -1893,7 +1893,7 @@ public class ComputerUtilMana {
         }
         final String produced;
         if (source.getApi() == ApiType.ManaReflected) {
-            produced = CardUtil.getReflectableManaColors(source).stream().findFirst().map(MagicColor::toShortString).orElse("");
+            produced = RevealManaAi.reflectedColors(source, ai).stream().findFirst().map(MagicColor::toShortString).orElse("");
         } else {
             AbilityManaPart part = source.getManaPart();
             produced = part.isComboMana() ? part.getComboColors(source) : part.mana(source);
@@ -2725,7 +2725,8 @@ public class ComputerUtilMana {
 
                 manaMap.put(ManaAtom.GENERIC, m);
 
-                for (final String color : CardUtil.canProduce(6, m, new HashSet<>())) {
+                for (final String color : CardUtil.canProduce(6, m, new HashSet<>(),
+                        ability -> RevealManaAi.reflectedColors(ability, ai))) {
                     manaMap.put((int) ManaAtom.fromName(color), m);
                 }
 

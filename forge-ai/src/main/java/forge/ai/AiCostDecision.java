@@ -6,6 +6,7 @@ import com.google.common.collect.Multiset;
 import forge.ai.AiCardMemory.MemorySet;
 import forge.card.CardType;
 import forge.card.ColorSet;
+import forge.card.MagicColor;
 import forge.game.Game;
 import forge.game.GameEntityCounterTable;
 import forge.game.ability.AbilityUtils;
@@ -832,6 +833,14 @@ public class AiCostDecision extends CostDecisionMakerBase {
 
     @Override
     public PaymentDecision visit(CostReveal cost) {
+        if (RevealManaAi.revealCost(ability) != null) {
+            String choice = ability.getManaPart().getExpressChoice();
+            if (!choice.isEmpty()) {
+                CardCollection cards = RevealManaAi.chooseCards(cost, ability, player,
+                        MagicColor.toLongString(MagicColor.fromName(choice)));
+                return cards.isEmpty() ? null : PaymentDecision.card(cards);
+            }
+        }
         final String type = cost.getType();
         CardCollectionView hand = player.getCardsIn(cost.getRevealFrom());
 

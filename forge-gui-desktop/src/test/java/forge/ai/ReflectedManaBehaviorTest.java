@@ -7,15 +7,18 @@ import forge.card.MagicColor;
 import forge.card.mana.ManaCost;
 import forge.card.mana.ManaCostParser;
 import forge.game.Game;
+import forge.game.ability.AbilityFactory;
 import forge.game.ability.AbilityKey;
 import forge.game.ability.AbilityUtils;
 import forge.game.ability.ApiType;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
+import forge.game.card.CardCollectionView;
 import forge.game.card.CardFactory;
 import forge.game.card.CardUtil;
 import forge.game.cost.CostPayment;
 import forge.game.mana.ManaCostBeingPaid;
+import forge.game.player.PlaySpellAbility;
 import forge.game.player.Player;
 import forge.game.replacement.ReplacementEffect;
 import forge.game.spellability.SpellAbility;
@@ -26,6 +29,7 @@ import forge.item.PaperCard;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -297,6 +301,104 @@ public class ReflectedManaBehaviorTest extends AITest {
             assertTrue(payment.isPaid());
         }, new PlayerControllerAi(player.getGame(), player, player.getLobbyPlayer()));
         assertTrue(orchard.isTapped());
+    }
+
+    @DataProvider
+    public Object[][] revealPayments() {
+        return new Object[][] {
+                {"Mountain", "Island", "U"}, {"Island", "Mountain", "R"},
+                {"Mountain", "Azorius Guildgate", "W"}, {"Island", "Wastes", "C"}
+        };
+    }
+
+    @Test(dataProvider = "revealPayments")
+    public void mountForecastsAndRevealsALandThatCanPayTheChosenColor(
+            String incompatible, String compatible, String shard) {
+        Board board = board();
+        Player player = board.active();
+        Card mount = addCard("Mount Chromaziel", player);
+        Card other = addCardToZone(incompatible, player, ZoneType.Hand);
+        Card wanted = addCardToZone(compatible, player, ZoneType.Hand);
+        SpellAbility watchedMana = wanted.getManaAbilities().get(0);
+        watchedMana.setActivatingPlayer(board.opponent());
+        SpellAbility spell = addCardToZone("Grizzly Bears", player, ZoneType.Hand).getFirstSpellAbility().copy(player);
+        ManaCost cost = new ManaCost(new ManaCostParser(shard));
+        var revealed = new ArrayList<Card>();
+        board.opponent().runWithController(() -> {
+            SpellAbility reflected = mount.getManaAbilities().get(0);
+            assertTrue(RevealManaAi.reflectedColors(reflected, player)
+                    .contains(MagicColor.toLongString(MagicColor.fromName(shard))));
+            assertEquals(watchedMana.getActivatingPlayer(), board.opponent());
+            assertTrue(ComputerUtilMana.canPayManaCost(new ManaCostBeingPaid(cost), spell, player, false));
+            assertFalse(ComputerUtilMana.canPayManaCost(new ManaCostBeingPaid(
+                    new ManaCost(new ManaCostParser("B"))), spell, player, false));
+            assertTrue(revealed.isEmpty());
+            assertFalse(mount.isTapped());
+            assertEquals(player.getManaPool().totalMana(), 0);
+            assertTrue(other.isInZone(ZoneType.Hand));
+            assertTrue(wanted.isInZone(ZoneType.Hand));
+
+            var actual = new ManaCostBeingPaid(cost);
+            assertTrue(ComputerUtilMana.payManaCost(actual, spell, player, false));
+            assertTrue(actual.isPaid());
+            assertTrue(mount.isTapped());
+            assertEquals(revealed, List.of(wanted));
+            assertTrue(other.isInZone(ZoneType.Hand));
+            assertTrue(wanted.isInZone(ZoneType.Hand));
+        }, new PlayerControllerAi(player.getGame(), board.opponent(), board.opponent().getLobbyPlayer()) {
+            @Override
+            public void reveal(CardCollectionView cards, ZoneType zone, Player owner,
+                    String messagePrefix, boolean addSuffix) {
+                cards.forEach(revealed::add);
+            }
+        });
+    }
+
+    @Test
+    public void mountDoesNotOfferManaWithAnEmptyHandOrOnlyIneligibleManaCards() {
+        Board board = board();
+        Player player = board.active();
+        Card mount = addCard("Mount Chromaziel", player);
+        SpellAbility mana = mount.getManaAbilities().get(0).copy(player);
+        SpellAbility spell = AbilityFactory.getAbility("AB$ Draw | Cost$ G | NumCards$ 1", mount).copy(player);
+        ManaCost cost = new ManaCost(new ManaCostParser("G"));
+        assertTrue(RevealManaAi.reflectedColors(mana, player).isEmpty());
+        assertFalse(ComputerUtilMana.canPayManaCost(new ManaCostBeingPaid(cost), spell, player, false));
+        addCardToZone("Llanowar Elves", player, ZoneType.Hand);
+        assertTrue(RevealManaAi.reflectedColors(mana, player).isEmpty());
+        assertFalse(ComputerUtilMana.canPayManaCost(new ManaCostBeingPaid(cost), spell, player, false));
+        assertFalse(ComputerUtilMana.payManaCost(new ManaCostBeingPaid(cost), spell, player, false));
+        assertFalse(mount.isTapped());
+    }
+
+    @Test
+    public void mountManualActivationUsesTheActualRevealedCard() {
+        Board board = board();
+        Player player = board.active();
+        Card mount = addCard("Mount Chromaziel", player);
+        addCardToZone("Island", player, ZoneType.Hand);
+        SpellAbility mana = mount.getManaAbilities().get(0).copy(player);
+        assertTrue(new PlaySpellAbility(player.getController(), mana).playAbility(true, false, false));
+        assertTrue(mount.isTapped());
+        assertEquals(poolColors(player), Set.of("blue"));
+    }
+
+    @Test
+    public void colorReflectionDoesNotCountTheSpellBeingCastAsARevealCandidate() {
+        Board board = board();
+        Player player = board.active();
+        Card source = addCard("Darksteel Relic", player);
+        source.addSpellAbility(AbilityFactory.getAbility("AB$ ManaReflected | Cost$ T Reveal<1/Card>"
+                + " | Valid$ Defined.Revealed | ColorOrType$ Color | ReflectProperty$ Is", source));
+        SpellAbility spell = addCardToZone("Ponder", player, ZoneType.Hand).getFirstSpellAbility().copy(player);
+        assertFalse(ComputerUtilMana.canPayManaCost(spell, player, 0, false));
+        assertFalse(source.isTapped());
+        addCardToZone("Negate", player, ZoneType.Hand);
+        assertTrue(ComputerUtilMana.canPayManaCost(spell, player, 0, false));
+        fillLibrary(player, 8);
+        assertTrue(ComputerUtil.handlePlayingSpellAbility(player, spell, null));
+        assertTrue(source.isTapped());
+        assertTrue(player.getGame().getCardState(spell.getHostCard()).isInZone(ZoneType.Stack));
     }
 
     private static Card addReplacement(Player player, String name, String params) {

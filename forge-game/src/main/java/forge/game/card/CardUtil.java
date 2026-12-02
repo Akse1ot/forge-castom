@@ -45,6 +45,7 @@ import forge.util.collect.FCollection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public final class CardUtil {
@@ -233,10 +234,16 @@ public final class CardUtil {
 
     // a nice entry point with minimum parameters
     public static Set<String> getReflectableManaColors(final SpellAbility sa) {
-        return getReflectableManaColors(sa, sa, Sets.newHashSet(), new CardCollection());
+        return getReflectableManaColors(sa, sa, Sets.newHashSet(), new CardCollection(), null, false);
     }
+
+    /** Evaluate explicitly supplied reflection subjects without changing their abilities. */
+    public static Set<String> getReflectableManaColors(final SpellAbility sa, final Iterable<Card> subjects) {
+        return getReflectableManaColors(sa, sa, Sets.newHashSet(), new CardCollection(), subjects, true);
+    }
+
     private static Set<String> getReflectableManaColors(final SpellAbility abMana, final SpellAbility sa,
-            Set<String> colors, final CardCollection parents) {
+            Set<String> colors, final CardCollection parents, final Iterable<Card> subjects, final boolean preview) {
         // Here's the problem with reflectable Mana. If more than one is out,
         // they need to Reflect each other,
         // so we basically need to have a recursive list that send the parents
@@ -259,16 +266,21 @@ public final class CardUtil {
 
         CardCollection cards;
 
-        if (sa.hasParam("Valid")) {
+        if (subjects != null || sa.hasParam("Valid")) {
             final String validCard = sa.getParam("Valid");
             // Reuse AF_Defined in a slightly different way
-            if (validCard.startsWith("Defined.")) {
+            if (subjects != null) {
+                cards = new CardCollection(subjects);
+            } else if (validCard.startsWith("Defined.")) {
                 cards = AbilityUtils.getDefinedCards(card, TextUtil.fastReplace(validCard, "Defined.", ""), abMana);
             } else {
-                if (sa.getActivatingPlayer() == null) {
-                    sa.setActivatingPlayer(sa.getHostCard().getController());
+                Player activator = sa.getActivatingPlayer();
+                if (activator == null) {
+                    activator = sa.getHostCard().getController();
+                    if (!preview) {
+                        sa.setActivatingPlayer(activator);
+                    }
                 }
-                final Player activator = sa.getActivatingPlayer();
                 cards = CardLists.getValidCards(activator.getGame().getCardsIn(ZoneType.Battlefield), validCard, activator, card, sa);
             }
 
@@ -311,31 +323,37 @@ public final class CardUtil {
             for (final Card c : cards) {
                 abilities.addAll(c.getSpellAbilities());
                 for (Trigger trig : c.getTriggers()) {
-                    abilities.add(trig.ensureAbility());
+                    abilities.add((preview ? trig.copy(c, true) : trig).ensureAbility());
                 }
             }
 
             final List<SpellAbility> reflectAbilities = Lists.newArrayList();
 
-            for (final SpellAbility ab : abilities) {
-                if (ab.isSpell() || ab.isLandAbility()) {
+            for (final SpellAbility printed : abilities) {
+                if (printed == null || printed.isSpell() || printed.isLandAbility()) {
                     continue;
                 }
                 if (maxChoices == colors.size()) {
                     break;
                 }
 
-                if (!parents.contains(ab.getHostCard())) {
-                    parents.add(ab.getHostCard());
+                if (!parents.contains(printed.getHostCard())) {
+                    parents.add(printed.getHostCard());
                 }
 
                 // Recursion! Set Activator to controller for appropriate valid comparison
-                ab.setActivatingPlayer(ab.getHostCard().getController());
+                final Player controller = printed.getHostCard().getController();
+                final SpellAbility ab = preview ? printed.copy(printed.getHostCard(), controller, true) : printed;
+                if (!preview) {
+                    ab.setActivatingPlayer(controller);
+                }
                 if (ab.getApi() == ApiType.ManaReflected && !"Produced".equals(ab.getParam("ReflectProperty"))) {
                     reflectAbilities.add(ab);
                     continue;
                 }
-                colors = canProduce(maxChoices, ab, colors);
+                colors = preview ? canProduce(maxChoices, ab, colors,
+                        ability -> getReflectableManaColors(ability, ability, Sets.newHashSet(), new CardCollection(), null, true))
+                        : canProduce(maxChoices, ab, colors);
             }
 
             for (final SpellAbility ab : reflectAbilities) {
@@ -343,7 +361,8 @@ public final class CardUtil {
                     break;
                 }
 
-                addTypes(maxChoices, ab.getManaPart().couldProduce(ab, getReflectableManaColors(sa, ab, Sets.newHashSet(), parents)), colors);
+                addTypes(maxChoices, ab.getManaPart().couldProduce(ab,
+                        getReflectableManaColors(sa, ab, Sets.newHashSet(), parents, null, preview)), colors);
             }
         } else if (reflectProperty.equals("CannotProduce") && abMana == sa && sa.isTrigger() && !cards.isEmpty()) {
             // Only a resolving trigger has a source to inspect. Do not enter this branch during reflection.
@@ -358,6 +377,11 @@ public final class CardUtil {
     /** CR 106.7: adds each type of mana the ability could produce. */
     public static Set<String> canProduce(final int maxChoices, final SpellAbility sa,
             final Set<String> colors) {
+        return canProduce(maxChoices, sa, colors, CardUtil::getReflectableManaColors);
+    }
+
+    public static Set<String> canProduce(final int maxChoices, final SpellAbility sa,
+            final Set<String> colors, final Function<SpellAbility, Set<String>> reflectedColors) {
         for (SpellAbility tail = sa; tail != null; tail = tail.getSubAbility()) {
             final AbilityManaPart mp = tail.getManaPart();
             if (mp == null || !tail.metConditions()) {
@@ -369,7 +393,7 @@ public final class CardUtil {
                 if ("Produced".equals(tail.getParam("ReflectProperty"))) {
                     continue;
                 }
-                reflected = getReflectableManaColors(tail);
+                reflected = reflectedColors.apply(tail);
             }
             addTypes(maxChoices, mp.couldProduce(tail, reflected), colors);
         }

@@ -61,6 +61,10 @@ public class CostReveal extends CostPartWithList {
 
     @Override
     public Integer getMaxAmountX(SpellAbility ability, Player payer, final boolean effect) {
+        return getRevealCandidates(ability, payer).size();
+    }
+
+    public CardCollection getRevealCandidates(final SpellAbility ability, final Player payer) {
         final Card source = ability.getHostCard();
         CardCollectionView handList = payer.getCardsIn(revealFrom);
         if (ability.isSpell()) {
@@ -68,9 +72,7 @@ public class CostReveal extends CostPartWithList {
             modifiedHand.remove(source); // can't pay for itself
             handList = modifiedHand;
         }
-        handList = CardLists.getValidCards(handList, getType().split(";"), payer, source, ability);
-
-        return handList.size();
+        return CardLists.getValidCards(handList, getType().split(";"), payer, source, ability);
     }
 
     @Override
