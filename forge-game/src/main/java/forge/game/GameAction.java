@@ -661,12 +661,16 @@ public class GameAction {
             final Card batchRecordCard = fromBattlefield || (fromGraveyard && !toBattlefield)
                     ? lastKnownInfo
                     : CardCopyService.getLKICopy(copied);
-            game.recordZoneChangeBatch(
+            Integer eventIndex = game.recordZoneChangeBatch(
                     zoneFrom != null ? zoneFrom.getZoneType() : null,
                     zoneTo.getZoneType(),
                     batchRecordCard,
-                    zoneChangeBatch
+                    zoneChangeBatch,
+                    zoneTo.getPlayer(),
+                    (SpellAbility) runParams.get(AbilityKey.Cause),
+                    (Boolean) runParams.get(AbilityKey.Fizzle)
             );
+            runParams.put(AbilityKey.ZoneChangeHistoryIndex, eventIndex);
 
             game.getTriggerHandler().runTrigger(TriggerType.ChangesZone, runParams, true,
                     sacrificeMove == null ? null : sacrificeMove.context());

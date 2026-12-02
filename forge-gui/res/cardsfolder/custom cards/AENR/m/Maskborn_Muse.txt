@@ -2,7 +2,7 @@ Name:Maskborn Muse
 ManaCost:3 U B
 Types:Creature Spirit
 PT:2/5
-T:Mode$ ChangesZone | ValidCard$ Card.OppOwn | Origin$ Any | Destination$ Graveyard | TriggerZones$ Battlefield | FirstTime$ True | FirstTimeValid$ Card.OppOwn | Execute$ TrigDraw | TriggerDescription$ Whenever one or more cards an opponent owns are put into that player’s graveyard for the first time each turn, draw a card.
+T:Mode$ ChangesZone | ValidCard$ Card.!token+OppOwn | Origin$ Any | Destination$ Graveyard | TriggerZones$ Battlefield | FirstTimePerOwner$ True | Execute$ TrigDraw | TriggerDescription$ Whenever one or more cards an opponent owns are put into that player’s graveyard for the first time each turn, draw a card.
 SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
 Oracle:Whenever one or more cards an opponent owns are put into that player's graveyard for the first time each turn, draw a card.
 DeckHints:Ability$Mill|Discard

@@ -334,20 +334,8 @@ public class Game {
     // === Custom patch: first matching zone-change batch this turn ===
     private final List<ZoneChangeBatchRecord> zoneChangeBatchRecordsThisTurn = Lists.newArrayList();
 
-    private static final class ZoneChangeBatchRecord {
-        private final ZoneType origin;
-        private final ZoneType destination;
-        private final Card card;
-        private final Object batch;
-
-        private ZoneChangeBatchRecord(final ZoneType origin, final ZoneType destination,
-                                      final Card card, final Object batch) {
-            this.origin = origin;
-            this.destination = destination;
-            this.card = card;
-            this.batch = batch;
-        }
-    }
+    public record ZoneChangeBatchRecord(ZoneType origin, ZoneType destination, Card card, Object batch,
+                                        Integer destinationPlayerId, SpellAbility cause, Boolean fizzled) {}
 
     public void addLeftBattlefieldThisTurn(Card lki) {
         leftBattlefieldThisTurn.add(lki);
@@ -1389,12 +1377,47 @@ public class Game {
         numPiledGuessedSA = 0;
     }
 
-    public void recordZoneChangeBatch(final ZoneType origin, final ZoneType destination,
-                                      final Card card, final CardZoneTable batch) {
+    public Integer recordZoneChangeBatch(final ZoneType origin, final ZoneType destination,
+                                        final Card card, final CardZoneTable batch, final Player destinationPlayer,
+                                        final SpellAbility cause, final Boolean fizzled) {
         if (destination == null || card == null || batch == null) {
-            return;
+            return null;
         }
-        zoneChangeBatchRecordsThisTurn.add(new ZoneChangeBatchRecord(origin, destination, card, batch));
+        int index = zoneChangeBatchRecordsThisTurn.size();
+        zoneChangeBatchRecordsThisTurn.add(new ZoneChangeBatchRecord(origin, destination, card, batch,
+                destinationPlayer == null ? null : destinationPlayer.getId(), cause, fizzled));
+        return index;
+    }
+
+    /**
+     * Selects one event in each owner's first matching batch without consuming that event.
+     * The index identifies the movement itself, including repeat moves of the same card.
+     */
+    public boolean isFirstZoneChangeForOwnerThisTurn(final Integer eventIndex, final CardZoneTable eventBatch,
+            final Predicate<ZoneChangeBatchRecord> historyFilter, final Predicate<Card> triggerCardFilter) {
+        if (eventIndex == null || eventIndex < 0 || eventIndex >= zoneChangeBatchRecordsThisTurn.size()) {
+            return false;
+        }
+        ZoneChangeBatchRecord event = zoneChangeBatchRecordsThisTurn.get(eventIndex);
+        if (event.batch != eventBatch) {
+            return false;
+        }
+        int ownerId = event.card.getOwner().getId();
+        for (int i = 0; i <= eventIndex; i++) {
+            ZoneChangeBatchRecord entry = zoneChangeBatchRecordsThisTurn.get(i);
+            if (entry.card.getOwner().getId() != ownerId
+                    || (entry.destination == ZoneType.Graveyard && !Objects.equals(entry.destinationPlayerId, ownerId))
+                    || !historyFilter.test(entry)) {
+                continue;
+            }
+            if (entry.batch != event.batch) {
+                return false;
+            }
+            if (triggerCardFilter.test(entry.card)) {
+                return i == eventIndex;
+            }
+        }
+        return false;
     }
 
     /**
@@ -1434,12 +1457,19 @@ public class Game {
         }
         final Map<Object, Object> batches = new IdentityHashMap<>();
         final Map<Card, Card> cards = new IdentityHashMap<>();
+        final Map<SpellAbility, SpellAbility> causes = new IdentityHashMap<>();
         for (final ZoneChangeBatchRecord entry : source.zoneChangeBatchRecordsThisTurn) {
             // Historical batches are used only for identity. Keep simultaneous entries together
             // without carrying the event table and its snapshots into another game.
             final Object batch = batches.computeIfAbsent(entry.batch, ignored -> new Object());
             final Card card = CardCopyService.copyLkiForGame(entry.card, this, cards);
-            zoneChangeBatchRecordsThisTurn.add(new ZoneChangeBatchRecord(entry.origin, entry.destination, card, batch));
+            final SpellAbility cause = entry.cause == null ? null : causes.computeIfAbsent(entry.cause, sa -> {
+                Player activator = sa.getActivatingPlayer();
+                return sa.copy(CardCopyService.copyLkiForGame(sa.getHostCard(), this, cards),
+                        activator == null ? null : getPlayer(activator.getId()), true);
+            });
+            zoneChangeBatchRecordsThisTurn.add(new ZoneChangeBatchRecord(entry.origin, entry.destination, card, batch,
+                    entry.destinationPlayerId, cause, entry.fizzled));
         }
     }
 

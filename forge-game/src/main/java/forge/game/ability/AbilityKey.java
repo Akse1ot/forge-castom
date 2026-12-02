@@ -149,6 +149,7 @@ public enum AbilityKey {
 
     // below shared across different Replacements, don't reuse
     InternalTriggerTable("InternalTriggerTable"),
+    ZoneChangeHistoryIndex("ZoneChangeHistoryIndex"),
     SimultaneousETB("SimultaneousETB"), // for CR 614.13c
     SacrificeMove("SacrificeMove");
 

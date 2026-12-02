@@ -27,6 +27,7 @@ import org.apache.commons.lang3.ArrayUtils;
 
 import com.google.common.collect.Sets;
 
+import forge.game.Game.ZoneChangeBatchRecord;
 import forge.game.ability.AbilityKey;
 import forge.game.ability.AbilityUtils;
 import forge.game.card.Card;
@@ -134,7 +135,7 @@ public class TriggerChangesZone extends Trigger {
             }
         }
 
-        if (hasParam("FirstTime")) {
+        if (hasParam("FirstTime") && !"True".equals(getParam("FirstTimePerOwner"))) {
             final String valid = getParamOrDefault("FirstTimeValid", getParamOrDefault("ValidCard", "Card"));
 
             final List<ZoneType> origins = hasParam("Origin") && !"Any".equals(getParam("Origin"))
@@ -159,15 +160,8 @@ public class TriggerChangesZone extends Trigger {
             }
         }
 
-        if (hasParam("CheckOnTriggeredCard")) {
-            final String[] condition = getParam("CheckOnTriggeredCard").split(" ", 2);
-
-            final String comparator = condition.length < 2 ? "GE1" : condition[1];
-            final int referenceValue = AbilityUtils.calculateAmount(getHostCard(), comparator.substring(2), this);
-            final int actualValue = AbilityUtils.calculateAmount(moved, condition[0], this);
-            if (!Expressions.compare(actualValue, comparator.substring(0, 2), referenceValue)) {
-                return false;
-            }
+        if (!matchesTriggeredCardCheck(moved)) {
+            return false;
         }
 
         if (!matchesValidParam("ValidCause", runParams.get(AbilityKey.Cause))) {
@@ -208,7 +202,50 @@ public class TriggerChangesZone extends Trigger {
             }
         }
 
-        return true;
+        return !"True".equals(getParam("FirstTimePerOwner")) || isFirstForOwner(runParams);
+    }
+
+    private boolean isFirstForOwner(Map<AbilityKey, Object> runParams) {
+        Card host = getHostCard();
+        String[] valid = getParamOrDefault("FirstTimeValid", getParamOrDefault("ValidCard", "Card")).split(",");
+        return host.getGame().isFirstZoneChangeForOwnerThisTurn(
+                (Integer) runParams.get(AbilityKey.ZoneChangeHistoryIndex),
+                (CardZoneTable) runParams.get(AbilityKey.InternalTriggerTable),
+                entry -> matchesHistoryZone(entry.origin(), "Origin", "ExcludedOrigins")
+                        && matchesHistoryZone(entry.destination(), "Destination", "ExcludedDestinations")
+                        && entry.card().isValid(valid, host.getController(), host, this)
+                        && matchesTriggeredCardCheck(entry.card())
+                        && matchesHistoryCause(entry),
+                card -> matchesValidParam("ValidCard", card));
+    }
+
+    private boolean matchesTriggeredCardCheck(Card moved) {
+        if (!hasParam("CheckOnTriggeredCard")) {
+            return true;
+        }
+        final String[] condition = getParam("CheckOnTriggeredCard").split(" ", 2);
+        final String comparator = condition.length < 2 ? "GE1" : condition[1];
+        final int referenceValue = AbilityUtils.calculateAmount(getHostCard(), comparator.substring(2), this);
+        final int actualValue = AbilityUtils.calculateAmount(moved, condition[0], this);
+        return Expressions.compare(actualValue, comparator.substring(0, 2), referenceValue);
+    }
+
+    private boolean matchesHistoryZone(ZoneType zone, String included, String excluded) {
+        String name = zone == null ? null : zone.name();
+        return (!hasParam(included) || "Any".equals(getParam(included))
+                || ArrayUtils.contains(getParam(included).split(","), name))
+                && (!hasParam(excluded) || !ArrayUtils.contains(getParam(excluded).split(","), name));
+    }
+
+    private boolean matchesHistoryCause(ZoneChangeBatchRecord entry) {
+        if (!matchesValidParam("ValidCause", entry.cause())) {
+            return false;
+        }
+        if (hasParam("Fizzle") && !Boolean.valueOf(getParam("Fizzle")).equals(entry.fizzled())) {
+            return false;
+        }
+        return !hasParam("NotThisAbility") || entry.cause() == null
+                || !this.equals(entry.cause().getRootAbility().getTrigger());
     }
 
     /** {@inheritDoc} */
