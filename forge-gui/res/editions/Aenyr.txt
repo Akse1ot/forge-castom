@@ -24,260 +24,260 @@ Base=fromSheet("AENR Lands")
 
 [cards]
 
-1 U Aerial Grace
-2 R Alone in the World
-3 C Aven Acrobat
-4 C Daring Strike
-5 C Dashing Swordsman
-6 C Delsanian Sellsword
-7 C Dutiful Patrollers
-8 U Eerie Harpist
-9 C Evanescing Chord
-10 C Inspiring March
-11 C Lifesong Flutist
-12 U Master Stoneshaper
-13 U Mystical Minstrel
-14 U Peaceful Thoughts
-15 U Prismatic Harmony
-16 C Quell Eloquence
-17 C Seasoned Dancer
-18 C Silkfinder Ranger
-19 R Skylyre Archangel
-20 U Sunblessed Dancer
-21 C Vengeful Apparitions
-22 C Young Dreamer
-23 C Aven Vocalist
-24 C Captivating Performer
-25 U Censure
-26 C Deep-Sea Dreamhunter
-27 U Diminuendo
-28 C Dreamborn Vision
-29 U Dreamsilk Infiltrator
-30 C Ethereal Chord
-31 C Fade into Nothingness
-32 U Fruitful Rest
-33 C Gliding Mantas
-34 C Hat Trick
-35 U Keeper of Secret Texts
-36 C Kirsus Hypnotist
-37 C Mindscraper
-38 C Refute AENR
-39 U Serenade of the Mists
-40 C The Show Must Go On
-41 R Silent Riddler
-42 U Skyseeker
-43 C Sonata of Somnolence
-44 R Symphonic Harmony
-45 C Ashiok's Phantasm
-46 U Back Alley Crook
-47 C Beneath the Mask
-48 C Bequeathment
-49 U Blood Artist
-50 R Blood Pact AENR
-51 U Brumewing
-52 U Chant of the Damned
-53 R Chorus of the Unliving
-54 U Danse Macabre AENR
-55 C Deathcaller Oracle
-56 C Deepwood Ritual
-57 C Dreadful Demise
-58 C Dream Drinker
-59 C Duskwood Extortionist
-60 C Hymn of the Lost
-61 U Kenoram Ritualist
-62 C Kirsus Maniac
-63 C Minimalism
-64 C Nightmarish Chord
-65 C Satyr Brawler
-66 U Ultimate Price
-67 C Ardent Choreography
-68 C Avenging Mauler
-69 C Blazing Sonnet
-70 U Chaotic Clarity
-71 C Deafening Ballad
-72 C Fervent Balladeer
-73 U Fiery Bolero
-74 C Flamedance Prodigy
-75 U Goblin Chef
-76 C Goblin Ukulelist
-77 C High Road Bandit
-78 C Inner Flame
-79 C Kirsus Mongrel
-80 R Master Flamedancer
-81 C Moltenheart Elemental
-82 U Parch the Mind
-83 U Passionate Anthem
-84 C Piercing Shout
-85 U Ragesmith
-86 M Roselyn Valvidia
-87 C Sparkling Chord
-88 R Starsong Dragon
-89 U Torch Juggler
-90 U Arachnoid Ambush
-91 C Aria of the Spider
-92 R Ashanid the Dreamweaver
-93 U Awakening Melody
-94 U Chromesthesia
-95 C Contemplative Ancient
-96 C Dreamborn Wurm
-97 U Duskwood Neophyte
-98 C Flourishing Chord
-99 U Kenoram Mythmaker
-100 C Kenoram Stalker
-101 C Lone Poet
-102 C Parade Mastodon
-103 R Primal Drummer
-104 C Primeval Serenity
-105 U Prismavore
-106 C Satyr Wayfinder
-107 C Spawn of Ashanid
-108 C Surreal Grandeur
-109 C Tale of the Lone Hunter
-110 U Taunting Satyr
-111 C Traveling Minstrel
-112 M Angelic Mentor
-113 M Ashdancer
-114 M Ashiok, Harbinger of Fear
-115 U Aven Blade-Dancer
-116 C Aven Conductor
-117 C Blazeheart Idealon
-118 U Book Worm
-119 R Chaosborn Muse
-120 U Chimerical Visitant
-121 R Chromaborn Muse
-122 C Chromawing Idealon
-123 M Creativity
-124 U Delsanian Aristocrat
-125 U Dreams from Beyond
-126 R Duskborn Muse
-127 R Echoborn Muse
-128 R Effervescent Idealon
-129 R Eidolic Waltz
-130 U Entry Fee
-131 M Eraser of Thoughts
-132 M Eregon's Masterpiece
-133 R Exquisite Idealon
-134 R Facestealer
-135 U Fantasia Wyrm
-136 U Fearless Feline
-137 R Gloom Tender
-138 R Graceborn Muse
-139 R Grasp of Nature
-140 U Harmonious Prosperity
-141 U Hellish Idealon
-142 R Highborn Muse
-143 R Infernal Cacophony
-144 U Intrepid Poet
-145 U Journey Inward
-146 U Keeper of the Cycle
-147 C Kenoram Scavenger
-148 R Lifelike Canvas
-149 M Lost in Eternity
-150 R Lyrehorn Runehart
-151 R Lyss, Duskwood Seer
-152 C Mad Jester
-153 M Marionette Show
-154 R Maskborn Muse
-155 U Masquerade Infiltrator
-156 R Masterly Maneuver
-157 R Mental Transgression
-158 C Mistwalker Idealon
-159 R Moment of Quietude
-160 C Nefarious Noble
-161 M Never Forgotten
-162 U Peek-a-Burn
-163 M Pensive Songwriter
-164 U Persona Elemental
-165 U Persona Shift
-166 U Pretentious Critic
-167 U Prowling Idealon
-168 C Psychic Laceration
-169 U Pyrebloom Ritual
-170 U Reconceptualize
-171 U Resentful Giant
-172 R Sanguine Connoisseur
-173 U Secluded Lumidar
-174 U Seed of Despair
-175 M The Senate of Censures
-176 U Shepherd of Souls
-177 R Skiv, Madcap Trickster
-178 R Skyguard Challenger
-179 C Soaring Pursuits
-180 U Soul Fracture
-181 U Sound Blast
-182 R Steelborn Muse
-183 R Tales Retold
-184 R Thought Storm
-185 C Thundersong Trumpeter
-186 R Torrent of Emotions
-187 R Tranceborn Muse
-188 M Veila Lokan
-189 R Verseborn Muse
-190 R Vibrant Hydra
-191 U Words of Denial
-192 R Worldgorger Idealon
-193 U Zealous Duelist
-194 U Austere Familiar
-195 C Bladewhirl
-196 C Boon of the Twin Roses
-197 U Carnival Sentinel
-198 R Creative Surge
-199 R Dancing Master
-200 U Dreamlike Journey
-201 R Duskwood Shaman
-202 U Fabled Manifestation
-203 C Fortune Telling
-204 U Ghastly Mural
-205 U Grim Revel
-206 C Hand of Skiv
-207 R Impromptu Performance
-208 R Luck of the Draw
-209 U Mental Trauma
-210 C Opera Ghost
-211 C Phantasmal Triad
-212 C Poisonous Advantage
-213 U Radiant Skinmarks
-214 R Renegade Fortuneteller
-215 R Restless Librarian
-216 U Ribbon Whirler
-217 C Search for Inspiration
-218 R Skiv's Regards
-219 C Stoic Bihorn
-220 R Storytime
-221 C Unfinished Creation
-222 U Voice of Lost Songs
-223 R Wistful Sonnet
-224 U Chromatic Brush
-225 U Elegant Blade
-226 C Ensorcelled Instrument
-227 U Ghostlight
-228 C Hulking Creation
-229 C Jest-In-The-Box
-230 R Painter's Servant
-231 U Roaming Museum
-232 C Scapeforger Bauble
-233 C Springleaf Drum
-234 C Strobe Light
-235 R Tome of Infinity
-236 C Boundless Halls
-237 C City of Wonders
-238 C Deserted Fairgrounds
-239 C Enlightened Valley
-240 C Ethereal Gardens
-241 C Glamor District
-242 R Heart of Inspiration
-243 C Lush Vale
-244 C Mistfire Ridge
-245 M Mount Chromaziel
-246 C Nightmarish Morass
-247 C Sunlit Alley
-248 C Twisted Woodlands
-249 U Vivid Paradise
-250 L Plains
-251 L Island
-252 L Swamp
-253 L Mountain
-254 L Forest
+1 U Aerial Grace @Jonathon Earl Bowser
+2 R Alone in the World @Heikki Kuusipalo
+3 C Aven Acrobat @Rudy Siswanto
+4 C Daring Strike @Nik Moskvin
+5 C Dashing Swordsman @Pablo Fernandez
+6 C Delsanian Sellsword @Shane Braithwaite
+7 C Dutiful Patrollers @Joshua Cairós
+8 U Eerie Harpist @Icar Teret
+9 C Evanescing Chord @katarina ali
+10 C Inspiring March @samieland on deviantart
+11 C Lifesong Flutist @Svetlana Vorobyeva
+12 U Master Stoneshaper @Lucas Parolin de Souza
+13 U Mystical Minstrel @Wu Xi
+14 U Peaceful Thoughts @Niken Anindita
+15 U Prismatic Harmony @Marco Alzamora
+16 C Quell Eloquence @Antonio Gioia
+17 C Seasoned Dancer @Cyril Rolando
+18 C Silkfinder Ranger @Admira Wijaya
+19 R Skylyre Archangel @ImmarArt on deviantart
+20 U Sunblessed Dancer @Pam Hage
+21 C Vengeful Apparitions @Aria
+22 C Young Dreamer @Svetlana Vorobyeva
+23 C Aven Vocalist @Izabela Kaszuba
+24 C Captivating Performer @Anndr Kusuriuri
+25 U Censure @Jason Felix
+26 C Deep-Sea Dreamhunter @Natalia
+27 U Diminuendo @Natoyan Pyo
+28 C Dreamborn Vision @Oscar "Elbardo"
+29 U Dreamsilk Infiltrator @JeeHyung Lee
+30 C Ethereal Chord @Jose Zetaw
+31 C Fade into Nothingness @Aurore Folny
+32 U Fruitful Rest @Ivan Fortunov
+33 C Gliding Mantas @Artem Chebokha
+34 C Hat Trick @Luisa Preißler
+35 U Keeper of Secret Texts @Lucas Durham
+36 C Kirsus Hypnotist @Angelos Agiostratiti
+37 C Mindscraper @Andrea Butera
+38 C Refute I @Jake Probelski
+39 U Serenade of the Mists @Christine Mitzuk
+40 C The Show Must Go On @Eneada on deviantart
+41 R Silent Riddler @Alexandra Khitrova
+42 U Skyseeker @Artem Chebokha
+43 C Sonata of Somnolence @Thor Odenson
+44 R Symphonic Harmony @Llyncis
+45 C Ashiok's Phantasm @Ian Llanas
+46 U Back Alley Crook @TSRodriguez
+47 C Beneath the Mask @Nox
+48 C Bequeathment @Laura Sava
+49 U Blood Artist @Red Pencil Art
+50 R Blood Pact I @Grosnez on deviantart
+51 U Brumewing @Anna Steinbauer
+52 U Chant of the Damned @Marc Simonetti
+53 R Chorus of the Unliving @Peter Polach
+54 U Danse Macabre I @Elartwyne Estole
+55 C Deathcaller Oracle @Johan Bass
+56 C Deepwood Ritual @Biagio D'alessandro
+57 C Dreadful Demise @Horace Hsu
+58 C Dream Drinker @Josu Hernaiz
+59 C Duskwood Extortionist @Leohao
+60 C Hymn of the Lost @m1923 on deviantart
+61 U Kenoram Ritualist @Sina Faroughi
+62 C Kirsus Maniac @Michele Frigo
+63 C Minimalism @Kent Macdonald
+64 C Nightmarish Chord @Irina Kuzmina
+65 C Satyr Brawler @Cribs on deviantart
+66 U Ultimate Price @Guenivere Decena
+67 C Ardent Choreography @Jian Guo
+68 C Avenging Mauler @Sina Pakzad Kasra
+69 C Blazing Sonnet @Romana Kendelic
+70 U Chaotic Clarity @Eugene Zatolokin
+71 C Deafening Ballad @Anndr
+72 C Fervent Balladeer @Javier Charro
+73 U Fiery Bolero @Christine Mitzuk
+74 C Flamedance Prodigy @Ilona Tsymbal
+75 U Goblin Chef @Gabriel Cassata
+76 C Goblin Ukulelist @Igor Grechany
+77 C High Road Bandit @Grzegorz Rutkowski
+78 C Inner Flame @saramondo on deviantart
+79 C Kirsus Mongrel @Veli Nyström
+80 R Master Flamedancer @Guan Wei
+81 C Moltenheart Elemental @Thiago Almeida
+82 U Parch the Mind @Adoradite
+83 U Passionate Anthem @Zahid Raza Khan
+84 C Piercing Shout @Young-june Choi
+85 U Ragesmith @Stephen Stark
+86 M Roselyn Valvidia @Tomasz Chistowski
+87 C Sparkling Chord @Ana Fagarazzi
+88 R Starsong Dragon @Mandy Gurtatowski
+89 U Torch Juggler @Nadine Schäkel
+90 U Arachnoid Ambush @Joel Hustak
+91 C Aria of the Spider @Cyril Rolando
+92 R Ashanid the Dreamweaver @Wiebke Scholz
+93 U Awakening Melody @Maria Nikolopoulou
+94 U Chromesthesia @Marianne Morris
+95 C Contemplative Ancient @Thiago Almeida
+96 C Dreamborn Wurm @noah-kh on deviantart
+97 U Duskwood Neophyte @Katherine Dinger
+98 C Flourishing Chord @Kristen J. Lloyd
+99 U Kenoram Mythmaker @Andy Timm
+100 C Kenoram Stalker @Julia Metzger
+101 C Lone Poet @Andy Fairhurst
+102 C Parade Mastodon @Ignacio Bazán Lazcano
+103 R Primal Drummer @Art from Heroes of Camelot
+104 C Primeval Serenity @Artem Chebokha
+105 U Prismavore @Soreiya on deviantart
+106 C Satyr Wayfinder @Cristian Huerta
+107 C Spawn of Ashanid @Scott Purdy
+108 C Surreal Grandeur @Aurore Folny
+109 C Tale of the Lone Hunter @WolfRoad on deviantart
+110 U Taunting Satyr @Chris Kuhlmann
+111 C Traveling Minstrel @Julia “Gellihana” Alex
+112 M Angelic Mentor @Benjamin Ee
+113 M Ashdancer @Cathrine Langwagen
+114 M Ashiok, Harbinger of Fear @Justin Krasuckas
+115 U Aven Blade-Dancer @Jessada Nuy
+116 C Aven Conductor @Concept Art House
+117 C Blazeheart Idealon @Marthe & Ward
+118 U Book Worm @David Rivera
+119 R Chaosborn Muse @Liiga Smilshkalne
+120 U Chimerical Visitant @Katinka Thorondor
+121 R Chromaborn Muse @sakimichan
+122 C Chromawing Idealon @Artem Chebokha
+123 M Creativity @Martin de Diego Sádaba
+124 U Delsanian Aristocrat @Jackson Tjota
+125 U Dreams from Beyond @Emanuella Kozas
+126 R Duskborn Muse @Selene Regener
+127 R Echoborn Muse @John Stone
+128 R Effervescent Idealon @Thomas Dumey
+129 R Eidolic Waltz @Moby Games
+130 U Entry Fee @Sean Sevestre
+131 M Eraser of Thoughts @Travis Purvis
+132 M Eregon's Masterpiece @Viktor Fetsch
+133 R Exquisite Idealon @Lexxcellent on deviantart
+134 R Facestealer @Sam Carr
+135 U Fantasia Wyrm @Juan Arrabal Hernández
+136 U Fearless Feline @Caroline Lahaise
+137 M Gloom Tender @Matthew Starbuck
+138 R Graceborn Muse @Genesis Raz von Edler
+139 R Grasp of Nature @Manink on deviantart
+140 U Harmonious Prosperity @Sabin Boykinov
+141 U Hellish Idealon @Sandara Tang
+142 R Highborn Muse @Caroline Vos
+143 R Infernal Cacophony @Sandara Tang
+144 U Intrepid Poet @german1706 on deviantart
+145 U Journey Inward @Cyril Rolando
+146 U Keeper of the Cycle @Zach Wong
+147 C Kenoram Scavenger @Tianhua Xu
+148 R Lifelike Canvas @Enrique Corominas
+149 M Lost in Eternity @Alex Rommel
+150 R Lyrehorn Runehart @Cyril Rolando
+151 R Lyss, Duskwood Seer @Quargon on Deviantart
+152 C Mad Jester @Gonzalo Ordóñez Arias
+153 M Marionette Show @Bram Willemot
+154 R Maskborn Muse @Yobtaf on deviantart
+155 U Masquerade Infiltrator @Thomas Wievegg
+156 R Masterly Maneuver @Shen Fei
+157 R Mental Transgression @Nick Lasovich
+158 C Mistwalker Idealon @sakimichan
+159 R Moment of Quietude @Juan Carlos Barquet
+160 C Nefarious Noble @IHOR PASTERNAK
+161 M Never Forgotten @Esmira
+162 U Peek-a-Burn @Marina Ortega
+163 M Pensive Songwriter @TSRodriguez
+164 U Persona Elemental @Jon Neimeister
+165 U Persona Shift @Enamorte Vitaverse
+166 U Pretentious Critic @Jason Chan
+167 U Prowling Idealon @Sandara Tang
+168 C Psychic Laceration @Aurelien Rantet
+169 U Pyrebloom Ritual @Vladimir Kush
+170 U Reconceptualize @Sylar113
+171 U Resentful Giant @Pete Mohrbacher
+172 R Sanguine Connoisseur @Mario Vazquez
+173 U Secluded Lumidar @Peter Prime
+174 U Seed of Despair @Tomasz Alen Kopera
+175 M The Senate of Censures @Derek Fiechter
+176 U Shepherd of Souls @Nick Egberts
+177 R Skiv, Madcap Trickster @Kroy111 on deviantart
+178 R Skyguard Challenger @Rodrigo Ramos
+179 C Soaring Pursuits @Eric Geusz
+180 U Soul Fracture @Bree Rothman
+181 U Sound Blast @Claudio Bergamin
+182 R Steelborn Muse @Jian Guo
+183 R Tales Retold @Dmitry Dalnev
+184 R Thought Storm @Alix Branwyn
+185 C Thundersong Trumpeter I @Vladislav Svetlov
+186 R Torrent of Emotions @Gaétan Weltzer
+187 R Tranceborn Muse @Kraiser Mony
+188 M Veila Lokan @thegirlcansmile on deviantart
+189 R Verseborn Muse @Guo Gian
+190 R Vibrant Hydra @Pechschwinge
+191 U Words of Denial @Toru-meow on deviantart
+192 R Worldgorger Idealon @Nate Hallinan
+193 U Zealous Duelist @Phu Thieu
+194 U Austere Familiar @Ros Morales
+195 C Bladewhirl @C.W. Sun
+196 C Boon of the Twin Roses @Ariane Soares
+197 U Carnival Sentinel @Filip Acovic
+198 R Creative Surge @Wenqing Yan
+199 R Dancing Master @Jia Lu
+200 U Dreamlike Journey @Mel Kishida
+201 R Duskwood Shaman @David Metzger
+202 U Fabled Manifestation @Alexandra GaudiBuendia Khitrova
+203 C Fortune Telling @Yngvar Asplund
+204 U Ghastly Mural @Liiga Smilshkalne
+205 U Grim Revel @Chiparoo on deviantart
+206 C Hand of Skiv @Patibut Preeyawongsakul
+207 R Impromptu Performance @Artem Chebokha
+208 R Luck of the Draw @Nakai Wen
+209 U Mental Trauma @F. Bridge
+210 C Opera Ghost @Kol and Karissa
+211 C Phantasmal Triad @Tugba Sevinc
+212 C Poisonous Advantage @Lisa Cunha
+213 U Radiant Skinmarks @enchantedgal
+214 R Renegade Fortuneteller @Jason Engle
+215 R Restless Librarian @Julie Dillon
+216 U Ribbon Whirler @Lisa Rye
+217 C Search for Inspiration @Gjaldir
+218 R Skiv's Regards @Valerie Petkov
+219 C Stoic Bihorn @Sam Nielson
+220 R Storytime @Urs Hagen
+221 C Unfinished Creation @Katy Grierson
+222 U Voice of Lost Songs @WikiMia
+223 R Wistful Sonnet @Gatling on deviantart
+224 U Chromatic Brush @James Nesbit
+225 U Elegant Blade @Ramon "Monztre" Puasa Jr.
+226 C Ensorcelled Instrument @Pietzooer
+227 U Ghostlight @Helena Nikulina
+228 C Hulking Creation @Jesse Keisala
+229 C Jest-In-The-Box @Damian Schouweiler
+230 R Painter's Servant @Timojím
+231 U Roaming Museum @Alexander Nanitchkov
+232 C Scapeforger Bauble @Houston Sharp
+233 C Springleaf Drum @Christine Mitzuk
+234 C Strobe Light @Rui Ferreira
+235 R Tome of Infinity @Ekaterina Orange
+236 U Boundless Halls @Chris Ostrowski
+237 C City of Wonders @Peter Popken
+238 C Deserted Fairgrounds @Concept-Art-House
+239 C Enlightened Valley @Jereme Peabody
+240 C Ethereal Gardens @Jereme Peabody
+241 C Glamor District @Phong Nhat Ban
+242 R Heart of Inspiration @elleneth on deviantart
+243 C Lush Vale @James Lee
+244 C Mistfire Ridge @Daniel Conway
+245 M Mount Chromaziel @Artem Chebokha
+246 C Nightmarish Morass @Angeloracle on deviantart
+247 C Sunlit Alley @Kentaro Kanamoto
+248 C Twisted Woodlands @Minna Sundberg
+249 U Vivid Paradise @Anton Kagounkin Magdalina
+250 L Plains @Dominique V.
+251 L Island @Houston Sharp
+252 L Swamp @Stefan Hürlemann
+253 L Mountain @Lino Drieghe
+254 L Forest @elbardo on deviantart
 
 [Lands]
 6 Boundless Halls|AENR
@@ -296,12 +296,12 @@ Base=fromSheet("AENR Lands")
 3 Vivid Paradise|AENR
 
 [tokens]
-1 u_2_2_illusion_flying
-2 b_3_3_nightmare
-3 bg_1_1_satyr_bard
-4 c_a_gecree_sac
-5 r_2_1_elemental_haste
+1 u_2_2_illusion_flying @Unknown
+2 b_3_3_nightmare @Unknown
+3 bg_1_1_satyr_bard @Unknown
+4 c_a_gecree_sac @Unknown
+5 r_2_1_elemental_haste @Unknown
 
 [other]
-6 emblem_Roselyn_Valvidia
+6 emblem_Roselyn_Valvidia @Custom Magic
 

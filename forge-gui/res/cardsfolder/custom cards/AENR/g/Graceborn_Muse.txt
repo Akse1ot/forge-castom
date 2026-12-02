@@ -1,5 +1,5 @@
 Name:Graceborn Muse
-ManaCost:3 W B
+ManaCost:3 W U
 Types:Creature Spirit
 PT:3/3
 T:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ At the beginning of each upkeep, you may exile another target nonland permanent. If you do, return that card to the battlefield under its owner’s control at the beginning of the next end step.

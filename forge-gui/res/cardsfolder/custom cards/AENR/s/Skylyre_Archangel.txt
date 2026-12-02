@@ -1,6 +1,6 @@
 Name:Skylyre Archangel
 ManaCost:4 W W
-Types:Creature Human Scout
+Types:Creature Angel Bard
 PT:4/5
 K:Flying
 K:Vigilance

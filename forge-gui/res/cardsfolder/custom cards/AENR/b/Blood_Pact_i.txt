@@ -1,4 +1,4 @@
-Name:Blood Pact AENR
+Name:Blood Pact I
 ManaCost:3 B B
 Types:Sorcery
 A:SP$ Effect | Abilities$ ABPump | SpellDescription$ Until end of turn, any time you could cast an instant, you may pay 1 life. If you do, target creature gets -1/-1 until end of turn.

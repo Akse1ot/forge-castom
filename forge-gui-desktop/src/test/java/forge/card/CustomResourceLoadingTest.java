@@ -7,11 +7,15 @@ import forge.game.card.CardFactory;
 import forge.game.player.Player;
 import forge.item.PaperCard;
 import forge.item.PaperToken;
+import forge.model.FModel;
+import forge.util.ImageUtil;
 import org.testng.annotations.Test;
 
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.IdentityHashMap;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 import static org.testng.Assert.*;
@@ -61,6 +65,77 @@ public class CustomResourceLoadingTest extends AITest {
         assertTrue(cards > 0, "custom cards must actually be loaded");
         assertTrue(tokens > 0, "custom tokens must actually be loaded");
         System.out.printf("CUSTOM RESOURCE OBJECTS cards=%d tokens=%d%n", cards, tokens);
+    }
+
+    @Test
+    public void aenyrExactPrintingsKeepTheirTypesCreditsAndImageKeys() {
+        var db = StaticData.instance();
+        var edition = db.getEditions().get("AENR");
+        assertEquals(edition.getType(), CardEdition.Type.CUSTOM_SET);
+        assertEquals(edition.getCards().size(), 254);
+        Map<CardRarity, Integer> rarities = new EnumMap<>(CardRarity.class);
+        Player player = initAndCreateGame().getPlayers().get(1);
+        for (var entry : edition.getCards()) {
+            PaperCard card = db.getCommonCards().getCard(entry.name(), "AENR", entry.collectorNumber());
+            assertNotNull(card, entry.name());
+            assertEquals(card.getEdition(), "AENR", entry.name());
+            assertEquals(card.getCollectorNumber(), entry.collectorNumber(), entry.name());
+            assertEquals(card.getRarity(), entry.rarity(), entry.name());
+            assertFalse(card.getArtist().isBlank(), entry.name());
+            assertEquals(card.getArtist(), entry.artistName(), entry.name());
+            assertEquals(ImageUtil.getPaperCardFromImageKey(card.getImageKey(false)), card, entry.name());
+            assertEquals(CardFactory.getCard(card, player, player.getGame()).getName(), entry.name());
+            assertFalse(FModel.getFormats().getVintage().getFilterPrinted().test(card), entry.name());
+            rarities.merge(card.getRarity(), 1, Integer::sum);
+        }
+        assertEquals(rarities, Map.of(CardRarity.Common, 101, CardRarity.Uncommon, 80,
+                CardRarity.Rare, 53, CardRarity.MythicRare, 15, CardRarity.BasicLand, 5));
+
+        assertEquals(edition.getTokens().size(), 5);
+        for (var entry : edition.getTokens().values()) {
+            PaperToken token = db.getAllTokens().getToken(entry.name(), "AENR");
+            assertNotNull(token, entry.name());
+            assertEquals(token.getImageKey(0), "t:" + entry.name() + "|AENR|" + entry.collectorNumber() + "|1");
+            assertEquals(token.getArtist(), "Unknown", entry.name());
+            assertEquals(CardFactory.getCard(token, player, player.getGame()).getName(), token.getName());
+        }
+        assertEquals(db.getOtherImageKey("emblem_Roselyn_Valvidia", "AENR"), "t:emblem_Roselyn_Valvidia|AENR|6");
+        PaperCard trumpeter = db.getCommonCards().getCard("Thundersong Trumpeter I", "AENR");
+        assertTrue(trumpeter.getRules().getType().hasSubtype("Bard"));
+        assertFalse(db.getCommonCards().getCard("Thundersong Trumpeter").getRules().getType().hasSubtype("Bard"));
+        for (String legacyName : Set.of("Refute AENR", "Blood Pact AENR", "Danse Macabre AENR")) {
+            assertNull(db.getCommonCards().getCard(legacyName));
+        }
+    }
+
+    @Test
+    public void aenyrRestoresAuthorTypesCostsAndKeywords() {
+        var db = StaticData.instance().getCommonCards();
+        for (var entry : Map.of("Kirsus Mongrel", "Demon Dog", "Hellish Idealon", "Elemental Dog",
+                "Austere Familiar", "Dog", "Skylyre Archangel", "Angel Bard",
+                "Intrepid Poet", "Human Bard Soldier", "Secluded Lumidar", "Beast",
+                "Ghastly Mural", "Spirit Wall").entrySet()) {
+            var type = db.getCard(entry.getKey(), "AENR").getRules().getType();
+            assertEquals(Set.copyOf(type.getSubtypes()), Set.of(entry.getValue().split(" ")), entry.getKey());
+        }
+        assertTrue(db.getCard("Ashanid the Dreamweaver", "AENR").getRules().getType().isLegendary());
+        assertTrue(db.getCard("Mount Chromaziel", "AENR").getRules().getType().isLegendary());
+
+        var graceborn = db.getCard("Graceborn Muse", "AENR").getRules();
+        assertEquals(graceborn.getManaCost().getCMC(), 5);
+        assertEquals(graceborn.getColorIdentity().getColor(), (byte) (MagicColor.WHITE | MagicColor.BLUE));
+        var reconceptualize = db.getCard("Reconceptualize", "AENR").getRules();
+        assertEquals(reconceptualize.getManaCost().getCMC(), 7);
+        assertEquals(reconceptualize.getColorIdentity().getColor(), (byte) (MagicColor.GREEN | MagicColor.BLUE));
+
+        var brumewing = db.getCard("Brumewing", "AENR").getRules();
+        assertTrue(brumewing.hasKeyword("Flying"));
+        assertTrue(brumewing.getOracleText().startsWith("Flying"));
+        var aristocrat = db.getCard("Delsanian Aristocrat", "AENR").getRules();
+        assertTrue(aristocrat.hasKeyword("Lifelink"));
+        assertTrue(aristocrat.getOracleText().startsWith("Lifelink"));
+        assertFalse(db.getCard("Resentful Giant", "AENR").getRules().hasKeyword("Deathtouch"));
+        assertFalse(db.getCard("Torrent of Emotions", "AENR").getRules().hasKeyword("Jump-start"));
     }
 
     @Test

@@ -1,6 +1,6 @@
 Name:Ghastly Mural
 ManaCost:4 WB WB
-Types:Creature Skeleton Wall
+Types:Creature Spirit Wall
 PT:0/3
 K:Defender
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When CARDNAME enters, create three 1/1 white Spirit creature tokens with flying.

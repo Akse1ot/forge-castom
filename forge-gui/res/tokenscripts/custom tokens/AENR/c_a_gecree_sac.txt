@@ -1,6 +1,6 @@
-Name:Decree Token
+Name:Decree
 ManaCost:no cost
-Types:Artifact Decree
+Types:Artifact
 K:ETBReplacement:Other:DBNameCard
 SVar:DBNameCard:DB$ NameCard | Defined$ You | SpellDescription$ As CARDNAME enters, choose a card name.
 A:AB$ Counter | Cost$ Sac<1/CARDNAME/this token> | TargetType$ Spell | TgtPrompt$ Select target spell with the chosen name | ValidTgts$ Card.NamedCard | SpellDescription$ Counter target spell with the chosen name.

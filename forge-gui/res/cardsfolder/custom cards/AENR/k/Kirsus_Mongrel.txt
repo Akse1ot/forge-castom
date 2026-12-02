@@ -1,6 +1,6 @@
 Name:Kirsus Mongrel
 ManaCost:4 R
-Types:Creature Demon Hound 
+Types:Creature Demon Dog
 PT:4/1
 K:First Strike
 K:Haste

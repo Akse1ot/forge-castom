@@ -34,6 +34,45 @@ public class AenrScriptRegressionTest extends AITest {
         return new Object[][] {{false, false}, {false, true}, {true, false}, {true, true}};
     }
 
+    @Test
+    public void decreeEntersWithAnExplicitNameAndCountersTheChosenSpell() {
+        Game game = initAndCreateGame();
+        Player player = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        addCards("Island", 3, player);
+        addCard("Plains", player);
+        addCard("Mountain", opponent);
+        var chooser = new PlayerControllerAi(game, player, player.getLobbyPlayer()) {
+            @Override
+            public String chooseCardName(SpellAbility spell, java.util.function.Predicate<forge.card.ICardFace> face,
+                    String valid, String message) {
+                return "Lightning Bolt";
+            }
+        };
+        player.runWithController(() -> {
+            assertTrue(cast(player, spell(player, "The Senate of Censures")));
+            resolvePending(game);
+        }, chooser);
+
+        Card decree = player.getCardsIn(ZoneType.Battlefield).stream()
+                .filter(card -> "Decree".equals(card.getName())).findFirst().orElseThrow();
+        assertTrue(decree.isToken());
+        assertTrue(decree.getType().isArtifact());
+        assertTrue(decree.getType().getSubtypes().isEmpty());
+        assertEquals(decree.getNamedCards(), List.of("Lightning Bolt"));
+        SpellAbility bolt = spell(opponent, "Lightning Bolt");
+        bolt.getTargets().add(player);
+        assertTrue(cast(opponent, bolt));
+        SpellAbility counter = decree.getSpellAbilities().stream().filter(sa -> sa.getApi() == ApiType.Counter)
+                .findFirst().orElseThrow();
+        counter.setActivatingPlayer(player);
+        counter.getTargets().add(game.getStack().peekAbility());
+        assertTrue(cast(player, counter));
+        resolvePending(game);
+        assertEquals(player.getLife(), 20);
+        assertFalse(decree.isInZone(ZoneType.Battlefield));
+    }
+
     @Test(dataProvider = "displacedFlickerTargets")
     public void evanescingChordDoesNotReturnAnObjectThatLeftExile(boolean resonance, boolean reexile) {
         Game game = initAndCreateGame();
@@ -268,7 +307,7 @@ public class AenrScriptRegressionTest extends AITest {
             addCards("Mountain", colors, opponent);
         }
         addCards("Island", 2, player);
-        SpellAbility refute = spell(player, "Refute AENR");
+        SpellAbility refute = spell(player, "Refute I");
         refute.getTargets().add(game.getStack().peekAbility());
         var called = new AtomicInteger();
         var recorder = new PlayerControllerAi(game, opponent, opponent.getLobbyPlayer()) {

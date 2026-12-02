@@ -1,6 +1,6 @@
 Name:Austere Familiar
 ManaCost:1 WU
-Types:Creature Hound
+Types:Creature Dog
 PT:2/1
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEffect | TriggerDescription$ When CARDNAME enters, noncreature spells target opponent casts cost {2} more to cast until your next turn. 
 SVar:TrigEffect:DB$ Effect | RememberObjects$ Targeted | ValidTgts$ Opponent | Duration$ UntilYourNextTurn | StaticAbilities$ RaiseCost

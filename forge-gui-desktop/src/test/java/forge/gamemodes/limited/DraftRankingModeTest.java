@@ -7,6 +7,8 @@ import forge.card.CardRarity;
 import forge.card.CardRules;
 import forge.gui.GuiBase;
 import forge.item.PaperCard;
+import forge.item.SealedTemplate;
+import forge.item.generation.BoosterGenerator;
 import forge.model.CardBlock;
 import forge.model.FModel;
 import forge.util.FSerializableFunction;
@@ -76,6 +78,48 @@ public class DraftRankingModeTest extends AITest {
     }
 
     @Test
+    public void aenyrRanksExactlyItsNonbasicDraftPoolAndBuildsDraftAndSealedProducts() {
+        withDraftChoices(() -> {
+            var cards = FModel.getMagicDb().getCommonCards();
+            var edition = FModel.getMagicDb().getEditions().get("AENR");
+            int ranked = 0;
+            for (var entry : edition.getCards()) {
+                Double rating = DraftRankCache.getRanking(entry.name(), "AENR");
+                if (entry.rarity() == CardRarity.BasicLand) {
+                    assertNull(rating, entry.name());
+                } else {
+                    assertNotNull(rating, entry.name());
+                    ranked++;
+                }
+            }
+            assertEquals(ranked, 249);
+
+            var draft = start(LimitedPoolType.CustomExpansion);
+            assertAenyrBooster(draft.product.get(0).get());
+            var sealed = new SealedCardPoolGenerator(LimitedPoolType.CustomExpansion);
+            var pool = sealed.getCardPool(true).toFlatList();
+            assertEquals(sealed.getLandSetCode(), "AENR");
+            assertEquals(pool.size(), 90);
+            assertTrue(pool.stream().allMatch(card -> "AENR".equals(card.getEdition())));
+            for (var slot : SealedTemplate.genericDraftBooster.getSlots()) {
+                var sheet = BoosterGenerator.makeSheet(slot.getLeft(), cards.getAllCards());
+                assertTrue(sheet.toFlatList().stream().anyMatch(card -> "AENR".equals(card.getEdition())),
+                        slot.getLeft());
+            }
+        });
+    }
+
+    private static void assertAenyrBooster(List<PaperCard> pack) {
+        assertEquals(pack.size(), 15);
+        assertTrue(pack.stream().allMatch(card -> "AENR".equals(card.getEdition())));
+        assertTrue(pack.subList(0, 10).stream().allMatch(card -> card.getRarity() == CardRarity.Common));
+        assertTrue(pack.subList(10, 13).stream().allMatch(card -> card.getRarity() == CardRarity.Uncommon));
+        assertTrue(List.of(CardRarity.Rare, CardRarity.MythicRare).contains(pack.get(13).getRarity()));
+        assertTrue(pack.get(14).getRules().getType().isLand());
+        assertFalse(pack.get(14).getRules().getType().isBasicLand());
+    }
+
+    @Test
     public void unrankedPrintingsKeepTheirExistingScoreInExpansionAndCube() {
         withDraftChoices(() -> {
             CardRules rules = CardRules.fromScript(List.of("Name:Unranked Draft Fixture", "ManaCost:1 G",
@@ -129,6 +173,7 @@ public class DraftRankingModeTest extends AITest {
                         && edition.getCode().equals(selectEdition)
                         || value instanceof CustomLimited cube && cube.getName().equals("Regular Cube")
                         || value instanceof ThemedChaosDraft theme && theme.getTag().equals("DEFAULT")
+                        || value instanceof Integer n && n == 6
                         || value instanceof CardBlock block && block.getSets().size() == 1
                                 && block.getSets().get(0).getCode().equals("M11"))
                         .findFirst().map(List::of)

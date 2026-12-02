@@ -1,6 +1,6 @@
 Name:Ashanid the Dreamweaver
 ManaCost:4 G G
-Types:Creature Spider
+Types:Legendary Creature Spider
 PT:3/5
 K:Reach
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ At the beginning of your upkeep, create a 1/2 green Spider creature token with reach for each color among cards in your graveyard.
