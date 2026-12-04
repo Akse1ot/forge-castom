@@ -1,251 +1,251 @@
 //Rank|Name|Rarity|Set
 //Provisional Limited estimates; ordinal, not empirical win rates.
-#1|Eidolic Waltz|R|AENR
-#2|Eregon's Masterpiece|M|AENR
-#3|Alone in the World|R|AENR
-#4|Vibrant Hydra|R|AENR
-#5|Infernal Cacophony|R|AENR
-#6|Grasp of Nature|R|AENR
-#7|Ashiok, Harbinger of Fear|M|AENR
-#8|Marionette Show|M|AENR
-#9|Blood Pact I|R|AENR
-#10|Reconceptualize|U|AENR
-#11|Fiery Bolero|U|AENR
-#12|Master Flamedancer|R|AENR
-#13|Silent Riddler|R|AENR
-#14|Skyguard Challenger|R|AENR
-#15|Skiv, Madcap Trickster|R|AENR
-#16|Masquerade Infiltrator|U|AENR
-#17|Skylyre Archangel|R|AENR
-#18|Graceborn Muse|R|AENR
-#19|Tranceborn Muse|R|AENR
-#20|Dancing Master|R|AENR
-#21|Pyrebloom Ritual|U|AENR
-#22|Exquisite Idealon|R|AENR
-#23|Angelic Mentor|M|AENR
-#24|Ashanid the Dreamweaver|R|AENR
-#25|Minimalism|C|AENR
-#26|Effervescent Idealon|R|AENR
-#27|Lifelike Canvas|R|AENR
-#28|Tale of the Lone Hunter|C|AENR
-#29|Eraser of Thoughts|M|AENR
-#30|Danse Macabre I|U|AENR
-#31|Facestealer|R|AENR
-#32|Duskwood Shaman|R|AENR
-#33|Steelborn Muse|R|AENR
-#34|Tales Retold|R|AENR
-#35|Chromawing Idealon|C|AENR
-#36|Thundersong Trumpeter I|C|AENR
-#37|Worldgorger Idealon|R|AENR
-#38|Wistful Sonnet|R|AENR
-#39|Peaceful Thoughts|U|AENR
-#40|Heart of Inspiration|R|AENR
-#41|Maskborn Muse|R|AENR
-#42|Lyss, Duskwood Seer|R|AENR
-#43|Vengeful Apparitions|C|AENR
-#44|Aven Blade-Dancer|U|AENR
-#45|Echoborn Muse|R|AENR
-#46|Seed of Despair|U|AENR
+#1|Ashiok, Harbinger of Fear|M|AENR
+#2|Eidolic Waltz|R|AENR
+#3|Vibrant Hydra|R|AENR
+#4|Alone in the World|R|AENR
+#5|Eregon's Masterpiece|M|AENR
+#6|Marionette Show|M|AENR
+#7|Blood Pact I|R|AENR
+#8|Veila Lokan|M|AENR
+#9|Infernal Cacophony|R|AENR
+#10|Skylyre Archangel|R|AENR
+#11|Silent Riddler|R|AENR
+#12|Grasp of Nature|R|AENR
+#13|Skyguard Challenger|R|AENR
+#14|Graceborn Muse|R|AENR
+#15|Tales Retold|R|AENR
+#16|Fiery Bolero|U|AENR
+#17|Skiv, Madcap Trickster|R|AENR
+#18|Roselyn Valvidia|M|AENR
+#19|Maskborn Muse|R|AENR
+#20|Pyrebloom Ritual|U|AENR
+#21|Lifelike Canvas|R|AENR
+#22|Lyrehorn Runehart|R|AENR
+#23|Master Flamedancer|R|AENR
+#24|Steelborn Muse|R|AENR
+#25|Danse Macabre I|U|AENR
+#26|Ashanid the Dreamweaver|R|AENR
+#27|Wistful Sonnet|R|AENR
+#28|Facestealer|R|AENR
+#29|Worldgorger Idealon|R|AENR
+#30|Thundersong Trumpeter I|C|AENR
+#31|Exquisite Idealon|R|AENR
+#32|Sound Blast|U|AENR
+#33|Tale of the Lone Hunter|C|AENR
+#34|Dancing Master|R|AENR
+#35|Angelic Mentor|M|AENR
+#36|Aven Blade-Dancer|U|AENR
+#37|Masquerade Infiltrator|U|AENR
+#38|Minimalism|C|AENR
+#39|Piercing Shout|C|AENR
+#40|Lyss, Duskwood Seer|R|AENR
+#41|Back Alley Crook|U|AENR
+#42|Vengeful Apparitions|C|AENR
+#43|Seed of Despair|U|AENR
+#44|Chromawing Idealon|C|AENR
+#45|Voice of Lost Songs|U|AENR
+#46|Highborn Muse|R|AENR
 #47|Chromatic Brush|U|AENR
-#48|Resentful Giant|U|AENR
-#49|Sound Blast|U|AENR
-#50|Nefarious Noble|C|AENR
-#51|Renegade Fortuneteller|R|AENR
-#52|Primal Drummer|R|AENR
-#53|Torch Juggler|U|AENR
-#54|Aven Acrobat|C|AENR
-#55|Mental Transgression|R|AENR
-#56|Back Alley Crook|U|AENR
-#57|Piercing Shout|C|AENR
-#58|Roselyn Valvidia|M|AENR
-#59|Starsong Dragon|R|AENR
-#60|Gliding Mantas|C|AENR
-#61|Soul Fracture|U|AENR
-#62|Fantasia Wyrm|U|AENR
-#63|Ghostlight|U|AENR
-#64|Ensorcelled Instrument|C|AENR
-#65|Torrent of Emotions|R|AENR
-#66|Lyrehorn Runehart|R|AENR
-#67|Chaotic Clarity|U|AENR
-#68|Dreadful Demise|C|AENR
-#69|Duskwood Neophyte|U|AENR
-#70|Skyseeker|U|AENR
-#71|Prowling Idealon|U|AENR
-#72|Ultimate Price|U|AENR
-#73|Sunblessed Dancer|U|AENR
-#74|Persona Elemental|U|AENR
-#75|Chimerical Visitant|U|AENR
-#76|Dreamborn Vision|C|AENR
-#77|Roaming Museum|U|AENR
-#78|Creativity|M|AENR
-#79|Journey Inward|U|AENR
-#80|Masterly Maneuver|R|AENR
-#81|Prismatic Harmony|U|AENR
-#82|Verseborn Muse|R|AENR
-#83|Thought Storm|R|AENR
-#84|Secluded Lumidar|U|AENR
-#85|Zealous Duelist|U|AENR
-#86|Chorus of the Unliving|R|AENR
-#87|Veila Lokan|M|AENR
-#88|Psychic Laceration|C|AENR
-#89|Young Dreamer|C|AENR
-#90|Aven Conductor|C|AENR
-#91|Delsanian Aristocrat|U|AENR
-#92|Ardent Choreography|C|AENR
-#93|Serenade of the Mists|U|AENR
-#94|Creative Surge|R|AENR
-#95|Harmonious Prosperity|U|AENR
-#96|Scapeforger Bauble|C|AENR
-#97|Never Forgotten|M|AENR
-#98|Springleaf Drum|C|AENR
-#99|Sanguine Connoisseur|R|AENR
-#100|The Senate of Censures|M|AENR
-#101|Arachnoid Ambush|U|AENR
-#102|Awakening Melody|U|AENR
-#103|Gloom Tender|M|AENR
-#104|Ghastly Mural|U|AENR
-#105|Taunting Satyr|U|AENR
-#106|Deepwood Ritual|C|AENR
-#107|Aven Vocalist|C|AENR
-#108|Hellish Idealon|U|AENR
-#109|Pensive Songwriter|M|AENR
-#110|Ashdancer|M|AENR
-#111|Hat Trick|C|AENR
-#112|Mystical Minstrel|U|AENR
-#113|Shepherd of Souls|U|AENR
-#114|Elegant Blade|U|AENR
-#115|Duskborn Muse|R|AENR
-#116|Satyr Wayfinder|C|AENR
-#117|Mistwalker Idealon|C|AENR
-#118|Moment of Quietude|R|AENR
-#119|Beneath the Mask|C|AENR
-#120|Search for Inspiration|C|AENR
-#121|Highborn Muse|R|AENR
-#122|Ragesmith|U|AENR
-#123|Flamedance Prodigy|C|AENR
-#124|Fade into Nothingness|C|AENR
-#125|Voice of Lost Songs|U|AENR
-#126|Lone Poet|C|AENR
-#127|Dreams from Beyond|U|AENR
-#128|Nightmarish Chord|C|AENR
-#129|Poisonous Advantage|C|AENR
-#130|Satyr Brawler|C|AENR
-#131|Words of Denial|U|AENR
-#132|Chaosborn Muse|R|AENR
-#133|Kenoram Scavenger|C|AENR
-#134|Blazeheart Idealon|C|AENR
-#135|Vivid Paradise|U|AENR
-#136|Pretentious Critic|U|AENR
-#137|Blazing Sonnet|C|AENR
-#138|Ashiok's Phantasm|C|AENR
-#139|Bladewhirl|C|AENR
-#140|City of Wonders|C|AENR
-#141|Deserted Fairgrounds|C|AENR
-#142|Enlightened Valley|C|AENR
-#143|Ethereal Gardens|C|AENR
-#144|Flourishing Chord|C|AENR
-#145|Glamor District|C|AENR
-#146|Lush Vale|C|AENR
-#147|Mistfire Ridge|C|AENR
-#148|Nightmarish Morass|C|AENR
-#149|Sunlit Alley|C|AENR
-#150|Twisted Woodlands|C|AENR
-#151|Intrepid Poet|U|AENR
-#152|Censure|U|AENR
-#153|Chant of the Damned|U|AENR
-#154|Boundless Halls|U|AENR
-#155|Ethereal Chord|C|AENR
-#156|Goblin Chef|U|AENR
-#157|Chromaborn Muse|R|AENR
-#158|Bequeathment|C|AENR
-#159|Keeper of the Cycle|U|AENR
-#160|Painter's Servant|R|AENR
-#161|Blood Artist|U|AENR
-#162|Book Worm|U|AENR
-#163|Dreamlike Journey|U|AENR
-#164|Lost in Eternity|M|AENR
-#165|Fearless Feline|U|AENR
-#166|Kenoram Stalker|C|AENR
-#167|Sparkling Chord|C|AENR
-#168|Entry Fee|U|AENR
-#169|Contemplative Ancient|C|AENR
-#170|Radiant Skinmarks|U|AENR
-#171|Inner Flame|C|AENR
-#172|Master Stoneshaper|U|AENR
-#173|Chromesthesia|U|AENR
-#174|Grim Revel|U|AENR
-#175|Tome of Infinity|R|AENR
-#176|Fabled Manifestation|U|AENR
-#177|Aria of the Spider|C|AENR
-#178|Boon of the Twin Roses|C|AENR
-#179|Traveling Minstrel|C|AENR
-#180|The Show Must Go On|C|AENR
-#181|Dreamsilk Infiltrator|U|AENR
-#182|Peek-a-Burn|U|AENR
-#183|Delsanian Sellsword|C|AENR
-#184|High Road Bandit|C|AENR
+#48|Tranceborn Muse|R|AENR
+#49|Gloom Tender|M|AENR
+#50|Mystical Minstrel|U|AENR
+#51|Eraser of Thoughts|M|AENR
+#52|Scapeforger Bauble|C|AENR
+#53|Starsong Dragon|R|AENR
+#54|Skyseeker|U|AENR
+#55|Peaceful Thoughts|U|AENR
+#56|Primal Drummer|R|AENR
+#57|Sunblessed Dancer|U|AENR
+#58|Effervescent Idealon|R|AENR
+#59|Chorus of the Unliving|R|AENR
+#60|Duskwood Shaman|R|AENR
+#61|Journey Inward|U|AENR
+#62|Duskborn Muse|R|AENR
+#63|Gliding Mantas|C|AENR
+#64|Ragesmith|U|AENR
+#65|Resentful Giant|U|AENR
+#66|The Senate of Censures|M|AENR
+#67|Echoborn Muse|R|AENR
+#68|Prowling Idealon|U|AENR
+#69|Ensorcelled Instrument|C|AENR
+#70|Lone Poet|C|AENR
+#71|Harmonious Prosperity|U|AENR
+#72|Soul Fracture|U|AENR
+#73|Heart of Inspiration|R|AENR
+#74|Fade into Nothingness|C|AENR
+#75|Zealous Duelist|U|AENR
+#76|Aven Conductor|C|AENR
+#77|Moment of Quietude|R|AENR
+#78|Torrent of Emotions|R|AENR
+#79|Awakening Melody|U|AENR
+#80|Dreadful Demise|C|AENR
+#81|Sanguine Connoisseur|R|AENR
+#82|Springleaf Drum|C|AENR
+#83|Fantasia Wyrm|U|AENR
+#84|Verseborn Muse|R|AENR
+#85|Nefarious Noble|C|AENR
+#86|Hellish Idealon|U|AENR
+#87|Aven Vocalist|C|AENR
+#88|Chimerical Visitant|U|AENR
+#89|Aven Acrobat|C|AENR
+#90|Ghostlight|U|AENR
+#91|Shepherd of Souls|U|AENR
+#92|Prismatic Harmony|U|AENR
+#93|Ultimate Price|U|AENR
+#94|Mental Transgression|R|AENR
+#95|Delsanian Aristocrat|U|AENR
+#96|Flamedance Prodigy|C|AENR
+#97|Chant of the Damned|U|AENR
+#98|Psychic Laceration|C|AENR
+#99|Masterly Maneuver|R|AENR
+#100|Hat Trick|C|AENR
+#101|Serenade of the Mists|U|AENR
+#102|Kenoram Mythmaker|U|AENR
+#103|Words of Denial|U|AENR
+#104|Grim Revel|U|AENR
+#105|Arachnoid Ambush|U|AENR
+#106|Ghastly Mural|U|AENR
+#107|Bladewhirl|C|AENR
+#108|Creative Surge|R|AENR
+#109|Kenoram Scavenger|C|AENR
+#110|Elegant Blade|U|AENR
+#111|Taunting Satyr|U|AENR
+#112|Passionate Anthem|U|AENR
+#113|Chaosborn Muse|R|AENR
+#114|Nightmarish Chord|C|AENR
+#115|Blood Artist|U|AENR
+#116|Roaming Museum|U|AENR
+#117|Chaotic Clarity|U|AENR
+#118|Soaring Pursuits|C|AENR
+#119|Duskwood Neophyte|U|AENR
+#120|Intrepid Poet|U|AENR
+#121|Master Stoneshaper|U|AENR
+#122|Chromesthesia|U|AENR
+#123|Search for Inspiration|C|AENR
+#124|Keeper of the Cycle|U|AENR
+#125|Mistwalker Idealon|C|AENR
+#126|Ashiok's Phantasm|C|AENR
+#127|Torch Juggler|U|AENR
+#128|Secluded Lumidar|U|AENR
+#129|Aria of the Spider|C|AENR
+#130|Entry Fee|U|AENR
+#131|Deepwood Ritual|C|AENR
+#132|Lost in Eternity|M|AENR
+#133|Never Forgotten|M|AENR
+#134|Vivid Paradise|U|AENR
+#135|Reconceptualize|U|AENR
+#136|Eerie Harpist|U|AENR
+#137|Young Dreamer|C|AENR
+#138|Aerial Grace|U|AENR
+#139|Mount Chromaziel|M|AENR
+#140|Painter's Servant|R|AENR
+#141|Delsanian Sellsword|C|AENR
+#142|Dreamborn Vision|C|AENR
+#143|Dream Drinker|C|AENR
+#144|Thought Storm|R|AENR
+#145|Censure|U|AENR
+#146|Inner Flame|C|AENR
+#147|Contemplative Ancient|C|AENR
+#148|Beneath the Mask|C|AENR
+#149|Ethereal Chord|C|AENR
+#150|Pensive Songwriter|M|AENR
+#151|Sparkling Chord|C|AENR
+#152|Fearless Feline|U|AENR
+#153|Radiant Skinmarks|U|AENR
+#154|Blazing Sonnet|C|AENR
+#155|Poisonous Advantage|C|AENR
+#156|Satyr Brawler|C|AENR
+#157|Goblin Chef|U|AENR
+#158|Lush Vale|C|AENR
+#159|Nightmarish Morass|C|AENR
+#160|Dreamsilk Infiltrator|U|AENR
+#161|Seasoned Dancer|C|AENR
+#162|Mistfire Ridge|C|AENR
+#163|Prismavore|U|AENR
+#164|Satyr Wayfinder|C|AENR
+#165|Twisted Woodlands|C|AENR
+#166|Ardent Choreography|C|AENR
+#167|Glamor District|C|AENR
+#168|Parade Mastodon|C|AENR
+#169|Kirsus Mongrel|C|AENR
+#170|City of Wonders|C|AENR
+#171|Deserted Fairgrounds|C|AENR
+#172|Enlightened Valley|C|AENR
+#173|Ethereal Gardens|C|AENR
+#174|Sunlit Alley|C|AENR
+#175|The Show Must Go On|C|AENR
+#176|Blazeheart Idealon|C|AENR
+#177|Dreamlike Journey|U|AENR
+#178|Bequeathment|C|AENR
+#179|Mad Jester|C|AENR
+#180|Boundless Halls|U|AENR
+#181|Brumewing|U|AENR
+#182|Kenoram Stalker|C|AENR
+#183|Dreams from Beyond|U|AENR
+#184|Surreal Grandeur|C|AENR
 #185|Fruitful Rest|U|AENR
-#186|Soaring Pursuits|C|AENR
-#187|Parade Mastodon|C|AENR
-#188|Avenging Mauler|C|AENR
-#189|Ribbon Whirler|U|AENR
-#190|Kenoram Mythmaker|U|AENR
-#191|Prismavore|U|AENR
-#192|Mad Jester|C|AENR
-#193|Kenoram Ritualist|U|AENR
-#194|Seasoned Dancer|C|AENR
-#195|Stoic Bihorn|C|AENR
-#196|Unfinished Creation|C|AENR
-#197|Surreal Grandeur|C|AENR
-#198|Daring Strike|C|AENR
-#199|Dashing Swordsman|C|AENR
-#200|Silkfinder Ranger|C|AENR
-#201|Mount Chromaziel|M|AENR
-#202|Hymn of the Lost|C|AENR
-#203|Restless Librarian|R|AENR
-#204|Dreamborn Wurm|C|AENR
-#205|Passionate Anthem|U|AENR
-#206|Aerial Grace|U|AENR
-#207|Dream Drinker|C|AENR
-#208|Deep-Sea Dreamhunter|C|AENR
-#209|Mindscraper|C|AENR
-#210|Kirsus Maniac|C|AENR
-#211|Storytime|R|AENR
-#212|Kirsus Mongrel|C|AENR
-#213|Sonata of Somnolence|C|AENR
-#214|Impromptu Performance|R|AENR
-#215|Strobe Light|C|AENR
-#216|Refute I|C|AENR
-#217|Austere Familiar|U|AENR
-#218|Fervent Balladeer|C|AENR
-#219|Duskwood Extortionist|C|AENR
-#220|Persona Shift|U|AENR
-#221|Primeval Serenity|C|AENR
-#222|Lifesong Flutist|C|AENR
-#223|Hulking Creation|C|AENR
-#224|Symphonic Harmony|R|AENR
-#225|Evanescing Chord|C|AENR
-#226|Phantasmal Triad|C|AENR
-#227|Inspiring March|C|AENR
-#228|Carnival Sentinel|U|AENR
-#229|Keeper of Secret Texts|U|AENR
-#230|Jest-In-The-Box|C|AENR
-#231|Skiv's Regards|R|AENR
-#232|Mental Trauma|U|AENR
-#233|Goblin Ukulelist|C|AENR
-#234|Eerie Harpist|U|AENR
-#235|Hand of Skiv|C|AENR
-#236|Brumewing|U|AENR
-#237|Deafening Ballad|C|AENR
-#238|Spawn of Ashanid|C|AENR
-#239|Opera Ghost|C|AENR
-#240|Moltenheart Elemental|C|AENR
-#241|Deathcaller Oracle|C|AENR
-#242|Captivating Performer|C|AENR
-#243|Diminuendo|U|AENR
-#244|Dutiful Patrollers|C|AENR
-#245|Fortune Telling|C|AENR
-#246|Kirsus Hypnotist|C|AENR
-#247|Quell Eloquence|C|AENR
-#248|Parch the Mind|U|AENR
+#186|Renegade Fortuneteller|R|AENR
+#187|Unfinished Creation|C|AENR
+#188|Persona Elemental|U|AENR
+#189|Kenoram Ritualist|U|AENR
+#190|Evanescing Chord|C|AENR
+#191|Pretentious Critic|U|AENR
+#192|Kirsus Maniac|C|AENR
+#193|Dashing Swordsman|C|AENR
+#194|Deep-Sea Dreamhunter|C|AENR
+#195|Avenging Mauler|C|AENR
+#196|Book Worm|U|AENR
+#197|Dreamborn Wurm|C|AENR
+#198|Ashdancer|M|AENR
+#199|Persona Shift|U|AENR
+#200|Fabled Manifestation|U|AENR
+#201|Peek-a-Burn|U|AENR
+#202|High Road Bandit|C|AENR
+#203|Strobe Light|C|AENR
+#204|Boon of the Twin Roses|C|AENR
+#205|Storytime|R|AENR
+#206|Inspiring March|C|AENR
+#207|Flourishing Chord|C|AENR
+#208|Stoic Bihorn|C|AENR
+#209|Daring Strike|C|AENR
+#210|Traveling Minstrel|C|AENR
+#211|Refute I|C|AENR
+#212|Jest-In-The-Box|C|AENR
+#213|Duskwood Extortionist|C|AENR
+#214|Ribbon Whirler|U|AENR
+#215|Hymn of the Lost|C|AENR
+#216|Chromaborn Muse|R|AENR
+#217|Phantasmal Triad|C|AENR
+#218|Silkfinder Ranger|C|AENR
+#219|Primeval Serenity|C|AENR
+#220|Moltenheart Elemental|C|AENR
+#221|Sonata of Somnolence|C|AENR
+#222|Tome of Infinity|R|AENR
+#223|Austere Familiar|U|AENR
+#224|Restless Librarian|R|AENR
+#225|Spawn of Ashanid|C|AENR
+#226|Skiv's Regards|R|AENR
+#227|Diminuendo|U|AENR
+#228|Kirsus Hypnotist|C|AENR
+#229|Lifesong Flutist|C|AENR
+#230|Goblin Ukulelist|C|AENR
+#231|Carnival Sentinel|U|AENR
+#232|Hulking Creation|C|AENR
+#233|Deafening Ballad|C|AENR
+#234|Symphonic Harmony|R|AENR
+#235|Impromptu Performance|R|AENR
+#236|Mindscraper|C|AENR
+#237|Keeper of Secret Texts|U|AENR
+#238|Creativity|M|AENR
+#239|Dutiful Patrollers|C|AENR
+#240|Fervent Balladeer|C|AENR
+#241|Opera Ghost|C|AENR
+#242|Hand of Skiv|C|AENR
+#243|Captivating Performer|C|AENR
+#244|Fortune Telling|C|AENR
+#245|Parch the Mind|U|AENR
+#246|Deathcaller Oracle|C|AENR
+#247|Mental Trauma|U|AENR
+#248|Quell Eloquence|C|AENR
 #249|Luck of the Draw|R|AENR
