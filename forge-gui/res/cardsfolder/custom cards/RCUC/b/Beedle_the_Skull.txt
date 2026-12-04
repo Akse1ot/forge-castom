@@ -1,0 +1,12 @@
+Name:Beedle the Skull
+ManaCost:2 U B R
+Types:Legendary Creature Skeleton Wizard
+PT:3/4
+K:Flying
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you cast an instant or sorcery spell, create a 1/1 colorless artifact creature token named Skull.
+SVar:TrigToken:DB$ Token | TokenScript$ c_1_1_a_skull | TokenOwner$ You
+A:AB$ Draw | Cost$ Sac<3/Card.namedSkull/Skull> | Defined$ You | NumCards$ 2 | SubAbility$ DBDamage | SpellDescription$ Draw two cards and CARDNAME deals 3 damage to any target.
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 3
+DeckHas:Ability$Token|Sacrifice & Type$Artifact
+DeckHints:Type$Instant|Sorcery
+Oracle:Flying\nWhenever you cast an instant or sorcery spell, create a 1/1 colorless artifact creature token named Skull.\nSacrifice three permanents named Skull: Draw two cards and Beedle the Skull deals 3 damage to any target.

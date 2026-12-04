@@ -1,0 +1,18 @@
+Name:Echoes of Delirium
+ManaCost:1 B R
+Types:Enchantment
+T:Mode$ Drawn | ValidPlayer$ Opponent | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever an opponent draws a card, this enchantment deals 1 damage to that player. Then, if that was the second card that player has drawn this turn, this enchantment becomes prepared.
+SVar:TrigDamage:DB$ DealDamage | Defined$ TriggeredPlayer | NumDmg$ 1 | SubAbility$ DBPrepare
+SVar:DBPrepare:DB$ AlterAttribute | Attributes$ Prepared | ConditionCheckSVar$ DrawNumber | ConditionSVarCompare$ EQ2
+SVar:DrawNumber:TriggerCount$Number
+AlternateMode:Prepare
+Oracle:Whenever an opponent draws a card, this enchantment deals 1 damage to that player. Then, if that was the second card that player has drawn this turn, this enchantment becomes prepared.
+
+ALTERNATE
+
+Name:Dark Visions
+ManaCost:2 B R
+Types:Sorcery
+A:SP$ LoseLife | ValidTgts$ Player | LifeAmount$ X | SpellDescription$ Target player loses life equal to the number of cards in that player's hand.
+SVar:X:TargetedPlayer$CardsInHand
+Oracle:Target player loses life equal to the number of cards in that player's hand.

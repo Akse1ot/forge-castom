@@ -1,0 +1,12 @@
+Name:Radiating Misery
+ManaCost:1 B B B
+Types:Legendary Enchantment
+T:Mode$ Attacks | ValidCard$ Demon.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigLoseLife | TriggerDescription$ Whenever a Demon you control attacks, defending player loses 1 life and you gain 1 life.
+SVar:TrigLoseLife:DB$ LoseLife | Defined$ TriggeredDefendingPlayer | LifeAmount$ 1 | SubAbility$ DBGainLife
+SVar:DBGainLife:DB$ GainLife | LifeAmount$ 1
+T:Mode$ DamageDone | ValidSource$ Demon.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDiscard | TriggerDescription$ Whenever a Demon you control deals combat damage to a player, that player discards a card.
+SVar:TrigDiscard:DB$ Discard | Defined$ TriggeredTarget | NumCards$ 1 | Mode$ TgtChoose
+DeckHas:Ability$LifeGain|Discard
+DeckNeeds:Type$Demon
+SVar:PlayMain1:TRUE
+Oracle:Whenever a Demon you control attacks, defending player loses 1 life and you gain 1 life.\nWhenever a Demon you control deals combat damage to a player, that player discards a card.

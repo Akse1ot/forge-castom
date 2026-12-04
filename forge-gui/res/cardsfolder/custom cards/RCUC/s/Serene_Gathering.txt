@@ -1,0 +1,8 @@
+Name:Serene Gathering
+ManaCost:3 G
+Types:Enchantment
+S:Mode$ Continuous | Affected$ Creature.YouCtrl+wasCast,Enchantment.YouCtrl+wasCast | AffectedZone$ Stack | AddKeyword$ Convoke | Description$ Creature spells and enchantment spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting such a spell pays for {1} or one mana of that creature's color.)
+DeckHas:Keyword$Convoke
+DeckHints:Type$Creature|Enchantment & Ability$Token
+SVar:PlayMain1:TRUE
+Oracle:Creature spells and enchantment spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting such a spell pays for {1} or one mana of that creature's color.)

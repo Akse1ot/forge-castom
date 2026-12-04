@@ -1,0 +1,7 @@
+Name:Echostone
+ManaCost:1
+Types:Artifact
+S:Mode$ RaiseCost | ValidCard$ Card | Type$ Spell | Amount$ X | Description$ Spells cost {X} more to cast, where X is the number of other spells cast this turn.
+SVar:X:Count$ThisTurnCast_Card
+AI:RemoveDeck:Random
+Oracle:Spells cost {X} more to cast, where X is the number of other spells cast this turn.

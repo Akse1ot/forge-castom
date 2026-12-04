@@ -1,0 +1,7 @@
+Name:Crimson Creepers
+ManaCost:R G
+Types:Enchantment
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ At the beginning of your first main phase each turn, add X mana in any combination of colors, where X is the number of untapped lands your opponents control.
+SVar:TrigMana:DB$ Mana | Produced$ Combo Any | Amount$ X
+SVar:X:Count$Valid Land.OppCtrl+untapped
+Oracle:At the beginning of your first main phase each turn, add X mana in any combination of colors, where X is the number of untapped lands your opponents control.

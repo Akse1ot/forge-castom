@@ -134,6 +134,16 @@ Type=CUSTOM_SET
 127 U Rhystic Buddy
 128 M Jenalix, Child Prodigy
 129 R Ridgeskull Ravager
+130 M Beedle the Skull
+131 M Needlework Guardian
+132 U Echoes of Delirium
+133 M The Hermit
+134 R Crimson Creepers
+135 U Glacial Cavern
+136 R Faded Ruins
+137 R Serene Gathering
+138 M Radiating Misery
+139 R Echostone
 
 [tokens]
 1 br_1_1_fox_haste
@@ -142,6 +152,7 @@ Type=CUSTOM_SET
 4 g_1_1_snake_reach
 5 c_3_3_a_angel_flying
 6 c_a_exercise_sac
+7 c_1_1_a_skull
 
 [other]
 99 squish_land

@@ -1,0 +1,17 @@
+Name:Needlework Guardian
+ManaCost:3 W W
+Types:Legendary Creature Cat Construct
+PT:3/5
+K:Vigilance
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever another creature you control enters, put a +1/+1 counter on CARDNAME.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Creature | ValidBlocker$ Card.Self | OptionalDecider$ You | Execute$ TrigExileAttacker | TriggerDescription$ Whenever CARDNAME blocks or becomes blocked by a creature, you may pay {2}. If you do, exile that creature until CARDNAME leaves the battlefield.
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Card.Self | ValidBlocker$ Creature | OptionalDecider$ You | Execute$ TrigExileBlocker | Secondary$ True | TriggerDescription$ Whenever CARDNAME blocks or becomes blocked by a creature, you may pay {2}. If you do, exile that creature until CARDNAME leaves the battlefield.
+SVar:TrigExileAttacker:AB$ ChangeZone | Cost$ 2 | Defined$ TriggeredAttackerLKICopy | Origin$ Battlefield | Destination$ Exile | Duration$ UntilHostLeavesPlay
+SVar:TrigExileBlocker:AB$ ChangeZone | Cost$ 2 | Defined$ TriggeredBlockerLKICopy | Origin$ Battlefield | Destination$ Exile | Duration$ UntilHostLeavesPlay
+SVar:HasCombatEffect:TRUE
+SVar:HasBlockEffect:TRUE
+SVar:BuffedBy:Creature
+DeckHas:Ability$Counters|LifeGain
+Oracle:Vigilance, lifelink\nWhenever another creature you control enters, put a +1/+1 counter on Needlework Guardian.\nWhenever Needlework Guardian blocks or becomes blocked by a creature, you may pay {2}. If you do, exile that creature until Needlework Guardian leaves the battlefield.

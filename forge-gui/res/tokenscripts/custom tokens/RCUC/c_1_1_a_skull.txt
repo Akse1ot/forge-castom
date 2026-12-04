@@ -1,0 +1,5 @@
+Name:Skull
+ManaCost:no cost
+Types:Artifact Creature
+PT:1/1
+Oracle:
