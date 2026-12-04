@@ -7,7 +7,7 @@ import static org.testng.Assert.assertSame;
 import static org.testng.Assert.assertTrue;
 
 import forge.StaticData;
-import forge.card.CardMockTestCase;
+import forge.ai.AITest;
 import forge.deck.CardPool;
 import forge.deck.Deck;
 import forge.gamemodes.rogue.path.NodeBazaar;
@@ -28,7 +28,7 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-public class RogueConfigTest extends CardMockTestCase {
+public class RogueConfigTest extends AITest {
     private StaticData testData;
     private Predicate<PaperCard> originalCommanderPredicate;
 
@@ -36,7 +36,8 @@ public class RogueConfigTest extends CardMockTestCase {
     public void allowCommanderLegalCards() {
         testData = FModel.getMagicDb();
         originalCommanderPredicate = testData.getCommanderPredicate();
-        // RogueConfig's own filters are under test; the card fixture does not initialize formats.
+        // RogueConfig registers its memoized cards in the application database. Keep that
+        // database in place and isolate only the commander filter these tests override.
         testData.setCommanderPredicate(card -> true);
     }
 

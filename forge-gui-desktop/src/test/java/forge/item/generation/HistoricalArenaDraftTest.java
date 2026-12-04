@@ -6,6 +6,7 @@ import forge.card.CardEdition;
 import forge.card.CardRarity;
 import forge.card.CardSplitType;
 import forge.item.PaperCard;
+import forge.item.SealedTemplate;
 import forge.model.CardBlock;
 import forge.model.FModel;
 import forge.util.MyRandom;
@@ -96,8 +97,8 @@ public class HistoricalArenaDraftTest extends AITest {
             "Baba Lysaga, Night Witch",
             "Monster Manual"
     );
-    private static final Set<String> HBG_UNASSIGNED = Set.of(
-            "A-Baba Lysaga, Night Witch", "A-Monster Manual");
+    private static final Map<String, String> HBG_AREX_PRINTINGS = Map.of(
+            "A-Baba Lysaga, Night Witch", "4", "A-Monster Manual", "10");
     private record Expected(CardRarity rarity, String edition, String number) {}
 
     @Test
@@ -108,6 +109,48 @@ public class HistoricalArenaDraftTest extends AITest {
     @Test
     public void hbgHistorical() {
         runDraft(HBG_BLOCK, "HBG", HBG_REPLACEMENTS, 266, true);
+    }
+
+    @Test
+    public void arexPrintingsKeepTheirRebalancedRulesAndDraftSheets() {
+        var db = StaticData.instance();
+        var cards = db.getCommonCards();
+        var entries = db.getEditions().get("AREX").getCards();
+        assertEquals(entries.size(), 14);
+        Set<PaperCard> fullPool = new HashSet<>();
+        for (var slot : SealedTemplate.genericDraftBooster.getSlots()) {
+            fullPool.addAll(BoosterGenerator.makeSheet(slot.getLeft(), cards.getAllCards()).toFlatList());
+        }
+        for (var entry : entries) {
+            assertTrue(entry.name().startsWith("A-"), entry.name());
+            PaperCard printing = cards.getCard(entry.name(), "AREX", entry.collectorNumber());
+            PaperCard original = cards.getCard(entry.name().substring(2));
+            assertNotNull(printing, entry.name());
+            assertNotNull(original, entry.name());
+            assertEquals(printing.getName(), entry.name());
+            assertEquals(printing.getEdition(), "AREX", entry.name());
+            assertEquals(printing.getCollectorNumber(), entry.collectorNumber(), entry.name());
+            assertEquals(printing.getRarity(), entry.rarity(), entry.name());
+            assertNotSame(printing.getRules(), original.getRules(), entry.name());
+            assertTrue(fullPool.contains(printing), entry.name() + " must be available in Full Cardpool Draft");
+        }
+
+        var historicalRares = BoosterGenerator.tryGetStaticSheet("HBG Historical RareMythic").toFlatList();
+        assertEquals(historicalRares.size(), 125);
+        for (var entry : HBG_AREX_PRINTINGS.entrySet()) {
+            PaperCard printing = cards.getCard(entry.getKey(), "AREX", entry.getValue());
+            assertNotNull(printing, entry.getKey());
+            assertEquals(printing.getRarity(), CardRarity.Rare, entry.getKey());
+            assertEquals(Collections.frequency(historicalRares, printing), 2, entry.getKey());
+        }
+        var baba = cards.getCard("A-Baba Lysaga, Night Witch", "AREX", "4").getRules();
+        assertEquals(baba.getManaCost().getCMC(), 4);
+        assertEquals(baba.getMainPart().getPower(), "4");
+        assertEquals(baba.getMainPart().getToughness(), "4");
+        var manual = cards.getCard("A-Monster Manual", "AREX", "10").getRules();
+        assertEquals(manual.getSplitType(), CardSplitType.Adventure);
+        assertEquals(manual.getOtherPart().getName(), "A-Zoological Study");
+        assertEquals(manual.getOtherPart().getManaCost().getCMC(), 3);
     }
 
     private static Map<String, Expected> expectedPool(String code, Set<String> replacements, int size) {
@@ -125,9 +168,9 @@ public class HistoricalArenaDraftTest extends AITest {
             if (replacements.contains(name)) {
                 foundReplacements.add(name);
                 name = "A-" + name;
-                if (code.equals("HBG") && HBG_UNASSIGNED.contains(name)) {
-                    printedCode = CardEdition.UNKNOWN_CODE;
-                    number = null;
+                if (code.equals("HBG") && HBG_AREX_PRINTINGS.containsKey(name)) {
+                    printedCode = "AREX";
+                    number = HBG_AREX_PRINTINGS.get(name);
                 } else {
                     var alternate = rebalanced.get(name);
                     assertNotNull(alternate, name);
@@ -179,12 +222,8 @@ public class HistoricalArenaDraftTest extends AITest {
                     assertFalse(card.getRules().getType().isBasicLand(), name);
                     assertFalse(card.isFoil(), name);
                     assertEquals(card.getEdition(), e.edition(), name);
-                    if (e.number() != null) assertEquals(card.getCollectorNumber(), e.number(), name);
-                    // The two unassigned HBG rares are deliberately sampled by their
-                    // historical rarity, but the live database labels them Special.
-                    CardRarity actualRarity = e.edition().equals(CardEdition.UNKNOWN_CODE)
-                            ? CardRarity.Special : e.rarity();
-                    assertEquals(card.getRarity(), actualRarity, name);
+                    assertEquals(card.getCollectorNumber(), e.number(), name);
+                    assertEquals(card.getRarity(), e.rarity(), name);
                     boolean specialize = card.getRules().getSplitType() == CardSplitType.Specialize;
                     switch (e.rarity()) {
                         case Common -> {
@@ -220,7 +259,7 @@ public class HistoricalArenaDraftTest extends AITest {
             assertEquals(variants[0] / (double) PACKS, 0.48, 0.015);
             assertEquals(variants[1] / (double) PACKS, 0.40, 0.015);
             assertEquals(variants[2] / (double) PACKS, 0.12, 0.015);
-            for (String name : HBG_UNASSIGNED) {
+            for (String name : HBG_AREX_PRINTINGS.keySet()) {
                 // 54 ordinary rares at weight 2, 17 mythics at weight 1.
                 double probability = 0.88 * 2 / 125;
                 double expectedHits = PACKS * probability;
