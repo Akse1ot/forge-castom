@@ -1,6 +1,6 @@
 Name:Jarlorn, Storm-Roar
 ManaCost:4 R R G G
-Types:Legendary Creature  Bear God
+Types:Legendary Creature Bear God
 PT:5/5
 K:Trample
 K:Haste
