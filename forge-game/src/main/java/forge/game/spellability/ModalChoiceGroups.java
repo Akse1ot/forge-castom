@@ -7,7 +7,9 @@ import forge.game.player.Player;
 import forge.game.trigger.TriggerType;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /** Opt-in two-group charm: its caster chooses one mode, then one opponent chooses one. */
 public final class ModalChoiceGroups {
@@ -29,7 +31,8 @@ public final class ModalChoiceGroups {
     public static List<AbilitySub> firstGroupOptions(final SpellAbility sa, final List<AbilitySub> legal) {
         int first = firstSize(sa);
         List<AbilitySub> all = sa.getAdditionalAbilityList("Choices");
-        return legal.stream().filter(mode -> all.indexOf(mode) >= 0 && all.indexOf(mode) < first).toList();
+        return legal.stream().filter(mode -> all.indexOf(mode) >= 0 && all.indexOf(mode) < first).collect(Collectors.collectingAndThen(
+                Collectors.toList(), Collections::unmodifiableList));
     }
 
     private static AbilitySub choose(final SpellAbility sa, final Player chooser, final List<AbilitySub> offered) {

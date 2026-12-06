@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /** Bounded mana-development diagnostic. It never creates game objects or changes a tuner score. */
 final class ChaosManaDemand implements AutoCloseable {
@@ -22,10 +23,12 @@ final class ChaosManaDemand implements AutoCloseable {
                 256, 8 * 1024 * 1024, 200000); }
     }
     record Cost(int generic, List<Integer> pips, int cmc, boolean known, String text) {
-        Cost { pips = pips.stream().sorted().toList(); }
+        Cost { pips = pips.stream().sorted().collect(Collectors.collectingAndThen(
+                Collectors.toList(), Collections::unmodifiableList)); }
     }
     record Source(int activation, List<Integer> units) {
-        Source { units = units.stream().sorted().toList(); }
+        Source { units = units.stream().sorted().collect(Collectors.collectingAndThen(
+                Collectors.toList(), Collections::unmodifiableList)); }
     }
     record Card(String id, Cost cost, boolean land, boolean creature, boolean tapped, Source source) {}
     record Probe(Cost cost, int deadline, int weight) {}
@@ -122,7 +125,8 @@ final class ChaosManaDemand implements AutoCloseable {
             }
         }
         reference = seed.stream().map(c -> reader.read(c).resource())
-                .sorted(Comparator.comparing(Card::id)).toList();
+                .sorted(Comparator.comparing(Card::id)).collect(Collectors.collectingAndThen(
+                        Collectors.toList(), Collections::unmodifiableList));
         model = new ModelKey(config, queries.toString(), workload.toString(), "bounded-source-development-v1");
         scenarios = scenarios(config.samples, 40, config.seed);
     }
@@ -442,7 +446,7 @@ final class ChaosManaDemand implements AutoCloseable {
                 if(u.get(i).parent>=0)parents.add(u.get(i).parent);
             }else left.add(u.get(i));
             left.replaceAll(x->parents.contains(x.parent)?new Unit(x.mask, -1):x);
-            String k=left.stream().map(x->x.mask).sorted().toList().toString();
+            String k=left.stream().map(x->x.mask).sorted().collect(Collectors.toList()).toString();
             if(seen.add(k))out.add(new Payment(left, parents));
             return;
         }
@@ -477,7 +481,7 @@ final class ChaosManaDemand implements AutoCloseable {
                 int[] selected=new int[Integer.bitCount(subset)];
                 int j=0;
                 for(int k=0; k<pips.size(); k++)if((subset&(1<<k))!=0)selected[j++]=pips.get(k);
-                if(selected.length>maximum&&fund(b, new Cost(0, Arrays.stream(selected).boxed().toList(), selected.length, true, "pip_coverage"), probes)!=null)maximum=selected.length;
+                if(selected.length>maximum&&fund(b, new Cost(0, Arrays.stream(selected).boxed().collect(Collectors.toList()), selected.length, true, "pip_coverage"), probes)!=null)maximum=selected.length;
             }
             future+=p.weight*maximum/(double)pips.size();
         }

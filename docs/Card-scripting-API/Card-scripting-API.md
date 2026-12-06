@@ -54,6 +54,9 @@ Metadata like rarity gets placed in edition definition files. These can be found
 - try to avoid writing default params to keep scripts concise
   - e.g. just `SP$ Draw` instead of `SP$ Draw | Defined$ You | NumCards$ 1`
 
+## Checking scripts
+The card-script linter checks scripts against the engine code and finds mistakes such as misspelt parameters. It runs automatically on every pull request that changes card scripts, but it is recommended to run it yourself before you open a pull request. [Card-script linting](../Development/Card-Script-Linting.md) explains how to run it and what its findings mean.
+
 ## ShuffleCreatedCards replacement
 
 `Event$ ShuffleCreatedCards` applies when an effect creates a group of special cards and shuffles that group into a library. Subjugate issues one event per opponent's library, in turn order starting with the active player, before placing any of its cards into zones. Each event represents one template in one library. Ordinary token creation, Conjure, and shuffling existing cards use their own paths.

@@ -14,12 +14,14 @@ import forge.game.card.sticker.StickerKind;
 import forge.item.PaperCard;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /** Limited heuristics over reachable script records, with no live Game or hidden draft data. */
 final class ChaosCardProfile {
@@ -55,12 +57,14 @@ final class ChaosCardProfile {
             attractions = section(deck, DeckSection.Attractions).size();
             contraptions = section(deck, DeckSection.Contraptions).size();
             stickers = section(deck, DeckSection.Stickers).stream().limit(3)
-                    .flatMap(sheet -> stickerOptions(sheet.getMainFace()).stream()).toList();
+                    .flatMap(sheet -> stickerOptions(sheet.getMainFace()).stream()).collect(Collectors.collectingAndThen(
+                            Collectors.toList(), Collections::unmodifiableList));
         }
 
         private static List<PaperCard> section(Deck deck, DeckSection section) {
             return deck == null || !deck.has(section) ? List.of()
-                    : deck.get(section).toFlatList().stream().filter(section::validate).toList();
+                    : deck.get(section).toFlatList().stream().filter(section::validate).collect(Collectors.collectingAndThen(
+                            Collectors.toList(), Collections::unmodifiableList));
         }
     }
 
@@ -423,7 +427,7 @@ final class ChaosCardProfile {
     }
 
     private List<PaperCard> otherCards(Context context) {
-        List<PaperCard> cards = new ArrayList<>(context.picked.stream().map(profile -> profile.card).toList());
+        List<PaperCard> cards = new ArrayList<>(context.picked.stream().map(profile -> profile.card).collect(Collectors.toList()));
         if (context.deckBuilding) {
             cards.remove(card);
         }

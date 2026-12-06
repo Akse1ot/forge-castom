@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 import static forge.gamemodes.limited.ChaosReportFile.fields;
 
@@ -128,7 +129,7 @@ final class ChaosManaDemandShadow implements AutoCloseable {
     @Override public void close() {
         if (closed) { return; }
         try {
-            List<Long> sorted = timings.stream().sorted().toList();
+            List<Long> sorted = timings.stream().sorted().collect(Collectors.toList());
             emit(fields("event", "mana_demand_summary", "trials", trials, "accepted", accepted,
                     "failed", failed, "failure", failure, "stats", model == null ? null : model.stats(),
                     "evaluationCount", timings.size(), "timingsLimited", timings.size() >= 4096,

@@ -25,6 +25,7 @@ import java.util.*;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Supplier;
 import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JMenu;
 import javax.swing.JOptionPane;
@@ -1061,6 +1062,7 @@ public final class CMatchUI
 
     @Override
     public void finishGame() {
+        hideAffectedCards();
         resetPostGameBattlefieldState();
         FloatingZone.closeAll(); //ensure floating card areas cleared and closed after the game
         selectionZonesShown.clear();
@@ -1386,6 +1388,7 @@ public final class CMatchUI
     @Override
     public void afterGameEnd() {
         super.afterGameEnd();
+        hideAffectedCards();
         resetPostGameBattlefieldState();
 
         Singletons.getView().getLpnDocument().remove(targetingOverlay.getPanel());
@@ -1451,8 +1454,8 @@ public final class CMatchUI
     }
 
     @Override
-    public List<CardView> manipulateCardList(final String title, final Iterable<CardView> cards, final Iterable<CardView> manipulable, final boolean toTop, final boolean toBottom, final boolean toAnywhere) {
-        return GuiChoose.manipulateCardList(this, title, cards, manipulable, toTop, toBottom, toAnywhere);
+    public List<CardView> manipulateCardList(final String title, final Iterable<CardView> cards, final Iterable<CardView> manipulable, final ZoneType secondPile) {
+        return GuiChoose.manipulateCardList(this, title, cards, manipulable, secondPile);
     }
 
     @Override
@@ -1549,6 +1552,52 @@ public final class CMatchUI
     @Override
     public boolean confirm(final CardView c, final String question, final boolean defaultIsYes, final List<String> options) {
         return GuiDialog.confirm(c, question, defaultIsYes, options, this);
+    }
+
+    // Set while a confirmation has affected cards. The view is only built once the player asks for it.
+    private Supplier<AffectedCardsDialog> affectedCardsView;
+    private AffectedCardsDialog affectedCardsDialog;
+
+    @Override
+    public void showAffectedCards(final PlayerView owner, final CardView host, final List<CardView> affected, final String question) {
+        FThreads.invokeInEdtNowOrLater(() -> {
+            // the input re-shows its message at times; leave an open or hidden view as the player left it
+            if (affectedCardsView != null) {
+                return;
+            }
+            final String yesText = cPrompt.getView().getBtnOK().getText();
+            final String noText = cPrompt.getView().getBtnCancel().getText();
+            affectedCardsView = () -> new AffectedCardsDialog(this, host, affected, question, yesText, noText,
+                    () -> getGameController(owner).selectButtonOk(),
+                    () -> getGameController(owner).selectButtonCancel());
+            // nothing pops up by itself: the prompt panel gets a button which opens the view
+            cPrompt.getView().setAffectedCardsAction(this::openAffectedCards);
+        });
+    }
+
+    private void openAffectedCards() {
+        if (affectedCardsView == null) {
+            return;
+        }
+        if (affectedCardsDialog == null) {
+            affectedCardsDialog = affectedCardsView.get();
+        }
+        affectedCardsDialog.setVisible(true);
+        affectedCardsDialog.toFront();
+    }
+
+    @Override
+    public void hideAffectedCards() {
+        FThreads.invokeInEdtNowOrLater(() -> {
+            if (affectedCardsDialog != null) {
+                affectedCardsDialog.dispose();
+                affectedCardsDialog = null;
+            }
+            if (affectedCardsView != null) {
+                affectedCardsView = null;
+                cPrompt.getView().setAffectedCardsAction(null);
+            }
+        });
     }
 
     @Override

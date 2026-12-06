@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.BiFunction;
+import java.util.stream.Collectors;
 
 import static forge.gamemodes.limited.ChaosDraftEvaluator.blockedByHints;
 import static forge.gamemodes.limited.ChaosDraftEvaluator.eligible;
@@ -350,7 +351,7 @@ public final class FullChaosDraftPicker {
         }
         ColorSet chosen = ChaosDraftEvaluator.humanColors(picked);
         List<PaperCard> cards = visible.stream()
-                .filter(card -> card != PaperCard.FAKE_CARD && !card.getRules().isUnsupported()).toList();
+                .filter(card -> card != PaperCard.FAKE_CARD && !card.getRules().isUnsupported()).collect(Collectors.toList());
         List<PaperCard> ranked = CardRanker.rankCardsInPack(cards, picked, chosen, true);
         return new ChaosDraftEvaluator(ratings, picked, chosen, ownDeck, false).preview(ranked, visible);
     }

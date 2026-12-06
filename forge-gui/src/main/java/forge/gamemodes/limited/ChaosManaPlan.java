@@ -9,8 +9,10 @@ import forge.game.ability.AbilityFactory;
 import forge.item.PaperCard;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /** Conservative source estimates for a fixed 40-card plan, without simulating gameplay. */
 final class ChaosManaPlan {
@@ -85,7 +87,7 @@ final class ChaosManaPlan {
         sources = new ArrayList<>(lands);
         List<Source> payable = rocks.stream()
                 .filter(card -> lands.size() >= included.get(card).payment() && castability(card) >= .5)
-                .map(included::get).toList();
+                .map(included::get).collect(Collectors.toList());
         sources.addAll(payable);
         earlyAcceleration = (int) payable.stream().filter(source -> source.turn() <= 4
                 && source.output() > source.activation()).count();
@@ -100,7 +102,8 @@ final class ChaosManaPlan {
     }
 
     List<Integer> landSources() {
-        return java.util.Arrays.stream(landSources).boxed().toList();
+        return java.util.Arrays.stream(landSources).boxed().collect(Collectors.collectingAndThen(
+                Collectors.toList(), Collections::unmodifiableList));
     }
 
     double castability(PaperCard card) {

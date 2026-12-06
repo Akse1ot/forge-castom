@@ -13,6 +13,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /** Evaluates the same card and pool for a drafter or an AI seat. */
 public final class ChaosDraftEvaluator {
@@ -34,7 +35,8 @@ public final class ChaosDraftEvaluator {
                     String.format(Locale.ROOT, "%.1f", candidate.score()), card == best)));
             scores = Collections.unmodifiableMap(result);
             this.candidates = List.copyOf(candidates);
-            this.visible = visible.stream().filter(card -> card != PaperCard.FAKE_CARD).toList();
+            this.visible = visible.stream().filter(card -> card != PaperCard.FAKE_CARD).collect(Collectors.collectingAndThen(
+                    Collectors.toList(), Collections::unmodifiableList));
             recommended = best;
             this.colorMask = colorMask;
             this.commitment = commitment;
@@ -91,7 +93,7 @@ public final class ChaosDraftEvaluator {
                 .filter(card -> (!forAi || ChaosAiEvidence.deckAllowed(card, picked))
                         && (mana == null ? ChaosManaPlan.fitsColors(card, chosen)
                         : card.getRules().getType().isLand() || mana.castability(card) >= .4))
-                .map(this::profile).toList(), picked, ownDeck, deckBuilding, forAi);
+                .map(this::profile).collect(Collectors.toList()), picked, ownDeck, deckBuilding, forAi);
     }
 
     ChaosCardProfile profile(PaperCard card) {

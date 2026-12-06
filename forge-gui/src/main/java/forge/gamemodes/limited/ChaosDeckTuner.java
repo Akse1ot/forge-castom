@@ -14,6 +14,7 @@ import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /** Bounded deterministic swaps on top of the native Limited deck selection. */
 final class ChaosDeckTuner {
@@ -65,11 +66,11 @@ final class ChaosDeckTuner {
                     .filter(card -> DeckSection.matchingSection(card) == DeckSection.Main && !freeBasic(card))
                     .sorted(Comparator.<PaperCard>comparingDouble(card ->
                             order.computeIfAbsent(card, item -> rank(item, evaluator, mana))).reversed())
-                    .toList();
+                    .collect(Collectors.toList());
             List<Integer> rankedOut = java.util.stream.IntStream.range(0, main.size()).boxed()
                     .sorted(Comparator.comparingDouble(index ->
                             order.computeIfAbsent(main.get(index), item -> rank(item, evaluator, mana))))
-                    .toList();
+                    .collect(Collectors.toList());
             List<PaperCard> in = new ArrayList<>();
             List<Integer> out = new ArrayList<>();
             for (boolean land : new boolean[]{false, true}) {
@@ -273,7 +274,7 @@ final class ChaosDeckTuner {
         boolean changed;
         do {
             changed = false;
-            List<PaperCard> allowed = main.stream().filter(card -> ChaosAiEvidence.deckAllowed(card, main)).toList();
+            List<PaperCard> allowed = main.stream().filter(card -> ChaosAiEvidence.deckAllowed(card, main)).collect(Collectors.toList());
             if (allowed.size() != main.size()) {
                 if (basic == null) {
                     basic = FModel.getMagicDb().getCommonCards().getCard("Wastes");

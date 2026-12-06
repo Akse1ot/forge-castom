@@ -8,6 +8,8 @@ import forge.util.Lang;
 import java.util.List;
 
 public class AdvanceCrankEffect extends SpellAbilityEffect {
+    public static final String[] OPTIONAL_PARAMS = {};
+
     @Override
     protected String getStackDescription(SpellAbility sa) {
         final StringBuilder sb = new StringBuilder();

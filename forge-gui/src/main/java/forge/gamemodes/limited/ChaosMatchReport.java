@@ -32,6 +32,7 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.UUID;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import static forge.gamemodes.limited.ChaosReportFile.fields;
 
@@ -91,7 +92,7 @@ public final class ChaosMatchReport {
         List<Map<String, Object>> players = match.getPlayers().stream().map(player -> {
             var seat = seats.get(player);
             return fields("seat", seat.number(), "deckId", seat.deckId(), "name", player.getPlayer().getName());
-        }).toList();
+        }).collect(Collectors.toList());
         write("match_start", null, fields("level", standard ? "standard" : "summary", "players", players), false);
         output.flush();
     }
@@ -266,7 +267,7 @@ public final class ChaosMatchReport {
                 var playerOutcome = player.getOutcome();
                 return fields("seat", playerSeats.get(player.getId()), "lossReason",
                         playerOutcome == null ? null : playerOutcome.lossState);
-            }).toList();
+            }).collect(Collectors.toList());
             write("game_end", this, fields("winnerSeat", ChaosMatchReport.this.seat(outcome.getWinningPlayer()),
                     "reason", outcome.getWinCondition(), "turns", outcome.getLastTurnNumber(), "playerResults", results), true);
             gamesCompleted++;
@@ -335,7 +336,7 @@ public final class ChaosMatchReport {
                 record("attackers", fields("seat", seat(e.player()), "assignments", e.attackersMap().entries().stream()
                         .map(pair -> fields("attacker", card(pair.getValue()), "defender",
                                 pair.getKey() instanceof PlayerView p ? fields("seat", seat(p)) :
-                                        pair.getKey() instanceof CardView c ? card(c) : null)).toList()));
+                                        pair.getKey() instanceof CardView c ? card(c) : null)).collect(Collectors.toList())));
             } else if (event instanceof GameEventBlockersDeclared e) {
                 var assignments = new ArrayList<Map<String, Object>>();
                 for (var group : e.blockers().values()) {

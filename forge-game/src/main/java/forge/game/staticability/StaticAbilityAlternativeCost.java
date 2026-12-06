@@ -86,7 +86,9 @@ public class StaticAbilityAlternativeCost {
                             ? sa.copyWithDefinedCost(cost)
                             : sa.copyWithManaCostReplaced(pl, cost);
                 }
-
+                if (sa.isAbility()) {
+                    newSA.setOriginalAbility(sa); // count both costs against the original activation limit
+                }
                 newSA.setActivatingPlayer(pl);
                 newSA.setBasicSpell(false);
                 if (sa.isSpell()) {

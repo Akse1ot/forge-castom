@@ -1,5 +1,7 @@
 package forge.game.ability.effects;
 
+import forge.game.player.PlayerController;
+import java.util.Collections;
 import com.google.common.collect.Lists;
 import forge.GameCommand;
 import forge.StaticData;
@@ -158,7 +160,7 @@ public class CloneEffect extends SpellAbilityEffect {
                 : null;
 
         final boolean optional = sa.hasParam("Optional");
-        if (optional && !host.getController().getController().confirmAction(sa, null, Localizer.getInstance().getMessage("lblDoYouWantCopy", cardToCopy.getTranslatedName()), cardToCopy, null)) {
+        if (optional && !host.getController().getController().confirmAction(sa, null, Localizer.getInstance().getMessage("lblDoYouWantCopy", cardToCopy.getTranslatedName()), cardToCopy, PlayerController.affectedCardsParams(Collections.singletonList(cardToCopy)))) {
             return;
         }
 
