@@ -15,7 +15,7 @@ ALTERNATE
 
 Name:Godrick, Borne Witness
 ManaCost:3 B R G
-Types:Creature Human Demigod
+Types:Legendary Creature Demigod
 PT:7/6
 A:SP$ PermanentCreature | Cost$ 3 B R G ExileFromGrave<1/Creature.cmcGE5/ExileTag=GodrickDonor>
 S:Mode$ Continuous | Affected$ Card.Self | EffectZone$ Battlefield | GainsAbilitiesOfDefined$ CastSA>ExiledCost_GodrickDonor | GainsTriggerAbsOfDefined$ CastSA>ExiledCost_GodrickDonor | Description$ This creature has all activated and triggered abilities of the creature card exiled to cast it.

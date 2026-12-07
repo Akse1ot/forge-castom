@@ -1,5 +1,5 @@
 Name:Hornsent
-ManaCost:2 G
+ManaCost:1 G G
 Types:Legendary Creature Hornsent Warrior
 PT:3/2
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Enchantment.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever an enchantment you control enters, create a Rune token.

@@ -1,286 +1,286 @@
 //Rank|Name|Rarity|Set
 #1|Elemer of the Briar|U|ERLB
 #2|Lunar Princess Ranni|M|ERLB
-#3|Knights Lightning Spear|R|ERLB
-#4|Mohg, The Omen|M|ERLB
+#3|Mohg, The Omen|M|ERLB
+#4|Knights Lightning Spear|R|ERLB
 #5|Gurranq, Beast Clergyman|M|ERLB
 #6|Godfrey, First Elden Lord|M|ERLB
-#7|Godwyn Prince of Death|R|ERLB
-#8|Night of Black Knives|R|ERLB
-#9|Knight Bernahl|U|ERLB
+#7|Night of Black Knives|R|ERLB
+#8|Godwyn Prince of Death|M|ERLB
+#9|Metyr Mother of Fingers|R|ERLB
 #10|Trusty Patches|R|ERLB
 #11|Divest From Grace|R|ERLB
-#12|Festering Fingerprint Vyke|R|ERLB
-#13|Metyr Mother of Fingers|R|ERLB
-#14|Divine Beast Dancing Lion|R|ERLB
-#15|Romina Saint of the Bud|R|ERLB
-#16|Miquella's Charm|U|ERLB
-#17|Godrick the Grafted|M|ERLB
-#18|Blaidd the Half-Wolf|R|ERLB
-#19|Blasphemous Blade|R|ERLB
-#20|Dark Moon Greatsword|R|ERLB
-#21|Meteorite of Astel|U|ERLB
-#22|Ancient Dragon Lansseax|R|ERLB
-#23|Putrescent Knight|R|ERLB
-#24|Scadutree Avatar|R|ERLB
-#25|Regal Ancestor Spirit|R|ERLB
-#26|Margit the Fell Omen|M|ERLB
-#27|Fia Deathbed Companion|R|ERLB
-#28|Fire Giant|R|ERLB
-#29|Starscourge Radahn|M|ERLB
+#12|Divine Beast Dancing Lion|R|ERLB
+#13|Miquella's Charm|U|ERLB
+#14|Knight Bernahl|U|ERLB
+#15|Godrick the Grafted|M|ERLB
+#16|Blasphemous Blade|R|ERLB
+#17|Meteorite of Astel|U|ERLB
+#18|Festering Fingerprint Vyke|R|ERLB
+#19|Dark Moon Greatsword|R|ERLB
+#20|Scadutree Avatar|R|ERLB
+#21|Margit the Fell Omen|M|ERLB
+#22|Bayle the Dread|R|ERLB
+#23|Erdtree Avatar|U|ERLB
+#24|Messmer the Impaler|M|ERLB
+#25|The Elden Ring|M|ERLB
+#26|Romina Saint of the Bud|R|ERLB
+#27|Blaidd the Half-Wolf|R|ERLB
+#28|Ancient Dragon Lansseax|R|ERLB
+#29|Regal Ancestor Spirit|R|ERLB
 #30|D, Hunter of the Dead|R|ERLB
 #31|Flame of the Fell God|U|ERLB
-#32|Stars of Ruin|U|ERLB
-#33|Bayle the Dread|R|ERLB
-#34|Astel Naturalborn of the Void|R|ERLB
-#35|Erdtree Avatar|U|ERLB
-#36|Kindly Miquella, the Unalloyed|M|ERLB
-#37|Hornsent|U|ERLB
-#38|Ranni's Dark Moon|U|ERLB
-#39|St Trinas Smile|U|ERLB
-#40|Messmer the Impaler|M|ERLB
-#41|Malenia, Blade of Miquella|M|ERLB
-#42|Cleanrot Knight Finlay|U|ERLB
-#43|Tibia Mariner|U|ERLB
-#44|Lichdragon Fortissax|R|ERLB
-#45|Sir Ansbach Pureblood Knight|R|ERLB
-#46|Unendurable Frenzy|U|ERLB
-#47|The Elden Ring|M|ERLB
-#48|Nepheli Loux Warrior|U|ERLB
-#49|Black Flame|C|ERLB
-#50|Great Wyrm Theodorix|U|ERLB
-#51|Two Fingers|R|ERLB
-#52|Ruins Greatsword|U|ERLB
-#53|Tanith of the Volcano Manor|U|ERLB
-#54|Preceptor Seluvis|U|ERLB
-#55|God-Devouring Serpent|M|ERLB
-#56|The Loathsome Dung Eater|R|ERLB
-#57|Frenzied Burst|C|ERLB
-#58|Queen Marika the Eternal|M|ERLB
-#59|Evergaol|C|ERLB
-#60|Rellana Twin Moon Knight|R|ERLB
-#61|Crucible Knight Devonia|R|ERLB
-#62|Glintstone Dragon Adula|U|ERLB
-#63|Foreboding Bloodstain|C|ERLB
-#64|Decaying Ekzykes|U|ERLB
-#65|Rivers of Blood|R|ERLB
-#66|Those Who Live in Death|U|ERLB
-#67|Full-Grown Fallingstar Beast|U|ERLB
-#68|Briars of Sin|C|ERLB
-#69|Rennala, Birthing Anew|M|ERLB
-#70|Ymir Mother of Fingers|R|ERLB
-#71|Igon Drake Warrior|U|ERLB
-#72|Aspects of the Crucible Horn|C|ERLB
-#73|Borealis the Freezing Fog|U|ERLB
-#74|Eternal Darkness|C|ERLB
-#75|Comet Azur|R|ERLB
-#76|Sword of Night and Flame|R|ERLB
-#77|Melina, Kindling Maiden|M|ERLB
-#78|Law of Regression|U|ERLB
-#79|Dragonkin Soldier of Nokstella|U|ERLB
-#80|Midra Lord of Frenzied Flame|R|ERLB
-#81|Spiritcaller Snail|R|ERLB
-#82|Shabriri Chaos Incarnate|M|ERLB
-#83|Dragonlord Placidusax|M|ERLB
-#84|Golden Summon Sign|C|ERLB
-#85|Radahns Great Rune|R|ERLB
-#86|Royal Knights Resolve|U|ERLB
-#87|The Shattering|R|ERLB
-#88|Hoarah Loux' Earthshaker|U|ERLB
-#89|Sacred Relic Sword|R|ERLB
-#90|Elden Stars|U|ERLB
-#91|Assassins Gambit|C|ERLB
-#92|Litany of Proper Death|C|ERLB
-#93|Latenna the Albinauric|U|ERLB
-#94|Rya the Scout|U|ERLB
-#95|Shatter the Elden Ring|U|ERLB
-#96|White Mask Varre|U|ERLB
-#97|Aging Untouchable|U|ERLB
-#98|Moore of the Forager Brood|U|ERLB
-#99|Frenzied Giant Rat|C|ERLB
-#100|Commander Gaius|R|ERLB
-#101|Bloodhounds Fang|C|ERLB
-#102|Bloodboon|U|ERLB
-#103|Mohgs Great Rune|R|ERLB
-#104|Roderika the Spirit Tuner|U|ERLB
-#105|Rannis Great Rune|R|ERLB
-#106|Sorceress Sellen|U|ERLB
-#107|Thiollier|U|ERLB
-#108|Hoarfrost Stomp|C|ERLB
-#109|Commanders Standard|U|ERLB
-#110|Elder Dragon Greyoll|U|ERLB
-#111|Godslayer's Greatsword|U|ERLB
-#112|Lone Wolves|C|ERLB
-#113|Furnace Golem|C|ERLB
-#114|Rugalea the Great Red Bear|U|ERLB
-#115|Morgotts Great Rune|R|ERLB
-#116|Nagakiba|C|ERLB
-#117|Royal Revenant|U|ERLB
-#118|Erdtrees Favor|R|ERLB
-#119|Giant Rune Bear|C|ERLB
-#120|Godskin Apostle|U|ERLB
-#121|Destined Death|R|ERLB
-#122|Malenias Great Rune|R|ERLB
-#123|Sir Gideon Ofnir the All Knowing|R|ERLB
-#124|Black Flame Ritual|U|ERLB
-#125|Great Rune of the Unborn|R|ERLB
-#126|Crystalian|C|ERLB
-#127|Death Rite Bird|U|ERLB
-#128|Discus of Light|C|ERLB
-#129|Phase Change|R|ERLB
-#130|Ancestral Follower|C|ERLB
-#131|Rykards Great Rune|R|ERLB
-#132|Guard Counter|R|ERLB
-#133|Nights Cavalry|C|ERLB
-#134|Giant Spider Scorpion|C|ERLB
-#135|Blessings of the Erdtree|R|ERLB
-#136|Roundtable Hold|R|ERLB
-#137|Forge of the Giants|R|ERLB
-#138|Fingercreeper|C|ERLB
-#139|The Crucible of Life|U|ERLB
-#140|Miquellas Great Rune|R|ERLB
-#141|The Moonveil|U|ERLB
-#142|Golden Hippopotamus|C|ERLB
-#143|Divine Tower|R|ERLB
-#144|War Counselor Iji|U|ERLB
-#145|Golden Vow|U|ERLB
-#146|Moon of Nokstella|R|ERLB
-#147|Witch hunter Jerren|U|ERLB
-#148|Needle Knight Leda|R|ERLB
-#149|Giant Hunt|C|ERLB
-#150|Spellblade Rogier|U|ERLB
-#151|Redmane Freyja|U|ERLB
-#152|Bestial Sling|U|ERLB
-#153|Cherishing Fingers|U|ERLB
-#154|Swordhand of Night Jolan|U|ERLB
-#155|Godricks Great Rune|R|ERLB
-#156|Tree Sentinel|U|ERLB
+#32|Malenia, Blade of Miquella|M|ERLB
+#33|Tanith of the Volcano Manor|U|ERLB
+#34|Fia Deathbed Companion|R|ERLB
+#35|Starscourge Radahn|M|ERLB
+#36|Tibia Mariner|U|ERLB
+#37|Nepheli Loux Warrior|U|ERLB
+#38|Rennala, Birthing Anew|M|ERLB
+#39|Spiritcaller Snail|R|ERLB
+#40|Fire Giant|R|ERLB
+#41|Cleanrot Knight Finlay|U|ERLB
+#42|Unendurable Frenzy|U|ERLB
+#43|Black Flame|C|ERLB
+#44|Two Fingers|R|ERLB
+#45|God-Devouring Serpent|M|ERLB
+#46|Frenzied Burst|C|ERLB
+#47|Evergaol|C|ERLB
+#48|Rivers of Blood|R|ERLB
+#49|Ymir Mother of Fingers|R|ERLB
+#50|Kindly Miquella, the Unalloyed|M|ERLB
+#51|Ranni's Dark Moon|U|ERLB
+#52|Preceptor Seluvis|U|ERLB
+#53|Stars of Ruin|U|ERLB
+#54|Astel Naturalborn of the Void|R|ERLB
+#55|Hornsent|U|ERLB
+#56|Lichdragon Fortissax|R|ERLB
+#57|Queen Marika the Eternal|M|ERLB
+#58|Rellana Twin Moon Knight|R|ERLB
+#59|Crucible Knight Devonia|R|ERLB
+#60|Borealis the Freezing Fog|U|ERLB
+#61|The Shattering|R|ERLB
+#62|White Mask Varre|U|ERLB
+#63|Rugalea the Great Red Bear|U|ERLB
+#64|Erdtrees Favor|R|ERLB
+#65|St Trinas Smile|U|ERLB
+#66|Sir Ansbach Pureblood Knight|R|ERLB
+#67|Great Wyrm Theodorix|U|ERLB
+#68|The Loathsome Dung Eater|R|ERLB
+#69|Foreboding Bloodstain|C|ERLB
+#70|Those Who Live in Death|U|ERLB
+#71|Melina, Kindling Maiden|M|ERLB
+#72|Midra Lord of Frenzied Flame|R|ERLB
+#73|Hoarah Loux' Earthshaker|U|ERLB
+#74|Assassins Gambit|C|ERLB
+#75|Latenna the Albinauric|U|ERLB
+#76|Moore of the Forager Brood|U|ERLB
+#77|Frenzied Giant Rat|C|ERLB
+#78|Commanders Standard|U|ERLB
+#79|Banished Knight Oleg|U|ERLB
+#80|Ruins Greatsword|U|ERLB
+#81|Igon Drake Warrior|U|ERLB
+#82|Sword of Night and Flame|R|ERLB
+#83|Shabriri Chaos Incarnate|M|ERLB
+#84|Royal Knights Resolve|U|ERLB
+#85|Bloodhounds Fang|C|ERLB
+#86|Royal Revenant|U|ERLB
+#87|Needle Knight Leda|R|ERLB
+#88|Full-Grown Fallingstar Beast|U|ERLB
+#89|Briars of Sin|C|ERLB
+#90|Aspects of the Crucible Horn|C|ERLB
+#91|Dragonkin Soldier of Nokstella|U|ERLB
+#92|Sacred Relic Sword|R|ERLB
+#93|Godslayer's Greatsword|U|ERLB
+#94|Lone Wolves|C|ERLB
+#95|Nagakiba|C|ERLB
+#96|Putrescent Knight|R|ERLB
+#97|Law of Regression|U|ERLB
+#98|Golden Summon Sign|C|ERLB
+#99|Rya the Scout|U|ERLB
+#100|Shatter the Elden Ring|U|ERLB
+#101|Hoarfrost Stomp|C|ERLB
+#102|Morgotts Great Rune|R|ERLB
+#103|Nights Cavalry|C|ERLB
+#104|Redmane Freyja|U|ERLB
+#105|Radahns Great Rune|R|ERLB
+#106|Aging Untouchable|U|ERLB
+#107|Mohgs Great Rune|R|ERLB
+#108|Rannis Great Rune|R|ERLB
+#109|Giant Rune Bear|C|ERLB
+#110|Death Rite Bird|U|ERLB
+#111|Ancestral Follower|C|ERLB
+#112|Rykards Great Rune|R|ERLB
+#113|Golden Hippopotamus|C|ERLB
+#114|Divine Tower|R|ERLB
+#115|Swordhand of Night Jolan|U|ERLB
+#116|Lions Claw|C|ERLB
+#117|Crumbling Farum Azula|U|ERLB
+#118|Minor Erdtree|U|ERLB
+#119|Comet Azur|R|ERLB
+#120|Elden Stars|U|ERLB
+#121|Litany of Proper Death|C|ERLB
+#122|Commander Gaius|R|ERLB
+#123|Sorceress Sellen|U|ERLB
+#124|Godskin Apostle|U|ERLB
+#125|Black Flame Ritual|U|ERLB
+#126|Forge of the Giants|R|ERLB
+#127|Fingercreeper|C|ERLB
+#128|The Crucible of Life|U|ERLB
+#129|The Moonveil|U|ERLB
+#130|Bestial Sling|U|ERLB
+#131|Tree Sentinel|U|ERLB
+#132|Aspects of the Crucible Breath|C|ERLB
+#133|The Erdtree|R|ERLB
+#134|Raya Lucaria|R|ERLB
+#135|Caria Manor|U|ERLB
+#136|Deeproot Depths|U|ERLB
+#137|Jagged Peak|U|ERLB
+#138|Mohgwyn Palace|U|ERLB
+#139|Shadow Keep|U|ERLB
+#140|Swamp of Aeonia|U|ERLB
+#141|The Haligtree|U|ERLB
+#142|Volcano Manor|U|ERLB
+#143|Torrent the Spectral Steed|U|ERLB
+#144|Second-Generation Albinauric|C|ERLB
+#145|Royal Knight Loretta|U|ERLB
+#146|Decaying Ekzykes|U|ERLB
+#147|Eternal Darkness|C|ERLB
+#148|Bloodboon|U|ERLB
+#149|Roderika the Spirit Tuner|U|ERLB
+#150|Furnace Golem|C|ERLB
+#151|Destined Death|R|ERLB
+#152|Malenias Great Rune|R|ERLB
+#153|Great Rune of the Unborn|R|ERLB
+#154|Phase Change|R|ERLB
+#155|Giant Spider Scorpion|C|ERLB
+#156|Giant Hunt|C|ERLB
 #157|Giant Chariot|U|ERLB
-#158|Aspects of the Crucible Breath|C|ERLB
-#159|Wormface|C|ERLB
-#160|Red Wolf of Radagon|C|ERLB
-#161|The Scadutree|R|ERLB
-#162|Bloodfiend Hexer|C|ERLB
-#163|Lorettas Greatbow|C|ERLB
-#164|Ghostflame Dragon|C|ERLB
-#165|Millicent Prosthesis Wearer|U|ERLB
-#166|Divine Beast Tornado|U|ERLB
-#167|Search for Nokron|C|ERLB
-#168|Flame Grant me Strength|U|ERLB
-#169|Mine, and Mine Alone|U|ERLB
-#170|Miranda the Blighted Bloom|U|ERLB
-#171|Founding Rain of Stars|U|ERLB
-#172|The Erdtree|R|ERLB
-#173|Rick, Soldier of God|U|ERLB
-#174|Finger Reader Enia|R|ERLB
-#175|Lions Claw|C|ERLB
-#176|Raya Lucaria|R|ERLB
-#177|Flask of Wondrous Physick|U|ERLB
+#158|The Scadutree|R|ERLB
+#159|Lorettas Greatbow|C|ERLB
+#160|Gravebird|C|ERLB
+#161|Black Knife Tiche|R|ERLB
+#162|Mad pumpkin Head|C|ERLB
+#163|Divine Beast Warrior|C|ERLB
+#164|Bloodhound Knight|C|ERLB
+#165|Demi Human Chief|C|ERLB
+#166|Fire Knight Queelign|U|ERLB
+#167|Commander O'Neil|U|ERLB
+#168|Overrun Ruins|C|ERLB
+#169|Glintstone Dragon Adula|U|ERLB
+#170|Dragonlord Placidusax|M|ERLB
+#171|Elder Dragon Greyoll|U|ERLB
+#172|Crystalian|C|ERLB
+#173|Miquellas Great Rune|R|ERLB
+#174|Godricks Great Rune|R|ERLB
+#175|Flame Grant me Strength|U|ERLB
+#176|Miranda the Blighted Bloom|U|ERLB
+#177|Rick, Soldier of God|U|ERLB
 #178|Guidance of Grace|U|ERLB
-#179|Night Maidens Mist|C|ERLB
-#180|Banished Knight Oleg|U|ERLB
-#181|Gravebird|C|ERLB
-#182|Valiant Gargoyle|C|ERLB
-#183|Black Knife Tiche|R|ERLB
-#184|Grafted Blade Greatsword|U|ERLB
-#185|Lord of Bloods Exultation|U|ERLB
-#186|Pest Threads|U|ERLB
-#187|Ancient Hero of Zamor|C|ERLB
-#188|Caria Manor|U|ERLB
-#189|Crumbling Farum Azula|U|ERLB
-#190|Deeproot Depths|U|ERLB
-#191|Jagged Peak|U|ERLB
-#192|Minor Erdtree|U|ERLB
-#193|Mohgwyn Palace|U|ERLB
-#194|Shadow Keep|U|ERLB
-#195|Swamp of Aeonia|U|ERLB
-#196|The Haligtree|U|ERLB
-#197|Volcano Manor|U|ERLB
-#198|Depraved Perfumer|C|ERLB
-#199|Beastman of Farum Azula|C|ERLB
-#200|Torrent the Spectral Steed|U|ERLB
-#201|Rune Arc|C|ERLB
-#202|Kindred of Rots Exultation|U|ERLB
-#203|Messmer's Black Knight|C|ERLB
+#179|Grafted Scion|C|ERLB
+#180|Crucible Knight Ordovis|U|ERLB
+#181|Jar Innards|C|ERLB
+#182|Kindred of Rot|C|ERLB
+#183|Myriad Dungeons|C|ERLB
+#184|Thiollier|U|ERLB
+#185|Sir Gideon Ofnir the All Knowing|R|ERLB
+#186|Golden Vow|U|ERLB
+#187|Spellblade Rogier|U|ERLB
+#188|Wormface|C|ERLB
+#189|Bloodfiend Hexer|C|ERLB
+#190|Ghostflame Dragon|C|ERLB
+#191|Rune Arc|C|ERLB
+#192|Kindred of Rots Exultation|U|ERLB
+#193|Messmer's Black Knight|C|ERLB
+#194|Monstrous Crow|C|ERLB
+#195|Nightmaiden and Swordstress|C|ERLB
+#196|Skeletal Militiamen|C|ERLB
+#197|Golden Halberd|C|ERLB
+#198|Chanting Winged Dame|C|ERLB
+#199|The Radahn Festival|R|ERLB
+#200|War Counselor Iji|U|ERLB
+#201|Witch hunter Jerren|U|ERLB
+#202|Grafted Blade Greatsword|U|ERLB
+#203|Ancient Hero of Zamor|C|ERLB
 #204|Seppuku|C|ERLB
-#205|Grafted Scion|C|ERLB
-#206|Brother Corhyn|U|ERLB
-#207|Crucible Knight Ordovis|U|ERLB
-#208|Monstrous Crow|C|ERLB
-#209|Hyetta, Lightseeker|U|ERLB
-#210|The Ever Brilliant Goldmask|R|ERLB
-#211|Jagged Peak Drakes|C|ERLB
-#212|Aspects of the Crucible Bloom|C|ERLB
-#213|Second-Generation Albinauric|C|ERLB
-#214|Liurnian Giant Crab|C|ERLB
-#215|Mad pumpkin Head|C|ERLB
-#216|Royal Knight Loretta|U|ERLB
-#217|Nightmaiden and Swordstress|C|ERLB
-#218|Smithing Master Hewg|U|ERLB
-#219|Rotten Stray|C|ERLB
-#220|Divine Beast Warrior|C|ERLB
-#221|Inescapable Frenzy|U|ERLB
-#222|Gowry Sage of Rot|U|ERLB
-#223|Leyndell|R|ERLB
-#224|Ulcerated Tree Spirit|C|ERLB
-#225|Miriel Pastor of Vows|U|ERLB
-#226|Jar Innards|C|ERLB
-#227|Skeletal Militiamen|C|ERLB
-#228|Bloodhound Knight|C|ERLB
-#229|Mimic Tear|M|ERLB
-#230|Godfrey Icon|U|ERLB
-#231|Leonine Misbegotten|C|ERLB
-#232|Demi Human Chief|C|ERLB
-#233|Blackguard Big Boggart|U|ERLB
-#234|Kindred of Rot|C|ERLB
-#235|Fire Knight Queelign|U|ERLB
-#236|Monstrous Dog|C|ERLB
-#237|Finger Severer|C|ERLB
-#238|Golden Halberd|C|ERLB
-#239|Revered Spirit Ash|U|ERLB
-#240|Commander O'Neil|U|ERLB
-#241|Overrun Ruins|C|ERLB
-#242|Gate of Divinity|R|ERLB
-#243|Golden Parry|C|ERLB
-#244|Cemetery Shade|C|ERLB
-#245|Grave Warden Duelist|C|ERLB
-#246|Chanting Winged Dame|C|ERLB
-#247|Lion Guardian|C|ERLB
-#248|Fanged Imps|C|ERLB
-#249|Quickstep|C|ERLB
-#250|Merchant Kale|U|ERLB
-#251|Oracle Envoy|C|ERLB
-#252|Sorcerer Thops|U|ERLB
-#253|Myriad Dungeons|C|ERLB
-#254|Iron Fist Alexander|U|ERLB
-#255|Warhawk|C|ERLB
-#256|Sages Rise|C|ERLB
-#257|Man-Serpent|C|ERLB
-#258|Euporia|U|ERLB
-#259|The Radahn Festival|R|ERLB
-#260|The Nameless Tarnished|M|ERLB
-#261|Dryleaf Dane|U|ERLB
-#262|Aged Ones Exultation|U|ERLB
-#263|Glintstone Sorcerer|C|ERLB
-#264|Alabaster Lord|C|ERLB
-#265|Erdtree Burial Watchdog|C|ERLB
-#266|Spirit Calling Bell|U|ERLB
-#267|Scarlet Aeonia|U|ERLB
-#268|Flask of Crimson Tears|U|ERLB
-#269|Spirit Jellyfish|C|ERLB
-#270|Finger Maiden|C|ERLB
-#271|Guardian Golem|U|ERLB
-#272|Walking Mausoleum|U|ERLB
-#273|Flame Chariot|C|ERLB
-#274|Radagon Icon|R|ERLB
-#275|Marika's Soreseal|R|ERLB
-#276|Horned Shaman|C|ERLB
-#277|Grand Lift|R|ERLB
-#278|Boc the Seamster|U|ERLB
-#279|Greatblade Phalanx|C|ERLB
-#280|Abductor Virgin|C|ERLB
-#281|Site of Grace|C|ERLB
-#282|Dragoncrest Greatshield Talisman|U|ERLB
-#283|Dragon Communion|R|ERLB
-#284|Burning the Erdtree|R|ERLB
-#285|Four Belfries|R|ERLB
+#205|Rotten Stray|C|ERLB
+#206|Miriel Pastor of Vows|U|ERLB
+#207|Leonine Misbegotten|C|ERLB
+#208|Monstrous Dog|C|ERLB
+#209|Sages Rise|C|ERLB
+#210|Discus of Light|C|ERLB
+#211|Blessings of the Erdtree|R|ERLB
+#212|Moon of Nokstella|R|ERLB
+#213|Cherishing Fingers|U|ERLB
+#214|Red Wolf of Radagon|C|ERLB
+#215|Divine Beast Tornado|U|ERLB
+#216|Mine, and Mine Alone|U|ERLB
+#217|Founding Rain of Stars|U|ERLB
+#218|Flask of Wondrous Physick|U|ERLB
+#219|Valiant Gargoyle|C|ERLB
+#220|Pest Threads|U|ERLB
+#221|Depraved Perfumer|C|ERLB
+#222|Hyetta, Lightseeker|U|ERLB
+#223|Smithing Master Hewg|U|ERLB
+#224|Leyndell|R|ERLB
+#225|Grave Warden Duelist|C|ERLB
+#226|Guard Counter|R|ERLB
+#227|Roundtable Hold|R|ERLB
+#228|Search for Nokron|C|ERLB
+#229|Finger Reader Enia|R|ERLB
+#230|Lord of Bloods Exultation|U|ERLB
+#231|Beastman of Farum Azula|C|ERLB
+#232|Jagged Peak Drakes|C|ERLB
+#233|Aspects of the Crucible Bloom|C|ERLB
+#234|Liurnian Giant Crab|C|ERLB
+#235|Inescapable Frenzy|U|ERLB
+#236|Godfrey Icon|U|ERLB
+#237|Gate of Divinity|R|ERLB
+#238|Merchant Kale|U|ERLB
+#239|Brother Corhyn|U|ERLB
+#240|Gowry Sage of Rot|U|ERLB
+#241|Ulcerated Tree Spirit|C|ERLB
+#242|Revered Spirit Ash|U|ERLB
+#243|Oracle Envoy|C|ERLB
+#244|Man-Serpent|C|ERLB
+#245|Dryleaf Dane|U|ERLB
+#246|Spirit Jellyfish|C|ERLB
+#247|Night Maidens Mist|C|ERLB
+#248|Blackguard Big Boggart|U|ERLB
+#249|Finger Severer|C|ERLB
+#250|Cemetery Shade|C|ERLB
+#251|Iron Fist Alexander|U|ERLB
+#252|Warhawk|C|ERLB
+#253|Aged Ones Exultation|U|ERLB
+#254|Site of Grace|C|ERLB
+#255|Millicent Prosthesis Wearer|U|ERLB
+#256|Fanged Imps|C|ERLB
+#257|Sorcerer Thops|U|ERLB
+#258|Greatblade Phalanx|C|ERLB
+#259|The Ever Brilliant Goldmask|R|ERLB
+#260|Golden Parry|C|ERLB
+#261|Lion Guardian|C|ERLB
+#262|Quickstep|C|ERLB
+#263|Euporia|U|ERLB
+#264|Glintstone Sorcerer|C|ERLB
+#265|Spirit Calling Bell|U|ERLB
+#266|Alabaster Lord|C|ERLB
+#267|Erdtree Burial Watchdog|C|ERLB
+#268|Finger Maiden|C|ERLB
+#269|Horned Shaman|C|ERLB
+#270|Mimic Tear|M|ERLB
+#271|Abductor Virgin|C|ERLB
+#272|Scarlet Aeonia|U|ERLB
+#273|Flask of Crimson Tears|U|ERLB
+#274|Boc the Seamster|U|ERLB
+#275|Flame Chariot|C|ERLB
+#276|Grand Lift|R|ERLB
+#277|Guardian Golem|U|ERLB
+#278|Dragoncrest Greatshield Talisman|U|ERLB
+#279|Dragon Communion|R|ERLB
+#280|Walking Mausoleum|U|ERLB
+#281|Radagon Icon|R|ERLB
+#282|Burning the Erdtree|R|ERLB
+#283|Four Belfries|R|ERLB
+#284|Marika's Soreseal|R|ERLB
+#285|The Nameless Tarnished|M|ERLB

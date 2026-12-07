@@ -34,291 +34,291 @@ Replace=.065F Rare:fromSheet("ERLB cards")
 Replace=.011F Mythic:fromSheet("ERLB cards")
 
 [cards]
-1 C Ancient Hero of Zamor
-2 U Banished Knight Oleg
-3 U Borealis the Freezing Fog
-4 U Brother Corhyn
-5 R D, Hunter of the Dead
-6 C Discus of Light
+1 C Ancient Hero of Zamor @FROMSOFTWARE
+2 U Banished Knight Oleg @Tukumo99
+3 U Borealis the Freezing Fog @FROMSOFTWARE
+4 U Brother Corhyn @Momoti
+5 R D, Hunter of the Dead @@CleoNaturin
+6 C Discus of Light @FROMSOFTWARE
 7 R Divest From Grace
-8 U Dryleaf Dane
-9 M The Elden Ring
-10 U Elden Stars
-11 U Euporia
-12 R The Ever Brilliant Goldmask
-13 C Evergaol
-14 C Finger Maiden
-15 U Fire Knight Queelign
-16 C Golden Parry
-17 U Golden Vow
-18 R Guard Counter
-19 M Gurranq, Beast Clergyman
-20 C Horned Shaman
-21 U Law of Regression
-22 C Lion Guardian
-23 C Litany of Proper Death
-24 C Lone Wolves
-25 R Marika's Soreseal
-26 C Messmer's Black Knight
-27 C Nagakiba
-28 R Needle Knight Leda
-29 C Oracle Envoy
-30 U Rick, Soldier of God
-31 U Royal Knights Resolve
-32 R Sacred Relic Sword
-33 U Shatter the Elden Ring
-34 U Smithing Master Hewg
-35 C Spirit Jellyfish
-36 U Tree Sentinel
-37 C Valiant Gargoyle
-38 C Warhawk
-39 C Alabaster Lord
-40 C Assassins Gambit
-41 R Blaidd the Half-Wolf
-42 C Chanting Winged Dame
-43 U Cherishing Fingers
-44 R Comet Azur
-45 U Crucible Knight Ordovis
-46 C Crystalian
-47 R Dark Moon Greatsword
-48 C Eternal Darkness
-49 U Founding Rain of Stars
-50 U Glintstone Dragon Adula
-51 C Glintstone Sorcerer
-52 C Greatblade Phalanx
-53 C Hoarfrost Stomp
-54 C Liurnian Giant Crab
-55 C Lorettas Greatbow
-56 M Mimic Tear
-57 U Miquella's Charm
-58 C Monstrous Crow
-59 R Moon of Nokstella
-60 U The Moonveil
-61 C Nightmaiden and Swordstress
-62 R Phase Change
-63 U Preceptor Seluvis
-64 C Quickstep
-65 R Radagon Icon
-66 U Royal Knight Loretta
-67 C Search for Nokron
-68 C Second-Generation Albinauric
-69 U Sorcerer Thops
-70 U Spellblade Rogier
-71 U St Trinas Smile
-72 U Swordhand of Night Jolan
-73 U Thiollier
-74 U War Counselor Iji
-75 R Ymir Mother of Fingers
-76 U Aging Untouchable
-77 C Black Flame
-78 U Black Flame Ritual
-79 R Black Knife Tiche
-80 U Blackguard Big Boggart
-81 C Bloodfiend Hexer
-82 C Briars of Sin
-83 C Cemetery Shade
-84 U Death Rite Bird
-85 U Decaying Ekzykes
-86 C Depraved Perfumer
-87 C Foreboding Bloodstain
-88 C Frenzied Giant Rat
-89 C Ghostflame Dragon
-90 U Godskin Apostle
-91 R Godwyn Prince of Death
-92 U Gowry Sage of Rot
-93 C Gravebird
-94 C Kindred of Rot
-95 R Lichdragon Fortissax
-96 U Lord of Bloods Exultation
-97 U Millicent Prosthesis Wearer
-98 U Mine, and Mine Alone
-99 C Night Maidens Mist
-100 R Night of Black Knives
-101 C Nights Cavalry
-102 R Putrescent Knight
-103 U Ranni's Dark Moon
-104 U Royal Revenant
-105 C Seppuku
-106 R The Shattering
-107 R Sir Ansbach Pureblood Knight
-108 C Skeletal Militiamen
-109 U Those Who Live in Death
-110 R Trusty Patches
-111 U Unendurable Frenzy
-112 C Wormface
-113 U Aged Ones Exultation
-114 C Aspects of the Crucible Breath
-115 R Bayle the Dread
-116 C Beastman of Farum Azula
-117 U Bloodboon
-118 C Bloodhound Knight
-119 C Bloodhounds Fang
-120 R Burning the Erdtree
-121 U Commander O'Neil
-122 C Demi Human Chief
-123 R Dragon Communion
-124 U Elemer of the Briar
-125 R Fire Giant
-126 C Flame Chariot
-127 U Flame Grant me Strength
-128 U Flame of the Fell God
-129 C Frenzied Burst
-130 C Furnace Golem
-131 C Giant Hunt
-132 C Grave Warden Duelist
-133 U Great Wyrm Theodorix
-134 U Hyetta, Lightseeker
-135 U Igon Drake Warrior
-136 U Inescapable Frenzy
-137 C Jagged Peak Drakes
-138 R Knights Lightning Spear
-139 C Leonine Misbegotten
-140 C Mad pumpkin Head
-141 C Man-Serpent
-142 M Mohg, The Omen
-143 C Red Wolf of Radagon
-144 U Redmane Freyja
-145 R Rivers of Blood
-146 U Ruins Greatsword
-147 U Tanith of the Volcano Manor
-148 U Witch hunter Jerren
-149 C Ancestral Follower
-150 C Aspects of the Crucible Bloom
-151 C Aspects of the Crucible Horn
-152 U Bestial Sling
-153 R Blasphemous Blade
-154 R Blessings of the Erdtree
-155 U Boc the Seamster
-156 U Divine Beast Tornado
-157 C Divine Beast Warrior
-158 U Elder Dragon Greyoll
-159 C Fingercreeper
-160 U Full-Grown Fallingstar Beast
-161 C Giant Rune Bear
-162 C Giant Spider Scorpion
-163 C Golden Hippopotamus
-164 C Golden Summon Sign
-165 C Grafted Scion
-166 U Hoarah Loux' Earthshaker
-167 U Hornsent
-168 C Jar Innards
-169 U Kindred of Rots Exultation
-170 C Lions Claw
-171 R Metyr Mother of Fingers
-172 U Miranda the Blighted Bloom
-173 U Miriel Pastor of Vows
-174 C Monstrous Dog
-175 U Moore of the Forager Brood
-176 U Pest Threads
-177 R Regal Ancestor Spirit
-178 C Rotten Stray
-179 U Rya the Scout
-180 R Scadutree Avatar
-181 U Torrent the Spectral Steed
-182 C Ulcerated Tree Spirit
-183 M Kindly Miquella, the Unalloyed
-184 U Revered Spirit Ash
-185 U Roderika the Spirit Tuner
-186 R Spiritcaller Snail
-187 R Astel Naturalborn of the Void
-188 M Lunar Princess Ranni
-189 U Sorceress Sellen
-190 U Stars of Ruin
-191 R Festering Fingerprint Vyke
-192 U Merchant Kale
-193 R Midra Lord of Frenzied Flame
-194 M Shabriri Chaos Incarnate
-195 U White Mask Varre
-196 M God-Devouring Serpent
-197 U Nepheli Loux Warrior
-198 R The Radahn Festival
-199 U Rugalea the Great Red Bear
-200 U Erdtree Avatar
-201 R Erdtrees Favor
-202 M Godfrey, First Elden Lord
-203 U Guidance of Grace
-204 M Margit the Fell Omen
-205 R Two Fingers
-206 R Fia Deathbed Companion
-207 R Finger Reader Enia
-208 U Godslayer's Greatsword
-209 U Tibia Mariner
-210 U Dragonkin Soldier of Nokstella
-211 U Meteorite of Astel
-212 R Rellana Twin Moon Knight
-213 R Sword of Night and Flame
-214 U Cleanrot Knight Finlay
-215 M Godrick the Grafted
-216 R The Loathsome Dung Eater
-217 R Romina Saint of the Bud
-218 U Scarlet Aeonia
-219 R Ancient Dragon Lansseax
-220 U Commanders Standard
-221 U Knight Bernahl
-222 M Malenia, Blade of Miquella
-223 M Messmer the Impaler
-224 R Crucible Knight Devonia
-225 U The Crucible of Life
-226 R Divine Beast Dancing Lion
-227 U Latenna the Albinauric
-228 M Rennala, Birthing Anew
-229 R Commander Gaius
-230 M Dragonlord Placidusax
-231 M Melina, Kindling Maiden
-232 M The Nameless Tarnished
-233 M Queen Marika the Eternal
-234 R Sir Gideon Ofnir the All Knowing
-235 M Starscourge Radahn
-236 C Abductor Virgin
-237 R Destined Death
-238 U Dragoncrest Greatshield Talisman
-239 C Erdtree Burial Watchdog
-240 C Fanged Imps
-241 C Finger Severer
-242 U Flask of Crimson Tears
-243 U Flask of Wondrous Physick
-244 U Giant Chariot
-245 U Godfrey Icon
-246 R Godricks Great Rune
-247 C Golden Halberd
-248 U Grafted Blade Greatsword
-249 R Great Rune of the Unborn
-250 U Guardian Golem
-251 U Iron Fist Alexander
-252 R Malenias Great Rune
-253 R Miquellas Great Rune
-254 R Mohgs Great Rune
-255 R Morgotts Great Rune
-256 R Radahns Great Rune
-257 R Rannis Great Rune
-258 C Rune Arc
-259 R Rykards Great Rune
-260 U Spirit Calling Bell
-261 U Walking Mausoleum
-262 U Caria Manor
-263 U Crumbling Farum Azula
-264 U Deeproot Depths
-265 R Divine Tower
-266 R The Erdtree
-267 R Forge of the Giants
-268 R Four Belfries
-269 R Gate of Divinity
-270 R Grand Lift
-271 U The Haligtree
-272 U Jagged Peak
-273 R Leyndell
-274 U Minor Erdtree
-275 U Mohgwyn Palace
-276 C Myriad Dungeons
-277 C Overrun Ruins
-278 R Raya Lucaria
-279 R Roundtable Hold
-280 C Sages Rise
-281 R The Scadutree
-282 U Shadow Keep
-283 C Site of Grace
-284 U Swamp of Aeonia
-285 U Volcano Manor
+8 U Dryleaf Dane @Senerik
+9 M The Elden Ring @FROMSOFTWARE
+10 U Elden Stars @FROMSOFTWARE
+11 U Euporia @FROMSOFTWARE
+12 R The Ever Brilliant Goldmask @Wanderingwoodzillustrations
+13 C Evergaol @FROMSOFTWARE
+14 C Finger Maiden @FROMSOFTWARE
+15 U Fire Knight Queelign @FROMSOFTWARE
+16 C Golden Parry @FROMSOFTWARE
+17 U Golden Vow @FROMSOFTWARE
+18 R Guard Counter @FROMSOFTWARE
+19 M Gurranq, Beast Clergyman @Kunaru
+20 C Horned Shaman @FROMSOFTWARE
+21 U Law of Regression @FROMSOFTWARE
+22 C Lion Guardian @FROMSOFTWARE
+23 C Litany of Proper Death @FROMSOFTWARE
+24 C Lone Wolves @FROMSOFTWARE
+25 R Marika's Soreseal @FROMSOFTWARE
+26 C Messmer's Black Knight @FROMSOFTWARE
+27 C Nagakiba @FROMSOFTWARE
+28 R Needle Knight Leda @praise_themoon
+29 C Oracle Envoy @FROMSOFTWARE
+30 U Rick, Soldier of God @Groomgrim
+31 U Royal Knights Resolve @FROMSOFTWARE
+32 R Sacred Relic Sword @FROMSOFTWARE
+33 U Shatter the Elden Ring @FROMSOFTWARE
+34 U Smithing Master Hewg @Victor Garcia
+35 C Spirit Jellyfish @FROMSOFTWARE
+36 U Tree Sentinel @Groomgrim
+37 C Valiant Gargoyle @FROMSOFTWARE
+38 C Warhawk @FROMSOFTWARE
+39 C Alabaster Lord @FROMSOFTWARE
+40 C Assassins Gambit @FROMSOFTWARE
+41 R Blaidd the Half-Wolf @Jacknguyenart
+42 C Chanting Winged Dame @FROMSOFTWARE
+43 U Cherishing Fingers @FROMSOFTWARE
+44 R Comet Azur @FROMSOFTWARE
+45 U Crucible Knight Ordovis @FROMSOFTWARE
+46 C Crystalian @FROMSOFTWARE
+47 R Dark Moon Greatsword @FROMSOFTWARE
+48 C Eternal Darkness @FROMSOFTWARE
+49 U Founding Rain of Stars @FROMSOFTWARE
+50 U Glintstone Dragon Adula @FantasyArtistry
+51 C Glintstone Sorcerer @Groomgrim
+52 C Greatblade Phalanx @FROMSOFTWARE
+53 C Hoarfrost Stomp @FROMSOFTWARE
+54 C Liurnian Giant Crab @FROMSOFTWARE
+55 C Lorettas Greatbow @Rydog204
+56 M Mimic Tear @FROMSOFTWARE
+57 U Miquella's Charm @Karasuba Yomi
+58 C Monstrous Crow @FROMSOFTWARE
+59 R Moon of Nokstella @FROMSOFTWARE
+60 U The Moonveil @@Bloodexer
+61 C Nightmaiden and Swordstress @@Batterychugger
+62 R Phase Change @FROMSOFTWARE
+63 U Preceptor Seluvis @@Maryor009
+64 C Quickstep @FROMSOFTWARE
+65 R Radagon Icon @FROMSOFTWARE
+66 U Royal Knight Loretta @FROMSOFTWARE
+67 C Search for Nokron @FROMSOFTWARE
+68 C Second-Generation Albinauric @FROMSOFTWARE
+69 U Sorcerer Thops @FROMSOFTWARE
+70 U Spellblade Rogier @FelixOesinghaus
+71 U St Trinas Smile @FROMSOFTWARE
+72 U Swordhand of Night Jolan @FROMSOFTWARE
+73 U Thiollier @FledgeArt
+74 U War Counselor Iji @Max58Art
+75 R Ymir Mother of Fingers @Garoshu
+76 U Aging Untouchable @FROMSOFTWARE
+77 C Black Flame @FROMSOFTWARE
+78 U Black Flame Ritual @FROMSOFTWARE
+79 R Black Knife Tiche @Martin Le Borgne
+80 U Blackguard Big Boggart @Rioyudha
+81 C Bloodfiend Hexer @FROMSOFTWARE
+82 C Briars of Sin @Ordheistart
+83 C Cemetery Shade @@Theweevilguy
+84 U Death Rite Bird @TheVilebloods
+85 U Decaying Ekzykes @FROMSOFTWARE
+86 C Depraved Perfumer @Zhaoying59
+87 C Foreboding Bloodstain @FROMSOFTWARE
+88 C Frenzied Giant Rat @FROMSOFTWARE
+89 C Ghostflame Dragon @FROMSOFTWARE
+90 U Godskin Apostle @FROMSOFTWARE
+91 M Godwyn Prince of Death @Navy_Raccoon
+92 U Gowry Sage of Rot @Herheim
+93 C Gravebird @FROMSOFTWARE
+94 C Kindred of Rot @FROMSOFTWARE
+95 R Lichdragon Fortissax @DSittaro
+96 U Lord of Bloods Exultation @FROMSOFTWARE
+97 U Millicent Prosthesis Wearer @Jessketchin
+98 U Mine, and Mine Alone @FROMSOFTWARE
+99 C Night Maidens Mist @FROMSOFTWARE
+100 R Night of Black Knives @FROMSOFTWARE
+101 C Nights Cavalry @Shimhao
+102 R Putrescent Knight @FROMSOFTWARE
+103 U Ranni's Dark Moon @FROMSOFTWARE
+104 U Royal Revenant @FROMSOFTWARE
+105 C Seppuku @FROMSOFTWARE
+106 R The Shattering @FROMSOFTWARE
+107 R Sir Ansbach Pureblood Knight @Satoyuki
+108 C Skeletal Militiamen @FROMSOFTWARE
+109 U Those Who Live in Death @FROMSOFTWARE
+110 R Trusty Patches @Kamezaemon
+111 U Unendurable Frenzy @FROMSOFTWARE
+112 C Wormface @Creative Uncut
+113 U Aged Ones Exultation @FROMSOFTWARE
+114 C Aspects of the Crucible Breath @FROMSOFTWARE
+115 R Bayle the Dread @@Shimhao
+116 C Beastman of Farum Azula @FROMSOFTWARE
+117 U Bloodboon @FROMSOFTWARE
+118 C Bloodhound Knight @@Azure_Meraki
+119 C Bloodhounds Fang @FROMSOFTWARE
+120 R Burning the Erdtree @FROMSOFTWARE
+121 U Commander O'Neil @AbdullrahmanHA
+122 C Demi Human Chief @FROMSOFTWARE
+123 R Dragon Communion @FROMSOFTWARE
+124 U Elemer of the Briar @DePietro
+125 R Fire Giant @Shimbao
+126 C Flame Chariot @FROMSOFTWARE
+127 U Flame Grant me Strength @FROMSOFTWARE
+128 U Flame of the Fell God @FROMSOFTWARE
+129 C Frenzied Burst @FROMSOFTWARE
+130 C Furnace Golem @FROMSOFTWARE
+131 C Giant Hunt @FROMSOFTWARE
+132 C Grave Warden Duelist @FROMSOFTWARE
+133 U Great Wyrm Theodorix @FROMSOFTWARE
+134 U Hyetta, Lightseeker @Quort_Knee
+135 U Igon Drake Warrior @Abibibibibibiabigail
+136 U Inescapable Frenzy @FROMSOFTWARE
+137 C Jagged Peak Drakes @FROMSOFTWARE
+138 R Knights Lightning Spear @FROMSOFTWARE
+139 C Leonine Misbegotten @L-Lofte
+140 C Mad pumpkin Head @FROMSOFTWARE
+141 C Man-Serpent @FROMSOFTWARE
+142 M Mohg, The Omen @Rioyudha
+143 C Red Wolf of Radagon @Susante
+144 U Redmane Freyja @Miso Katsu
+145 R Rivers of Blood @FROMSOFTWARE
+146 U Ruins Greatsword @FROMSOFTWARE
+147 U Tanith of the Volcano Manor @Ami Thompson
+148 U Witch hunter Jerren @FROMSOFTWARE
+149 C Ancestral Follower @@Ariamis_Arts
+150 C Aspects of the Crucible Bloom @FROMSOFTWARE
+151 C Aspects of the Crucible Horn @FROMSOFTWARE
+152 U Bestial Sling @FROMSOFTWARE
+153 R Blasphemous Blade @FROMSOFTWARE
+154 R Blessings of the Erdtree @Foxhardt
+155 U Boc the Seamster @Ethanmaldridge
+156 U Divine Beast Tornado @FROMSOFTWARE
+157 C Divine Beast Warrior @@Draw_Souls
+158 U Elder Dragon Greyoll @FROMSOFTWARE
+159 C Fingercreeper @FROMSOFTWARE
+160 U Full-Grown Fallingstar Beast @OvenBakedCheese
+161 C Giant Rune Bear @FROMSOFTWARE
+162 C Giant Spider Scorpion @FROMSOFTWARE
+163 C Golden Hippopotamus @FROMSOFTWARE
+164 C Golden Summon Sign @FROMSOFTWARE
+165 C Grafted Scion @Groomgrimm
+166 U Hoarah Loux' Earthshaker @FROMSOFTWARE
+167 U Hornsent @FROMSOFTWARE
+168 C Jar Innards @FROMSOFTWARE
+169 U Kindred of Rots Exultation @FROMSOFTWARE
+170 C Lions Claw @FROMSOFTWARE
+171 R Metyr Mother of Fingers @剣士
+172 U Miranda the Blighted Bloom @FROMSOFTWARE
+173 U Miriel Pastor of Vows @Che_(Cyan_Crown)
+174 C Monstrous Dog @FROMSOFTWARE
+175 U Moore of the Forager Brood @FROMSOFTWARE
+176 U Pest Threads @FROMSOFTWARE
+177 R Regal Ancestor Spirit @@TheShah21
+178 C Rotten Stray @FROMSOFTWARE
+179 U Rya the Scout @Boiled Egg27
+180 R Scadutree Avatar @FROMSOFTWARE
+181 U Torrent the Spectral Steed @@NoLongerWendigo
+182 C Ulcerated Tree Spirit @FROMSOFTWARE
+183 M Kindly Miquella, the Unalloyed @Ciaran
+184 U Revered Spirit Ash @FROMSOFTWARE
+185 U Roderika the Spirit Tuner @Angel (ArcanumEX)
+186 R Spiritcaller Snail @MagicalKaleidoscope
+187 R Astel Naturalborn of the Void @Anthony DePietro
+188 M Lunar Princess Ranni @Max58
+189 U Sorceress Sellen @MCGMark
+190 U Stars of Ruin @FROMSOFTWARE
+191 R Festering Fingerprint Vyke @FROMSOFTWARE
+192 U Merchant Kale @Groomgrimm
+193 R Midra Lord of Frenzied Flame @AlexSayenije
+194 M Shabriri Chaos Incarnate @Mari Rayne
+195 U White Mask Varre @@Tworain_w
+196 M God-Devouring Serpent @FROMSOFTWARE
+197 U Nepheli Loux Warrior @JosephVirtuoso
+198 R The Radahn Festival @Wicaksono210
+199 U Rugalea the Great Red Bear @Ok_Crazy_201
+200 U Erdtree Avatar @FROMSOFTWARE
+201 R Erdtrees Favor @FROMSOFTWARE
+202 M Godfrey, First Elden Lord @FROMSOFTWARE
+203 U Guidance of Grace @FROMSOFTWARE
+204 M Margit the Fell Omen @Groomgrim
+205 R Two Fingers @FROMSOFTWARE
+206 R Fia Deathbed Companion @Zoma Phamoz
+207 R Finger Reader Enia @FROMSOFTWARE
+208 U Godslayer's Greatsword @SolomonMcMan
+209 U Tibia Mariner @Temmaru1
+210 U Dragonkin Soldier of Nokstella @NattyDread011
+211 U Meteorite of Astel @FROMSOFTWARE
+212 R Rellana Twin Moon Knight @@Lutik328
+213 R Sword of Night and Flame @Blobmorning
+214 U Cleanrot Knight Finlay @Stanton_Feng
+215 M Godrick the Grafted @FROMSOFTWARE
+216 R The Loathsome Dung Eater @FROMSOFTWARE
+217 R Romina Saint of the Bud @FROMSOFTWARE
+218 U Scarlet Aeonia @FROMSOFTWARE
+219 R Ancient Dragon Lansseax @Rudolf Karimov
+220 U Commanders Standard @FROMSOFTWARE
+221 U Knight Bernahl @@Maryor009
+222 M Malenia, Blade of Miquella @MCGMark
+223 M Messmer the Impaler @FROMSOFTWARE
+224 R Crucible Knight Devonia @Navy_Racoon
+225 U The Crucible of Life @SnooPaintings2981
+226 R Divine Beast Dancing Lion @TheComicArtist
+227 U Latenna the Albinauric @Guaidiche233
+228 M Rennala, Birthing Anew @@Max58Art
+229 R Commander Gaius @@Temmaru1
+230 M Dragonlord Placidusax @S-Mrry
+231 M Melina, Kindling Maiden @Gum_shrew
+232 M The Nameless Tarnished @Arles48
+233 M Queen Marika the Eternal @DevlinArt
+234 R Sir Gideon Ofnir the All Knowing @@Kankan33333
+235 M Starscourge Radahn @FROMSOFTWARE
+236 C Abductor Virgin @EYECAGER
+237 R Destined Death @FROMSOFTWARE
+238 U Dragoncrest Greatshield Talisman @FROMSOFTWARE
+239 C Erdtree Burial Watchdog @Dr_Crater
+240 C Fanged Imps @FROMSOFTWARE
+241 C Finger Severer @FROMSOFTWARE
+242 U Flask of Crimson Tears @Liu Li Studio
+243 U Flask of Wondrous Physick @EllevenGK
+244 U Giant Chariot @FROMSOFTWARE
+245 U Godfrey Icon @FROMSOFTWARE
+246 R Godricks Great Rune @FROMSOFTWARE
+247 C Golden Halberd @FROMSOFTWARE
+248 U Grafted Blade Greatsword @FROMSOFTWARE
+249 R Great Rune of the Unborn @FROMSOFTWARE
+250 U Guardian Golem @DrawSouls
+251 U Iron Fist Alexander @@Xuchaoyuan3
+252 R Malenias Great Rune @FROMSOFTWARE
+253 R Miquellas Great Rune @FROMSOFTWARE
+254 R Mohgs Great Rune @FROMSOFTWARE
+255 R Morgotts Great Rune @FROMSOFTWARE
+256 R Radahns Great Rune @FROMSOFTWARE
+257 R Rannis Great Rune @FROMSOFTWARE
+258 C Rune Arc @FROMSOFTWARE
+259 R Rykards Great Rune @FROMSOFTWARE
+260 U Spirit Calling Bell @FROMSOFTWARE
+261 U Walking Mausoleum @Marcos Villarroel
+262 U Caria Manor @FROMSOFTWARE
+263 U Crumbling Farum Azula @FROMSOFTWARE
+264 U Deeproot Depths @FROMSOFTWARE
+265 R Divine Tower @FROMSOFTWARE
+266 R The Erdtree @FROMSOFTWARE
+267 R Forge of the Giants @FROMSOFTWARE
+268 R Four Belfries @FROMSOFTWARE
+269 R Gate of Divinity @AMXsniper
+270 R Grand Lift @FROMSOFTWARE
+271 U The Haligtree @FROMSOFTWARE
+272 U Jagged Peak @FROMSOFTWARE
+273 R Leyndell @FROMSOFTWARE
+274 U Minor Erdtree @FROMSOFTWARE
+275 U Mohgwyn Palace @FROMSOFTWARE
+276 C Myriad Dungeons @Lexica
+277 C Overrun Ruins @Edigor
+278 R Raya Lucaria @FROMSOFTWARE
+279 R Roundtable Hold @FROMSOFTWARE
+280 C Sages Rise @FROMSOFTWARE
+281 R The Scadutree @Zefire145
+282 U Shadow Keep @FROMSOFTWARE
+283 C Site of Grace @FROMSOFTWARE
+284 U Swamp of Aeonia @NecrosisArts
+285 U Volcano Manor @FROMSOFTWARE
 286 L Plains
 287 L Island
 288 L Swamp
@@ -333,50 +333,50 @@ Replace=.011F Mythic:fromSheet("ERLB cards")
 1 Forest|ERLB|1
 
 [tokens]
-1 b_1_1_Assassin_deathtouch_surveil
-2 u_1_1_enchantment_wolf_spirit
-3 b_2_1_skeleton_noblock
-4 u_2_2_enchantment_spirit_knight_vigilance
-5 b_2_2_Knight
-6 c_a_blood_draw
-7 c_a_food_sac
-8 c_a_Rune_sac
-9 c_Rot
-10 c_Wastes
-11 g_0_0_Fungus
-12 g_1_1_insect
-13 r_2_1_Warrior
-14 r_3_3_Dragon
-15 Ruins
-16 u_1_4_Artifact_Golem_flying
-17 u_1_4_Artifact_Golem_Prowess
-18 u_e_Glintblade_sac
-19 w_1_1_Samurai
-20 w_2_2_Knight_vigilance
-21 rg_1_1_Misbegotten
-22 g_1_1_Spider_Scorpion_Insect
-23 r_1_1_enchantment_spirit_haste
-24 u_3_3_knight_vigilance
-25 rg_1_1_demi_human_cant_attack_or_block
-26 serrosh
-27 lobo
-28 ub_3_3_horror_wizard_vigilance_prowess
-29 u_0_1_wizard_pump
-30 u_2_2_enchantment_knight_spirit
-31 u_3_3_enchantment_giant_spirit
-32 u_4_4_enchantment_dragon_spirit_flying
-33 u_1_1_enchantment_spirit
-34 rw_1_1_enchantment_spirit_haste
+1 b_1_1_Assassin_deathtouch_surveil @AdaptRestode
+2 u_1_1_enchantment_wolf_spirit @FROMSOFTWARE
+3 b_2_1_skeleton_noblock @Jeremy Fleury
+4 u_2_2_enchantment_spirit_knight_vigilance @FROMSOFTWARE
+5 b_2_2_Knight @Uchivstheworld
+6 c_a_blood_draw @FROMSOFTWARE
+7 c_a_food_sac @FROMSOFTWARE
+8 c_a_Rune_sac @FROMSOFTWARE
+9 c_Rot @FROMSOFTWARE
+10 c_Wastes @FROMSOFTWARE
+11 g_0_0_Fungus @FROMSOFTWARE
+12 g_1_1_insect @FROMSOFTWARE
+13 r_2_1_Warrior @InformationHorror710
+14 r_3_3_Dragon @Kankan33333
+15 Ruins @Paul Canavan
+16 u_1_4_Artifact_Golem_flying @FROMSOFTWARE
+17 u_1_4_Artifact_Golem_Prowess @FROMSOFTWARE
+18 u_e_Glintblade_sac @FROMSOFTWARE
+19 w_1_1_Samurai @FROMSOFTWARE
+20 w_2_2_Knight_vigilance @Uchivstheworld
+21 rg_1_1_Misbegotten @FROMSOFTWARE
+22 g_1_1_Spider_Scorpion_Insect @FROMSOFTWARE
+23 r_1_1_enchantment_spirit_haste @FROMSOFTWARE
+24 u_3_3_knight_vigilance @FROMSOFTWARE
+25 rg_1_1_demi_human_cant_attack_or_block @FROMSOFTWARE
+26 serrosh @FROMSOFTWARE
+27 lobo @FROMSOFTWARE
+28 ub_3_3_horror_wizard_vigilance_prowess @Sara_Kipin
+29 u_0_1_wizard_pump @SaraKipin
+30 u_2_2_enchantment_knight_spirit @FROMSOFTWARE
+31 u_3_3_enchantment_giant_spirit @Sara_Kipin
+32 u_4_4_enchantment_dragon_spirit_flying @Sara_Kipin
+33 u_1_1_enchantment_spirit @FROMSOFTWARE
+34 rw_1_1_enchantment_spirit_haste @Unknown
 
 [other]
-35 emblem_brother_corhyn
-36 emblem_spellblade_rogier
-37 emblem_thiollier
-38 emblem_blackguard_big_boggart
-39 emblem_vyke_the_dragonspear
-40 emblem_the_nameless_tarnished
-41 emblem_nepheli_loux_warrior
-42 emblem_sir_gideon_ofnir_the_all_knowing
-43 emblem_roderika_the_spirit_tuner
-44 emblem_the_ever_brilliant_goldmask
-45 emblem_the_loathsome_dung_eater
+35 emblem_brother_corhyn @Momoti
+36 emblem_spellblade_rogier @FelixOesinghaus
+37 emblem_thiollier @FledgeArt
+38 emblem_blackguard_big_boggart @Rioyudha
+39 emblem_vyke_the_dragonspear @Unknown
+40 emblem_the_nameless_tarnished @Arles48
+41 emblem_nepheli_loux_warrior @JosephVirtuoso
+42 emblem_sir_gideon_ofnir_the_all_knowing @@Kankan33333
+43 emblem_roderika_the_spirit_tuner @Angel (ArcanumEX)
+44 emblem_the_ever_brilliant_goldmask @Wanderingwoodzillustrations
+45 emblem_the_loathsome_dung_eater @FROMSOFTWARE

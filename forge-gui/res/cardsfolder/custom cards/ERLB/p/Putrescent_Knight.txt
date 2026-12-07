@@ -1,7 +1,7 @@
 Name:Putrescent Knight
 ManaCost:3 B
 Types:Legendary Creature Skeleton Knight
-PT:4/7
+PT:4/4
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ ThresholdCount | SVarCompare$ GE7 | Execute$ TrigExile | TriggerDescription$ Whenever CARDNAME enters or attacks, if there are seven or more cards in your graveyard, you may pay X life. If you do, exile target card in your graveyard with mana value X and copy it. You may cast the copy.
 T:Mode$ Attacks | ValidCard$ Creature.Self | CheckSVar$ ThresholdCount | SVarCompare$ GE7 | Execute$ TrigExile | Secondary$ True | TriggerDescription$ Whenever CARDNAME enters or attacks, if there are seven or more cards in your graveyard, you may pay X life. If you do, exile target card in your graveyard with mana value X and copy it. You may cast the copy.
 SVar:TrigExile:AB$ ChangeZone | Cost$ PayLife<X> | ConditionCheckSVar$ ThresholdCount | ConditionSVarCompare$ GE7 | Origin$ Graveyard | Destination$ Exile | TgtPrompt$ Select target card with mana value X in your graveyard | ValidTgts$ Card.YouOwn+cmcEQX | RememberChanged$ True | SubAbility$ TrigPlay

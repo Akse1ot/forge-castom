@@ -1,6 +1,6 @@
 Name:Needle Knight Leda
 ManaCost:2 W
-Types:Creature Human Knight
+Types:Legendary Creature Human Knight
 PT:2/2
 K:Vigilance
 K:First Strike

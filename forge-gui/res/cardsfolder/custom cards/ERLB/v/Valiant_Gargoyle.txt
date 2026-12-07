@@ -1,6 +1,6 @@
 Name:Valiant Gargoyle
 ManaCost:4 W W
-Types:Creature Human Soldier
+Types:Artifact Creature Gargoyle
 PT:3/4
 K:Flying
 K:Vigilance

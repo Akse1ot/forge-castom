@@ -1,6 +1,6 @@
 Name:Chanting Winged Dame
 ManaCost:U
-Types:Creature Bird
+Types:Creature Bat Bard
 PT:1/1
 K:Flying
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When CARDNAME enters, tap target permanent.
