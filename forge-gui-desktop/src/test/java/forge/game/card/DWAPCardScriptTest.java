@@ -556,6 +556,32 @@ public class DWAPCardScriptTest extends AITest {
     }
 
     @Test
+    public void templeCountsDamageAsLethalAtPowerForYourCreatures() throws IOException {
+        Game game = initAndCreateGame();
+        Player player = game.getPlayers().get(1);
+        Card ally = addCard("Giant Spider", player);
+        Card opponent = addCard("Giant Spider", game.getPlayers().get(0));
+        Card temple = load("Temple_to_True_Ice.txt", player, ZoneType.Battlefield);
+
+        ally.setDamage(2);
+        opponent.setDamage(2);
+        game.getAction().checkStateEffects(true);
+
+        assertTrue(game.findById(ally.getId()).isInZone(ZoneType.Graveyard));
+        assertTrue(opponent.isInPlay());
+
+        Card survivor = addCard("Giant Spider", player);
+        game.getAction().checkStaticAbilities();
+        assertEquals(survivor.getLethalDamage(), 2);
+        game.getAction().moveToGraveyard(temple, null);
+        survivor.setDamage(2);
+        game.getAction().checkStateEffects(true);
+
+        assertTrue(survivor.isInPlay());
+        assertFalse(survivor.isLethalDamageByPower());
+    }
+
+    @Test
     public void tungskulSkillOffersNonlandTypesAndAffectsOnlyOpponents() throws IOException {
         Game game = initAndCreateThreePlayerGame();
         Player player = game.getPlayers().get(1);
