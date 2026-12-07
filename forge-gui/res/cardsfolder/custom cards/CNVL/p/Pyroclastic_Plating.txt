@@ -1,8 +1,9 @@
-Name:Pyroclastic Wings
-ManaCost:WU
+Name:Pyroclastic Plating
+ManaCost:4 W U
 Types:Artifact Creature Bird
-PT:1/1
+PT:3/3
 K:Flying
-K:Rig:2
-S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 1 | AddToughness$ 1 | AddKeyword$ Flying | Description$ Equipped creature gets +1/+1 and has flying.
-Oracle:Flying\nRig {2} ({2}: This stops being a creature and becomes an Equipment until your next upkeep. Attach it to target creature you control. Rig only as a sorcery.)\nEquipped creature gets +1/+1 and has flying.
+K:Rig:2 W U
+S:Mode$ Continuous | Affected$ Creature.Self | AddKeyword$ Indestructible & Hexproof | Description$ CARDNAME has indestructible and hexproof as long as it's a creature.
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 3 | AddToughness$ 3 | AddKeyword$ Flying & Indestructible & Hexproof | Description$ Equipped creature gets +3/+3 and has flying, indestructible, and hexproof.
+Oracle:Flying\nPyroclastic Plating has indestructible and hexproof as long as it's a creature.\nRig {2}{W}{U} ({2}{W}{U}: This stops being a creature and becomes an Equipment until your next upkeep. Attach it to target creature you control. Rig only as a sorcery.)\nEquipped creature gets +3/+3 and has flying, indestructible, and hexproof.

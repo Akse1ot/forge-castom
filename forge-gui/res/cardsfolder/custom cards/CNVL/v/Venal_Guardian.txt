@@ -1,5 +1,5 @@
 Name:Venal Guardian
-ManaCost:1 W B
+ManaCost:2 W B
 Types:Creature Kithkin Knight
 PT:4/4
 K:Tax
@@ -7,4 +7,4 @@ S:Mode$ Continuous | EffectZone$ Battlefield | ValidCard$ Card.Other | OptionalC
 S:Mode$ Continuous | EffectZone$ Stack | ValidCard$ Card.Self | OptionalCostTag$ Tax | ValidSA$ Spell | Activator$ You | OptionalCostAlternative$ WB | OptionalCostAIPreference$ Alternative | Description$ You may pay {W/B} rather than pay this spell's tax cost.
 DeckHas:Ability$Counters
 DeckHints:Keyword$Tax
-Oracle:You may pay {W/B} rather than pay this spell’s tax cost.\nYou may pay {W/B} rather than pay the tax cost of other spells you cast.\nTax (When you cast this spell, you may pay 3 life. If you do, it enters the battlefield with a +1/+1 counter on it.)
+Oracle:You may pay {W/B} rather than pay this spell's tax cost.\nYou may pay {W/B} rather than pay the tax cost of other spells you cast.\nTax (When you cast this spell, you may pay 3 life. If you do, it enters the battlefield with a +1/+1 counter on it.)

@@ -7,4 +7,4 @@ K:Derange
 DeckHas:Ability$Mill|Graveyard
 DeckHints:Ability$Mill|Graveyard
 SVar:HasAttackEffect:TRUE
-Oracle:Anguish Weaver can’t block.\nDerange (Whenever this creature attacks, you may mill a card. If you do, defending player loses 1 life.)
+Oracle:Anguish Weaver can't block.\nDerange (Whenever this creature attacks, you may mill a card. If you do, defending player loses 1 life.)

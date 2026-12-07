@@ -9,4 +9,4 @@ SVar:CastOne:Mode$ SpellCast | ValidCard$ Card.IsRemembered | ValidActivatingPla
 SVar:ExileSelf:DB$ ChangeZone | Origin$ Command | Destination$ Exile
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 DeckHas:Ability$Aetherise
-Oracle:Aetherise a card in target opponent’s graveyard, then exile the top four cards of their library. Until end of turn, you may cast one of those cards without paying its mana cost.
+Oracle:Aetherise a card in target opponent's graveyard, then exile the top four cards of their library. Until end of turn, you may cast one of those cards without paying its mana cost.

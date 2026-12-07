@@ -41,6 +41,7 @@ import forge.game.spellability.SpellAbility;
 import forge.game.staticability.StaticAbilityAssignCombatDamageAsUnblocked;
 import forge.game.staticability.StaticAbilityCantAttackBlock;
 import forge.game.staticability.StaticAbilityMustBlock;
+import forge.game.staticability.StaticAbilityMustBlockAllBut;
 import forge.game.trigger.Trigger;
 import forge.game.trigger.TriggerType;
 import forge.game.zone.ZoneType;
@@ -1028,6 +1029,7 @@ public class AiBlockController {
         attackers = sortPotentialAttackers(combat);
         if (attackers.isEmpty()) {
             removeIllegalBlocks(combat);
+            StaticAbilityMustBlockAllBut.completeBlocks(combat, ai);
             return;
         }
         // makeRequiredBlocks/makeChumpBlocks iterate attackersLeft, which assignBlockersForCombat has not (fully) set up
@@ -1059,6 +1061,7 @@ public class AiBlockController {
         // attacker's block restrictions; master repairs that at the end of assignBlockers, but an Expired thrown earlier skips it
         // and the engine does not validate AI blocks for blocker count.
         removeIllegalBlocks(combat);
+        StaticAbilityMustBlockAllBut.completeBlocks(combat, ai);
     }
 
     /** Same repair as the "Check for validity of blocks" loop at the end of assignBlockers (menace, "no more than N blockers" ...). */
@@ -1138,6 +1141,7 @@ public class AiBlockController {
         }
 
         if (attackersLeft.isEmpty()) {
+            StaticAbilityMustBlockAllBut.completeBlocks(combat, ai);
             return;
         }
 
@@ -1249,6 +1253,7 @@ public class AiBlockController {
                 }
             }
         }
+        StaticAbilityMustBlockAllBut.completeBlocks(combat, ai);
     }
 
     public static CardCollection orderBlockers(Card attacker, CardCollection blockers) {

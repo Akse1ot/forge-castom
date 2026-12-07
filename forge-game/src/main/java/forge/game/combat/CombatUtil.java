@@ -704,6 +704,10 @@ public class CombatUtil {
      * @return a boolean.
      */
     public static String validateBlocks(final Combat combat, final Player defending) {
+        final var allBut = StaticAbilityMustBlockAllBut.validateBlocks(combat, defending, false);
+        if (allBut.active()) {
+            return allBut.error();
+        }
         final List<Card> defendersArmy = defending.getCreaturesInPlay();
         final List<Card> attackers = combat.getAttackers();
         final List<Card> blockers = CardLists.filterControlledBy(combat.getAllBlockers(), defending);
@@ -776,18 +780,14 @@ public class CombatUtil {
         if (defending.getGame().getRules().hasSharedTeamTurns()) {
             return null;
         }
-        final String mustBlockAllBut = StaticAbilityMustBlockAllBut.validateBlocks(combat, defending, freeBlockers);
-        if (mustBlockAllBut != null) {
-            return mustBlockAllBut;
-        }
         return validateBlockRestrictions(combat, defending, blockers);
     }
 
     /** Checks the combined block of the defender's team, which must be legal as a whole once all its players have declared (CR 805.10d). */
     public static String validateTeamBlock(final Combat combat, final Player defender) {
-        final String mustBlockAllBut = StaticAbilityMustBlockAllBut.validateBlocks(combat, defender, null);
-        if (mustBlockAllBut != null) {
-            return mustBlockAllBut;
+        final var allBut = StaticAbilityMustBlockAllBut.validateBlocks(combat, defender, true);
+        if (allBut.active()) {
+            return allBut.error();
         }
         return validateBlockRestrictions(combat, defender, CardLists.filterControlledBy(combat.getAllBlockers(), defender.getSharedTeam()));
     }
@@ -1062,7 +1062,8 @@ public class CombatUtil {
                 && !(attacker.hasKeyword("CARDNAME must be blocked by two or more creatures if able.") && combat.getBlockers(attacker).size() < 2)
                 && !blocker.getMustBlockCards().contains(attacker)
                 && !mustBeBlockedBy
-                && mustBlockAnAttacker(blocker, combat, null)) {
+                && mustBlockAnAttacker(blocker, combat, null)
+                && !StaticAbilityMustBlockAllBut.affectsDeclaration(combat, blocker.getController())) {
             return false;
         }
 

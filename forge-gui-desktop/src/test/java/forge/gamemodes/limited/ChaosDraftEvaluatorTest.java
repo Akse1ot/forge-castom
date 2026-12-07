@@ -124,16 +124,18 @@ public class ChaosDraftEvaluatorTest extends AITest {
     @Test
     public void keepsNativeOnTiesAndUsesAnExactRatedPrintingWithoutNativeEvidence() throws IOException {
         try (RatingFiles files = new RatingFiles()) {
-            Files.writeString(files.directory.resolve("ratings.tsv"), "Shredding Winds\t39.5\nGrizzly Bears\t65\n");
-            var ratings = files.load();
             PaperCard orb = FModel.getMagicDb().getCommonCards().getCard("Sunlight Orb", "CNVL");
             PaperCard winds = FModel.getMagicDb().getCommonCards().getCard("Shredding Winds", "THS");
-            assertEquals(CardRanker.getRawScore(orb), 39.0);
+            double nativeScore = CardRanker.getRawScore(orb);
+            assertTrue(nativeScore >= 0);
+            // The first native slot has a 0.5 larger booster preference than the second.
+            Files.writeString(files.directory.resolve("ratings.tsv"),
+                    "Shredding Winds\t" + (nativeScore + 0.5) + "\nGrizzly Bears\t65\n");
+            var ratings = files.load();
             var tie = new ChaosDraftEvaluator(ratings, List.of(), ColorSet.fromMask(MagicColor.WHITE | MagicColor.GREEN),
                     new Deck(), true).evaluatePack(List.of(orb, winds), 2, true);
             assertEquals(tie.get(0).exclusion(), "unrated");
-            assertEquals(tie.get(1).score(), 43.0);
-            assertEquals(CardRanker.getRawScore(orb) + tie.get(0).nativeBonus(), tie.get(1).score());
+            assertEquals(nativeScore + tie.get(0).nativeBonus(), tie.get(1).score());
             assertSame(choose(List.of(orb, winds), List.of(), colors(MagicColor.WHITE | MagicColor.GREEN), ratings), orb);
 
             PaperCard unknown = custom("Name:Unrated Priority Probe", "ManaCost:G", "Types:Instant",

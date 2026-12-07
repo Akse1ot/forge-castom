@@ -10,4 +10,4 @@ SVar:DBSacrifice:DB$ Sacrifice | Defined$ TriggeredPlayer | SacValid$ Creature |
 SVar:DBPutCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2
 DeckHas:Ability$Counters
 DeckHints:Ability$Token|Counters
-Oracle:Pay 4 life: Circle of Opulence gains indestructible until end of turn.\nAt the beginning of each player’s upkeep, remove a +1/+1 counter from a creature that player controls. If you can’t, that player sacrifices a creature. Then put two +1/+1 counters on Circle of Opulence.
+Oracle:Pay 4 life: Circle of Opulence gains indestructible until end of turn.\nAt the beginning of each player's upkeep, remove a +1/+1 counter from a creature that player controls. If you can't, that player sacrifices a creature. Then put two +1/+1 counters on Circle of Opulence.

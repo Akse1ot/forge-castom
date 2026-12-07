@@ -7,4 +7,4 @@ SVar:DBManaOther:DB$ Mana | Produced$ R | ConditionDefined$ Remembered | Conditi
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 DeckHas:Ability$Mana|Mill
 DeckHints:Type$Land
-Oracle:Mill a card. If it’s a land card, add {R}{R}{R}. Otherwise add {R}.
+Oracle:Mill a card. If it's a land card, add {R}{R}{R}. Otherwise add {R}.

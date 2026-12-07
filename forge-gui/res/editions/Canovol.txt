@@ -35,306 +35,306 @@ Replace=.065F Rare:fromSheet("CNVL cards")
 Replace=.011F Mythic:fromSheet("CNVL cards")
 
 [cards]
-1 R Astral Elder
-2 U Award Prestige
-3 U Blinding Prophet
-4 U Callous Healer
-5 U Diving Suppressor
-6 C Festive Gatekeeper
-7 U Frontline Armor
-8 C Ground Patrol
-9 R Jewelled Paladin
-10 C Keeper of Songs
-11 C Knight of Diamonds
-12 C Leaping Executioner
-13 C Nomadic Necessity
-14 U Perpetual Sower
-15 C Preemptive Action
-16 R Retired Commander
-17 C Return To The Sun
-18 U Rooted Change
-19 C Selfless Cadet
-20 C Standard Responder
-21 C Stern Guardian
-22 C Surveillance Engine
-23 C Swift Response I
-24 C Vernal Cultivator
-25 U Winged Explorer
-26 C Aether Grip
-27 R Allocator of Arms
-28 U Astute One
-29 C Churn Existence
-30 C Contemplate
-31 U Drifting Marksman
-32 C Fading Soul
-33 C Force of Mind
-34 U Frame Forger
-35 C Freeze
-36 U Freshwinged Predator
-37 R Frostscale Monster
-38 R Glacial Guardian
-39 C Harvesting Apparatus
-40 C Induced Meditation
-41 C Intangible Oculus
-42 U Merge Potentiality
-43 C Mistbringer
-44 U Rapid Screecher
-45 M Stataira
-46 R Subjugate
-47 R Submerge the Weak
-48 C Swellskin Diver
-49 C Take Flight I
-50 C Take Knowledge
-51 U Unbodied Guardians
-52 R Vivify the Elements
-53 R Airborne Punisher
-54 C Anxiety Attack
-55 C Arbitrary Punishment
-56 C Avid Collector
-57 C Carcass Aviator
-58 C Consume Essence
-59 U Disdainful Explorer
-60 U Disgraced Noble
-61 R Eager Archivist
-62 U Essence Carrier
-63 C Faceless Dread
-64 R False Confidant
-65 U Feed on the Mind
-66 U Feel the Drop
-67 U Gross Enlargement
-68 C Heart for a Heart
-69 C Innate Horror
-70 C Inquirer of Knowledge
-71 U Kiss of Fate
-72 R Nightmare Collector
-73 U Persistent Stalker
-74 C Plagued by Nightmares
-75 U Ravenous Oppressor
-76 C Return to Prevalence
-77 C Shadowplated Pounder
-78 R Sinister Scheme
-79 C Unadorned Servant
-80 U Berserking Monk
-81 C Bold Standard-bearer
-82 R Catalyst Mage
-83 R Cinmund Fanatic
-84 R Circular Rage
-85 C Connected Agony
-86 R Earth Shatterer
-87 C Enter Berserk
-88 C Exothermicity
-89 C Explosive Brawl
-90 U Flamefist Warrior
-91 C Frenzied Believer
-92 C Frontline Preacher
-93 U Hallowed Punisher
-94 U Hands of Cremation
-95 C Herald of Pain
-96 R Inciting Warchanter
-97 U Lightning Predator
-98 C Mudcoated Tracker
-99 C Nightmare Vessel
-100 C Primal Fury
-101 C Purposeful One
-102 R Summoner of Rage
-103 C Swarm Strike
-104 U Volcanic Drive
-105 C Volcanic Projectiles
-106 R Apex Warrior
-107 C Barkskin Stalker
-108 M Beast Caller
-109 U Burial Rites
-110 C Caveborn Elder
-111 R Deformed Colossus
-112 U Dispense Vitality
-113 C Famished Contest
-114 U Festival of the Hunt
-115 U Guzzlemouth Beast
-116 C Hunting Gear
-117 C Icebreaker
-118 C Iridescent Coating
-119 U Master of Rites
-120 R Mountainous Chanter
-121 C Primal Power
-122 R Primary Broodmother
-123 C Resource Carrier
-124 C Rooted Carnivore
-125 U Sudden Growth
-126 C Swamp Elder
-127 C Trader of Wisdom
-128 U Vicious Reclaimer
-129 R Vigilant Breeder
-130 C Voracious Hulk
-131 U Wildlife Healer
-132 C Young Huntress
-133 U Absence of Gravity
-134 R Aerial Intelligence
-135 R Aetherised Remembrance
-136 R Airborne Judge
-137 C Amphibian Hunter
-138 R Arachtog
-139 U Arcane Commander
-140 R Ardent Converter
-141 C Avid Seeker
-142 R Blazing Commander
-143 R Boundless Perception
-144 C Cease Matter
-145 M Celestial Queen
-146 U Change of Perspective
-147 R Channel the Surge
-148 U Cinmund Virtuoso
-149 M Circle of Opulence
-150 U Collective Chieftain
-151 U Consuming Monstrosity
-152 U Crown Warden
-153 C Distorter of Senses
-154 U Divine Destroyer
-155 M Dreamer
-156 R Edit History
-157 C Elder Landwart
-158 R Enchanted Mountainpass
-159 M Enlightened One
-160 R Erase from Existence
-161 R Eternal Observer
-162 R Fateful Entrance
-163 C Feed the Horrors
-164 U First Guardian
-165 M Giant of Harvest
-166 C Gleaming Manslayer
-167 M Growth
-168 U Harbinger of the Sun
-169 C Hardened Conqueror
-170 R Harvest Call
-171 M Hiro
-172 C Landwarp
-173 R Law of the Jungle
-174 C Lethal Defense
-175 C Lone Traveler
-176 C Manifested Horror
-177 R Martial Checkmate
-178 R Mayor of the South
-179 U Memory Thief
-180 R Millenary Deception
-181 C Mirrorscale Mutation
-182 R Mutilated Memories
-183 U Nightmare Call
-184 U Paramount Scholar
-185 R Passionate Bruiser
-186 U Path to Prosperity
-187 U Peculiar Mutation
-188 C Portal Guard
-189 R The Power of Martyrs
-190 R Pyroclastic Plating
-191 U Recharge
-192 R Religion of War
-193 U Ruthless Mother
-194 M Scalewing Climber
-195 C Scalewing Drifter
-196 U Scalewing Mutant
-197 C Self-Righteous Paladin
-198 R Sensory Arena
-199 U Sentient Swarmleader
-200 U Shrewd Mentor
-201 U Silent Predator
-202 M Sleykin, Curious Wanderer
-203 U Soar from the Sands
-204 M Superior Wingset
-205 M Supernatural Journeyer
-206 R Tainted Reality
+1 R Astral Elder @Johannes Voss
+2 U Award Prestige @Liang Xing
+3 U Blinding Prophet @SirenD
+4 U Callous Healer @Anthonyjoti
+5 U Diving Suppressor @Song Weng Foong
+6 C Festive Gatekeeper @Thomas Wievegg
+7 U Frontline Armor @Jessada Sutthi
+8 C Ground Patrol @Veli Nyström
+9 R Jewelled Paladin @arinothearts
+10 C Keeper of Songs @newmand.deviantart.com
+11 C Knight of Diamonds @Kekai Kotaki
+12 C Leaping Executioner @Viktor Titov
+13 C Nomadic Necessity @Yelumm
+14 U Perpetual Sower @Jonas Jakobsson
+15 C Preemptive Action @Eyelar
+16 R Retired Commander @Jessada Sutthi
+17 C Return To The Sun @Juan Carlos Barouet
+18 U Rooted Change @Anton Kagounkin Magdalina
+19 C Selfless Cadet @Pavel Romanov
+20 C Standard Responder @Eduardo Domínguez S.
+21 C Stern Guardian @Song Weng Foong
+22 C Surveillance Engine @Michael Anthony Gonzales
+23 C Swift Response I @Guan Wei
+24 C Vernal Cultivator @Caio Monteiro
+25 U Winged Explorer @Jaime Jones
+26 C Aether Grip @Leonardo Black
+27 R Allocator of Arms @Jessada Sutthi
+28 U Astute One @Chris Casciano
+29 C Churn Existence @deviantart.com/mrnepa
+30 C Contemplate @OBO
+31 U Drifting Marksman @Anthony Francisco
+32 C Fading Soul @Jason Engle
+33 C Force of Mind @Joshua Brian Smith
+34 U Frame Forger @Dan Baker
+35 C Freeze @Ryan Barger
+36 U Freshwinged Predator @David Melvin
+37 R Frostscale Monster @John Sidoryk
+38 R Glacial Guardian @Depingo
+39 C Harvesting Apparatus @Eduardo Domínguez S.
+40 C Induced Meditation @Lorenz Hideyoshi Ruwwe
+41 C Intangible Oculus @Llyncis
+42 U Merge Potentiality @sentinel13.deviantart.com
+43 C Mistbringer @Ben Guldemond
+44 U Rapid Screecher @Paizo Inc.
+45 M Stataira @Nicole Carditt
+46 R Subjugate @Luciano Fleitas
+47 R Submerge the Weak @Mauricio Herrera
+48 C Swellskin Diver @Michele Frigo
+49 C Take Flight I @David Melvin
+50 C Take Knowledge @Torstein Nordstrand
+51 U Unbodied Guardians @Mihai Radu
+52 R Vivify the Elements @Juhyung Kang
+53 R Airborne Punisher @Ralph Horsley
+54 C Anxiety Attack @Jason Juta
+55 C Arbitrary Punishment @David Gaillet
+56 C Avid Collector @Sidharth Chaturvedi
+57 C Carcass Aviator @OnkelJoe
+58 C Consume Essence @Dmitry Desyatov
+59 U Disdainful Explorer @Mateusz Ozminski
+60 U Disgraced Noble @Sara Forlenza
+61 R Eager Archivist @Joe Slucher
+62 U Essence Carrier @Mike Lim
+63 C Faceless Dread @Christian Quinot
+64 R False Confidant @Jason Nguyen
+65 U Feed on the Mind @Alex Ruiz
+66 U Feel the Drop @Michael Gauss
+67 U Gross Enlargement @John Silva
+68 C Heart for a Heart @Felix A. Hertel
+69 C Innate Horror @Peter Mohrbacher
+70 C Inquirer of Knowledge @Jason Nguyen
+71 U Kiss of Fate @Ng Yong Hui
+72 R Nightmare Collector @Bryan Marvin P Sola
+73 U Persistent Stalker @Saryth Chareonpanichkul
+74 C Plagued by Nightmares @Jason Felix
+75 U Ravenous Oppressor @Lius Lasahido
+76 C Return to Prevalence @Felipe Escobar Bravo
+77 C Shadowplated Pounder @Emile Denis
+78 R Sinister Scheme @Harry Flind
+79 C Unadorned Servant @Alexander Nanitchkov
+80 U Berserking Monk @Zhang Oipeng
+81 C Bold Standard-bearer @Esben Lash Rasmussen
+82 R Catalyst Mage @Mihai Radu
+83 R Cinmund Fanatic @Mark Tarisse
+84 R Circular Rage @Bryan Marvin P Sola
+85 C Connected Agony @Veli Nyström
+86 R Earth Shatterer @James Zhang
+87 C Enter Berserk @Marius Bota
+88 C Exothermicity @Ekaterina Orange
+89 C Explosive Brawl @Lee Kent
+90 U Flamefist Warrior @Anton Zemskov
+91 U Frenzied Believer @Joseph Meehan
+92 C Frontline Preacher @Lius Lasahido
+93 U Hallowed Punisher @Khurrum Maqbool
+94 U Hands of Cremation @Thiago Almeida
+95 C Herald of Pain @Vasilyna Holod
+96 R Inciting Warchanter @Marc Simonetti
+97 U Lightning Predator @Dmitry Prosvirnin
+98 C Mudcoated Tracker @Diego Gisbert Llorens
+99 C Nightmare Vessel @Thiago Almeida
+100 C Primal Fury @Viktor Feisch
+101 C Purposeful One @Eugeniu Andriuta
+102 R Summoner of Rage @Juan Carlos Barouet
+103 C Swarm Strike @Ishutani Hunt
+104 U Volcanic Drive @Srithanon Eiamchan
+105 C Volcanic Projectiles @Laura Beyon
+106 R Apex Warrior @Peter Mohrbacher
+107 C Barkskin Stalker @Pablo Fernandez
+108 M Beast Caller @Sandara
+109 U Burial Rites @Damian Krzywonos
+110 C Caveborn Elder @Sebastian Horoszko
+111 R Deformed Colossus @Darkside25
+112 U Dispense Vitality @Benjamin Giletti
+113 C Famished Contest @Piotr Arendzikowski
+114 U Festival of the Hunt @lungcell.deviantart.com
+115 U Guzzlemouth Beast @Mark Tarrisse
+116 C Hunting Gear @Stephan Nilsson
+117 C Icebreaker @David Melvin
+118 C Iridescent Coating @Dave Melvin
+119 U Master of Rites @Kekai Kotaki
+120 R Mountainous Chanter @Joshua Cairós
+121 C Primal Power @themaestronoob.deviantart.com
+122 R Primary Broodmother @David Melvin
+123 C Resource Carrier @Kekai Kotaki
+124 C Rooted Carnivore @Alex Negrea
+125 U Sudden Growth @David Melvin
+126 C Swamp Elder @Joshua Cairós
+127 C Trader of Wisdom @Kekai Kotaki
+128 U Vicious Reclaimer @Jason Engle
+129 R Vigilant Breeder @Teemu Husso
+130 C Voracious Hulk @Michael Anthony Gonzales
+131 U Wildlife Healer @Mark Molchan
+132 C Young Huntress @Jeff Chen
+133 U Absence of Gravity @Even Amundsen
+134 R Aerial Intelligence @Emanuel Mårdsjö
+135 R Aetherised Remembrance @Marius Bota
+136 R Airborne Judge @Ben Wootten
+137 C Amphibian Hunter @Alexandr Sumerky
+138 R Arachtog @Alejandro Mirabal
+139 U Arcane Commander @Saryth Chareonpanichkul
+140 R Ardent Converter @Kosa Zsolt
+141 C Avid Seeker @Even Amundsen
+142 R Blazing Commander @Daniel Warren
+143 R Boundless Perception @gaius31duke
+144 C Cease Matter @Ven Locklear
+145 M Celestial Queen @stan-w-d
+146 U Change of Perspective @Leonardo Black
+147 R Channel the Surge @ZhaoEnzhe
+148 U Cinmund Virtuoso @Biagio D'Alessandro
+149 M Circle of Opulence @Israel Breslav
+150 U Collective Chieftain @Tore Weglowski
+151 U Consuming Monstrosity @David Rapoza
+152 U Crown Warden @Viktor Feisch
+153 C Distorter of Senses @Jason Nguyen
+154 U Divine Destroyer @Gianluca Rolli
+155 M Dreamer @Anna Hilz
+156 R Edit History @Capprotti
+157 C Elder Landwart @Juhyung Kang
+158 R Enchanted Mountainpass @Kirk Quilaquil
+159 M Enlightened One @Kuroi Tsuki
+160 R Erase from Existence @Ahn Sohee
+161 R Eternal Observer @Jason Nguyen
+162 R Fateful Entrance @Jordan Grimmer
+163 C Feed the Horrors @Eren Arik
+164 U First Guardian @Laura Sava
+165 M Giant of Harvest @Edli Akolli
+166 C Gleaming Manslayer @Jon Neimeister
+167 M Growth @Jowie Lim
+168 U Harbinger of the Sun @Daniel Warren
+169 C Hardened Conqueror @James Zapata
+170 R Harvest Call @ethicallychallenged.deviantart.com
+171 M Hiro @Young-June Choi
+172 C Landwarp @Shan Xeu Jun
+173 R Law of the Jungle @Veli Nyström
+174 C Lethal Defense @Raymond Swanland
+175 C Lone Traveler @Laura Sava
+176 C Manifested Horror @Jesse Keisala
+177 R Martial Checkmate @Dmitry Burmak
+178 R Mayor of the South @Julia Metzger
+179 U Memory Thief @Jason Nguyen
+180 R Millenary Deception @Chris Cold
+181 C Mirrorscale Mutation @Ignacio Bazan Lazcano
+182 R Mutilated Memories @Alexey Egorov
+183 U Nightmare Call @Daniel Kamarudin
+184 U Paramount Scholar @Mark Tarisse
+185 R Passionate Bruiser @Forrest Imel
+186 U Path to Prosperity @Noah Bradley
+187 U Peculiar Mutation @David Melvin
+188 C Portal Guard @April Dede
+189 R The Power of Martyrs @OnkelJoe
+190 R Pyroclastic Plating @Kekai Kotaki
+191 U Recharge @Rayden Chen
+192 R Religion of War @TriState
+193 U Ruthless Mother @Luke Mancini
+194 M Scalewing Climber @David Melvin
+195 C Scalewing Drifter @David Melvin
+196 U Scalewing Mutant @David Melvin
+197 C Self-Righteous Paladin @Daniel Kamarudin
+198 R Sensory Arena @Johannes Holm
+199 U Sentient Swarmleader @Alex Negrea
+200 U Shrewd Mentor @Greg Rutkowski
+201 U Silent Predator @Hugo Richard
+202 M Sleykin, Curious Wanderer @Austin Hsu
+203 U Soar from the Sands @Klaus Wittmann
+204 M Superior Wingset @Jason Nguyen
+205 M Supernatural Journeyer @Greg Rutkowski
+206 R Tainted Reality @Morten Solgaard Pedersen
 207 C Terramorph I
-208 R Terrifying Emergence
-209 M Touch of Eternity
-210 R Transmuting Entry
-211 C Treetop Giant
-212 M Unparalleled Symbiosis
-213 C Vanward Scout
-214 U Venal Guardian
-215 R Vigorous One
-216 M Vital Reclaimer
-217 R Volcanic Creation
-218 R Voracious Onslaught
-219 R Wearer of a Thousand Faces
-220 M Wingless Prodigy
-221 U Aerial Intervention
-222 U Aether Bomb
-223 U Aether Wings
-224 C Anguish Weaver
-225 C Anxious Nestling
-226 U Blazing Charge
-227 C Blinded by the Light
-228 U Blood Magic
-229 U Channel the Force
-230 U Cleanse Essence
-231 U Commander's Compass
-232 C Disposable Servant
-233 U Domain Shift
-234 C Elder Explorer
-235 C Elder Merchant
-236 U Fallen Watchman
-237 U Fervent Hunter
-238 C Grave Dweller
-239 U Gravegorger
-240 C Green Sentry
-241 U Harvest Energy
-242 C Healing Palms
-243 C Incautious Agent
-244 U Infernal Dreams
-245 U Infuse With Life
-246 C Komonitor Bait
-247 U Lightning Mage
-248 C Lone Prophet
-249 U Martial Cleric
-250 C Meditating Warrior
-251 C Newborn Arachnid
-252 C Nightmare Neophyte
-253 U Nimble Harvester
-254 U Orc Smash
-255 C Preposterous Growth
-256 U Prompt Response
-257 C Pyroclastic Wings
-258 U Read the Future
-259 C Reckless Juvenile
-260 C Redistribute
-261 C Revitalise
-262 R Revolution
-263 R Sudden Existence
-264 C Sudden Scales
-265 C Tagteam Tactics
-266 C Wistful Anthophile
-267 U Zealous Gamekeeper
-268 C Aberrant Heart
-269 C Aetherised Pumice
-270 C Cane of Evolution
-271 C Eternal Furnace
-272 C Excavation Site
-273 C Explorer's Diary
-274 C Pyroclastic Landing
-275 C Replenishing Rock
-276 U Secret Observatory
-277 C Silver Diamond
-278 C Sulfur Pool
-279 C Sunlight Orb
-280 U Ashen Mesa
-281 U Barren Tundra
-282 M Canovol, Soul of the World
-283 U Desert Hill
-284 U Dry Rainforest
-285 R Eye of Evolution
-286 R Farming Grounds
-287 R Feeding Turf
-288 U Forest Glade
-289 U Freshwater Wetlands
-290 U Glacier Cave
-291 U Grey Eyrie
-292 R Holy Passage
-293 R Home of Nightmares
-294 R Library of Memories
-295 R Mines of Fortune
-296 R Sacred Hunting Grounds
-297 R Skybound Acropolis
-298 U Twisted Forest
-299 U Underwater Grotto
-300 R Volcanic Springs
+208 R Terrifying Emergence @Veli Nyström
+209 M Touch of Eternity @Vincent Van Hoof
+210 R Transmuting Entry @ShahabAlizadeh
+211 C Treetop Giant @Zishangyitu
+212 M Unparalleled Symbiosis @Chris Karbach
+213 C Vanward Scout @Aldo Dominguez
+214 U Venal Guardian @Alexandres Cupaul
+215 R Vigorous One @Josu Hernáiz
+216 M Vital Reclaimer @Brandon Kitkouski
+217 R Volcanic Creation @Nicolas Vallee
+218 R Voracious Onslaught @MJ Pajaron
+219 R Wearer of a Thousand Faces @Kekai Kotaki
+220 M Wingless Prodigy @Jason Nguyen
+221 U Aerial Intervention @Kekai Kotaki
+222 U Aether Bomb @Kwok Shao Wen
+223 U Aether Wings @Aaron Nakahara
+224 C Anguish Weaver @Dave Allsop
+225 C Anxious Nestling @Jerome Jacinto
+226 U Blazing Charge @gworld.deviantart.com
+227 C Blinded by the Light @David Ogilvie
+228 U Blood Magic @Maximilian Iasionowski
+229 U Channel the Force @Adam Danger Cook
+230 U Cleanse Essence @Carl Van Laguun
+231 U Commander's Compass @Aurelien Rantet
+232 C Disposable Servant @Chris Yang
+233 U Domain Shift @Lane Brown
+234 C Elder Explorer @Ravenau Pierre
+235 C Elder Merchant @Ertac Altinoz
+236 C Fallen Watchman @Mauricio Herrera
+237 U Fervent Hunter @luckorange.deviantart.com/
+238 C Grave Dweller @Joe Slucher
+239 U Gravegorger @Matija Obrovac
+240 C Green Sentry @Roberto Gomes
+241 U Harvest Energy @Jimmy Ling
+242 C Healing Palms @Sycra Yasin
+243 C Incautious Agent @Sandra Duchiewicz
+244 U Infernal Dreams @Stephen Wood
+245 U Infuse With Life @Kim Sokol
+246 C Komonitor Bait @Lionsketch
+247 U Lightning Mage @Biagio D'Alessandro
+248 C Lone Prophet @Alexander Nanitchkov
+249 U Martial Cleric @Paul Scott Canavan
+250 C Meditating Warrior @Slipled
+251 C Newborn Arachnid @Derrick Chew
+252 C Nightmare Neophyte @Darya Kotemyakina
+253 U Nimble Harvester @Dmitry Prosvirnin
+254 U Orc Smash @Simon Dominic
+255 C Preposterous Growth @Tommaso Renieri
+256 U Prompt Response @Nicole Carditt
+257 C Pyroclastic Wings @Chris Frett
+258 U Read the Future @Anton Kagounkin Magdalina
+259 C Reckless Juvenile @Rafa Teruel
+260 C Redistribute @Advarsky
+261 C Revitalise @Ryan Barger
+262 R Revolution @Gerezon
+263 R Sudden Existence @Dean Oyebo
+264 C Sudden Scales @David Melvin
+265 C Tagteam Tactics @Frank Hong
+266 C Wistful Anthophile @fuckorange.deviantart.com
+267 U Zealous Gamekeeper @Alexandru Negoita
+268 C Aberrant Heart @Gaëtan Weltzer
+269 C Aetherised Pumice @Sebastian Wagner
+270 C Cane of Evolution @John Silva
+271 C Eternal Furnace @Kan Liu
+272 C Excavation Site @Kekai Kotaki
+273 C Explorer's Diary @vasilisa-boo.deviantart.com
+274 C Pyroclastic Landing @Felipe Escobar
+275 C Replenishing Rock @Kekai Kotaki
+276 U Secret Observatory @Emilio Grasso
+277 C Silver Diamond @Matt Hansen
+278 C Sulfur Pool @Lina Karpova
+279 C Sunlight Orb @Truc Bui
+280 U Ashen Mesa @Paul Scott Canavan
+281 U Barren Tundra @Kekai Kotaki
+282 M Canovol, Soul of the World @RHADS
+283 U Desert Hill @Timo Mimus
+284 U Dry Rainforest @Ivan Laliashvili
+285 R Eye of Evolution @Harkobotond
+286 R Farming Grounds @Malte Zirbel
+287 R Feeding Turf @Edoardo Salvej
+288 U Forest Glade @Klaus Pillon
+289 U Freshwater Wetlands @Alex Tooth
+290 U Glacier Cave @SpikedMcGrath
+291 U Grey Eyrie @Kirk Quilaquil
+292 R Holy Passage @Adrian Wilkins
+293 R Home of Nightmares @Tiago Sousa
+294 R Library of Memories @Jordan Grimmer
+295 R Mines of Fortune @Billy Christian
+296 R Sacred Hunting Grounds @BayardWu
+297 R Skybound Acropolis @fmacmanus
+298 U Twisted Forest @Vityar83
+299 U Underwater Grotto @Alex Tooth
+300 R Volcanic Springs @Allison Chin
 301 L Plains
 302 L Island
 303 L Swamp
@@ -349,16 +349,16 @@ Replace=.011F Mythic:fromSheet("CNVL cards")
 1 Forest|CNVL|1
 
 [tokens]
-1 c_a_food_canovol_sac
-2 u_1_1_illusion_goat
-3 w_2_2_insect_cleric
-4 u_2_2_drake_illusion_flying
-5 u_5_5_dragon_illusion_flying
-6 b_2_2_elemental_nightmare
-7 r_1_1_insect_samurai
-8 g_9_9_beast
-9 rg_4_4_orc
-10 gu_3_3_lizard_mutant
-11 g_1_1_plant
-12 wb_1_1_kithkin_serf
-13 bg_1_2_spider
+1 c_a_food_canovol_sac @Frderic Simon
+2 u_1_1_illusion_goat @Anna Steinbauer
+3 w_2_2_insect_cleric @Saranit Klinklaykun
+4 u_2_2_drake_illusion_flying @Kekai Kotaki
+5 u_5_5_dragon_illusion_flying @Sandara
+6 b_2_2_elemental_nightmare @Peter Mohrbacher
+7 r_1_1_insect_samurai @Nicole Carditt
+8 g_9_9_beast @Unknown
+9 rg_4_4_orc @Yanmo Zhang
+10 gu_3_3_lizard_mutant @David Melvin
+11 g_1_1_plant @Travis Lacey
+12 wb_1_1_kithkin_serf @Chris Yang
+13 bg_1_2_spider @Tommaso Renieri

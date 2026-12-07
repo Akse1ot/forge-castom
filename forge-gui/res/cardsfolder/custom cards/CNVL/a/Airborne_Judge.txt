@@ -9,4 +9,4 @@ T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.S
 SVar:TrigTapAll:DB$ TapAll | ValidCards$ Creature.withoutDefender
 A:AB$ Effect | Duration$ EndOfTurn | CopyForSimulation$ True | Cost$ 1 WU | StaticAbilities$ CanAttack | SpellDescription$ Creatures you control with defender can attack this turn as though they didn't have defender.
 SVar:CanAttack:Mode$ CanAttackDefender | ValidCard$ Creature.YouCtrl+withDefender | Description$ Creatures you control with defender can attack this turn as though they didn't have defender.
-Oracle:Flash, flying, defender\nWhen Airborne Judge enters the battlefield, tap all creatures without defender.\n{1}{WU}: Creatures you control with defender can attack this turn as though they didn’t have defender.
+Oracle:Flash, flying, defender\nWhen Airborne Judge enters the battlefield, tap all creatures without defender.\n{1}{WU}: Creatures you control with defender can attack this turn as though they didn't have defender.

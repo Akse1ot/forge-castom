@@ -211,6 +211,7 @@ Licid:Licids
 Lizard:Lizards
 Llama:Llamas
 Lobster:Lobsters
+Mage:Mages
 Manticore:Manticores
 Masticore:Masticores
 Medusan:Medusans

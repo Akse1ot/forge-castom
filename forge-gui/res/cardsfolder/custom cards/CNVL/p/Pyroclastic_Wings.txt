@@ -1,4 +1,4 @@
-Name:Pyroclastic Plating
+Name:Pyroclastic Wings
 ManaCost:WU
 Types:Artifact Creature Bird
 PT:1/1

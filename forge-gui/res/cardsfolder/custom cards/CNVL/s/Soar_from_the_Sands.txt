@@ -5,4 +5,4 @@ A:SP$ DealDamage | ValidTgts$ Creature.attacking,Creature.blocking | TgtPrompt$ 
 SVar:DBDealDamage:DB$ DealDamage | NumDmg$ 2 | Defined$ TargetedController | SubAbility$ DBToken | StackDescription$ None
 SVar:DBToken:DB$ Token | TokenScript$ r_1_1_insect_samurai | TokenAmount$ 2
 DeckHas:Ability$Token & Type$Insect|Samurai
-Oracle:Soar from the Sands deals 2 damage to target attacking or blocking creature and 2 damage to that creature’s controller.\nCreate two 1/1 red Insect Samurai creature tokens.
+Oracle:Soar from the Sands deals 2 damage to target attacking or blocking creature and 2 damage to that creature's controller.\nCreate two 1/1 red Insect Samurai creature tokens.

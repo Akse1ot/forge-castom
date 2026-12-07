@@ -1,301 +1,301 @@
 //Rank|Name|Rarity|Set
-#1|Growth|M|CNVL
-#2|Vigilant Breeder|R|CNVL
-#3|Vital Reclaimer|M|CNVL
-#4|Primary Broodmother|R|CNVL
-#5|Change of Perspective|U|CNVL
-#6|Dreamer|M|CNVL
-#7|Enlightened One|M|CNVL
+#1|Dreamer|M|CNVL
+#2|Vital Reclaimer|M|CNVL
+#3|Change of Perspective|U|CNVL
+#4|Mayor of the South|R|CNVL
+#5|Nightmare Collector|R|CNVL
+#6|Wingless Prodigy|M|CNVL
+#7|Primary Broodmother|R|CNVL
 #8|Stataira|M|CNVL
-#9|Nightmare Collector|R|CNVL
+#9|Circular Rage|R|CNVL
 #10|Passionate Bruiser|R|CNVL
 #11|Unparalleled Symbiosis|M|CNVL
 #12|Harbinger of the Sun|U|CNVL
-#13|Mayor of the South|R|CNVL
-#14|Circular Rage|R|CNVL
-#15|Circle of Opulence|M|CNVL
-#16|Primal Fury|C|CNVL
-#17|Soar from the Sands|U|CNVL
-#18|Flamefist Warrior|U|CNVL
-#19|Submerge the Weak|R|CNVL
-#20|Superior Wingset|M|CNVL
-#21|Vivify the Elements|R|CNVL
-#22|Rooted Change|U|CNVL
-#23|Connected Agony|C|CNVL
-#24|Kiss of Fate|U|CNVL
-#25|Frontline Armor|U|CNVL
-#26|Wingless Prodigy|M|CNVL
-#27|Erase from Existence|R|CNVL
-#28|Celestial Queen|M|CNVL
-#29|Sleykin, Curious Wanderer|M|CNVL
-#30|Frostscale Monster|R|CNVL
-#31|Apex Warrior|R|CNVL
-#32|Gravegorger|U|CNVL
-#33|Elder Landwart|C|CNVL
-#34|Hiro|M|CNVL
-#35|Collective Chieftain|U|CNVL
-#36|Silent Predator|U|CNVL
-#37|Ravenous Oppressor|U|CNVL
-#38|False Confidant|R|CNVL
-#39|Glacial Guardian|R|CNVL
-#40|Martial Checkmate|R|CNVL
-#41|Venal Guardian|U|CNVL
-#42|Arachtog|R|CNVL
-#43|Scalewing Mutant|U|CNVL
-#44|Canovol, Soul of the World|M|CNVL
-#45|Diving Suppressor|U|CNVL
-#46|Revolution|R|CNVL
-#47|Preemptive Action|C|CNVL
-#48|Feed the Horrors|C|CNVL
-#49|Earth Shatterer|R|CNVL
-#50|Eager Archivist|R|CNVL
-#51|Famished Contest|C|CNVL
-#52|Beast Caller|M|CNVL
-#53|Ardent Converter|R|CNVL
-#54|Volcanic Projectiles|C|CNVL
-#55|Blazing Charge|U|CNVL
-#56|Shrewd Mentor|U|CNVL
-#57|Astral Elder|R|CNVL
-#58|Merge Potentiality|U|CNVL
-#59|Airborne Punisher|R|CNVL
-#60|Orc Smash|U|CNVL
-#61|Master of Rites|U|CNVL
-#62|Catalyst Mage|R|CNVL
-#63|Subjugate|R|CNVL
-#64|Cleanse Essence|U|CNVL
+#13|Frontline Armor|U|CNVL
+#14|Flamefist Warrior|U|CNVL
+#15|Vivify the Elements|R|CNVL
+#16|Rooted Change|U|CNVL
+#17|Enlightened One|M|CNVL
+#18|Primal Fury|C|CNVL
+#19|Growth|M|CNVL
+#20|Gravegorger|U|CNVL
+#21|Erase from Existence|R|CNVL
+#22|Submerge the Weak|R|CNVL
+#23|Soar from the Sands|U|CNVL
+#24|Superior Wingset|M|CNVL
+#25|Frostscale Monster|R|CNVL
+#26|Apex Warrior|R|CNVL
+#27|Ravenous Oppressor|U|CNVL
+#28|Connected Agony|C|CNVL
+#29|Kiss of Fate|U|CNVL
+#30|Elder Landwart|C|CNVL
+#31|Silent Predator|U|CNVL
+#32|Sleykin, Curious Wanderer|M|CNVL
+#33|Glacial Guardian|R|CNVL
+#34|Diving Suppressor|U|CNVL
+#35|Arachtog|R|CNVL
+#36|Subjugate|R|CNVL
+#37|Circle of Opulence|M|CNVL
+#38|Hiro|M|CNVL
+#39|Summoner of Rage|R|CNVL
+#40|Vigilant Breeder|R|CNVL
+#41|Collective Chieftain|U|CNVL
+#42|False Confidant|R|CNVL
+#43|Celestial Queen|M|CNVL
+#44|Revolution|R|CNVL
+#45|Pyroclastic Plating|R|CNVL
+#46|Feeding Turf|R|CNVL
+#47|Famished Contest|C|CNVL
+#48|Beast Caller|M|CNVL
+#49|Martial Checkmate|R|CNVL
+#50|Preemptive Action|C|CNVL
+#51|Eager Archivist|R|CNVL
+#52|Feed the Horrors|C|CNVL
+#53|Volcanic Projectiles|C|CNVL
+#54|Scalewing Mutant|U|CNVL
+#55|Astral Elder|R|CNVL
+#56|Airborne Punisher|R|CNVL
+#57|Scalewing Climber|M|CNVL
+#58|Earth Shatterer|R|CNVL
+#59|Mines of Fortune|R|CNVL
+#60|Ardent Converter|R|CNVL
+#61|Merge Potentiality|U|CNVL
+#62|Orc Smash|U|CNVL
+#63|Catalyst Mage|R|CNVL
+#64|Shrewd Mentor|U|CNVL
 #65|Consume Essence|C|CNVL
-#66|Scalewing Climber|M|CNVL
-#67|Vigorous One|R|CNVL
-#68|Mountainous Chanter|R|CNVL
-#69|Feel the Drop|U|CNVL
-#70|Unbodied Guardians|U|CNVL
-#71|Summoner of Rage|R|CNVL
-#72|Drifting Marksman|U|CNVL
-#73|Millenary Deception|R|CNVL
-#74|Induced Meditation|C|CNVL
-#75|Iridescent Coating|C|CNVL
-#76|Trader of Wisdom|C|CNVL
-#77|Airborne Judge|R|CNVL
-#78|Channel the Surge|R|CNVL
-#79|Terrifying Emergence|R|CNVL
-#80|Vicious Reclaimer|U|CNVL
-#81|Feeding Turf|R|CNVL
-#82|Freshwinged Predator|U|CNVL
-#83|Path to Prosperity|U|CNVL
-#84|Hardened Conqueror|C|CNVL
-#85|Voracious Hulk|C|CNVL
-#86|Sentient Swarmleader|U|CNVL
-#87|Blazing Commander|R|CNVL
-#88|Vanward Scout|C|CNVL
+#66|Master of Rites|U|CNVL
+#67|Venal Guardian|U|CNVL
+#68|Path to Prosperity|U|CNVL
+#69|Unbodied Guardians|U|CNVL
+#70|Trader of Wisdom|C|CNVL
+#71|Vigorous One|R|CNVL
+#72|Blazing Commander|R|CNVL
+#73|Drifting Marksman|U|CNVL
+#74|Vicious Reclaimer|U|CNVL
+#75|Freshwinged Predator|U|CNVL
+#76|Millenary Deception|R|CNVL
+#77|Vanward Scout|C|CNVL
+#78|Scalewing Drifter|C|CNVL
+#79|Induced Meditation|C|CNVL
+#80|Iridescent Coating|C|CNVL
+#81|Voracious Hulk|C|CNVL
+#82|Airborne Judge|R|CNVL
+#83|Channel the Surge|R|CNVL
+#84|Mountainous Chanter|R|CNVL
+#85|Terrifying Emergence|R|CNVL
+#86|Hardened Conqueror|C|CNVL
+#87|Retired Commander|R|CNVL
+#88|Sentient Swarmleader|U|CNVL
 #89|Aether Grip|C|CNVL
-#90|Retired Commander|R|CNVL
-#91|Berserking Monk|U|CNVL
-#92|Mines of Fortune|R|CNVL
-#93|Scalewing Drifter|C|CNVL
-#94|Memory Thief|U|CNVL
-#95|Perpetual Sower|U|CNVL
-#96|Mudcoated Tracker|C|CNVL
-#97|Consuming Monstrosity|U|CNVL
-#98|Vernal Cultivator|C|CNVL
-#99|First Guardian|U|CNVL
-#100|Crown Warden|U|CNVL
-#101|Gleaming Manslayer|C|CNVL
-#102|Holy Passage|R|CNVL
-#103|Enchanted Mountainpass|R|CNVL
-#104|Wildlife Healer|U|CNVL
-#105|Icebreaker|C|CNVL
-#106|Peculiar Mutation|U|CNVL
-#107|Volcanic Springs|R|CNVL
-#108|Fervent Hunter|U|CNVL
-#109|Landwarp|C|CNVL
-#110|Jewelled Paladin|R|CNVL
-#111|Lightning Mage|U|CNVL
-#112|Nomadic Necessity|C|CNVL
-#113|Ruthless Mother|U|CNVL
-#114|Voracious Onslaught|R|CNVL
-#115|Take Knowledge|C|CNVL
-#116|Rapid Screecher|U|CNVL
-#117|Eternal Observer|R|CNVL
-#118|Wearer of a Thousand Faces|R|CNVL
-#119|Allocator of Arms|R|CNVL
-#120|Contemplate|C|CNVL
-#121|Infernal Dreams|U|CNVL
-#122|Avid Seeker|C|CNVL
-#123|Guzzlemouth Beast|U|CNVL
-#124|Standard Responder|C|CNVL
-#125|Fateful Entrance|R|CNVL
-#126|Preposterous Growth|C|CNVL
-#127|Aerial Intelligence|R|CNVL
-#128|Touch of Eternity|M|CNVL
-#129|Aetherised Remembrance|R|CNVL
-#130|Skybound Acropolis|R|CNVL
-#131|Explosive Brawl|C|CNVL
-#132|Nimble Harvester|U|CNVL
-#133|Caveborn Elder|C|CNVL
-#134|Manifested Horror|C|CNVL
-#135|Carcass Aviator|C|CNVL
-#136|Library of Memories|R|CNVL
-#137|Harvest Energy|U|CNVL
-#138|Excavation Site|C|CNVL
-#139|Take Flight I|C|CNVL
-#140|Deformed Colossus|R|CNVL
-#141|Treetop Giant|C|CNVL
-#142|Boundless Perception|R|CNVL
-#143|Farming Grounds|R|CNVL
-#144|Harvest Call|R|CNVL
-#145|Surveillance Engine|C|CNVL
-#146|Hunting Gear|C|CNVL
-#147|Frontline Preacher|C|CNVL
-#148|Mistbringer|C|CNVL
-#149|Edit History|R|CNVL
-#150|Portal Guard|C|CNVL
-#151|Primal Power|C|CNVL
-#152|Home of Nightmares|R|CNVL
-#153|Martial Cleric|U|CNVL
-#154|Hands of Cremation|U|CNVL
-#155|Sudden Growth|U|CNVL
-#156|Pyroclastic Plating|R|CNVL
-#157|Pyroclastic Wings|C|CNVL
-#158|Aether Bomb|U|CNVL
-#159|Burial Rites|U|CNVL
-#160|Cease Matter|C|CNVL
-#161|Domain Shift|U|CNVL
-#162|Elder Merchant|C|CNVL
-#163|Leaping Executioner|C|CNVL
-#164|Paramount Scholar|U|CNVL
-#165|Blood Magic|U|CNVL
-#166|Feed on the Mind|U|CNVL
-#167|Wistful Anthophile|C|CNVL
-#168|Sacred Hunting Grounds|R|CNVL
-#169|Aerial Intervention|U|CNVL
-#170|Inquirer of Knowledge|C|CNVL
-#171|Eye of Evolution|R|CNVL
-#172|The Power of Martyrs|R|CNVL
+#90|Mudcoated Tracker|C|CNVL
+#91|Consuming Monstrosity|U|CNVL
+#92|Memory Thief|U|CNVL
+#93|Perpetual Sower|U|CNVL
+#94|Berserking Monk|U|CNVL
+#95|Vernal Cultivator|C|CNVL
+#96|Holy Passage|R|CNVL
+#97|Harvest Call|R|CNVL
+#98|Wildlife Healer|U|CNVL
+#99|Fervent Hunter|U|CNVL
+#100|Fateful Entrance|R|CNVL
+#101|First Guardian|U|CNVL
+#102|Crown Warden|U|CNVL
+#103|Gleaming Manslayer|C|CNVL
+#104|Lightning Mage|U|CNVL
+#105|Enchanted Mountainpass|R|CNVL
+#106|Landwarp|C|CNVL
+#107|Burial Rites|U|CNVL
+#108|Volcanic Springs|R|CNVL
+#109|Farming Grounds|R|CNVL
+#110|Peculiar Mutation|U|CNVL
+#111|Jewelled Paladin|R|CNVL
+#112|Standard Responder|C|CNVL
+#113|Icebreaker|C|CNVL
+#114|Eternal Observer|R|CNVL
+#115|The Power of Martyrs|R|CNVL
+#116|Contemplate|C|CNVL
+#117|Canovol, Soul of the World|M|CNVL
+#118|Take Knowledge|C|CNVL
+#119|Rapid Screecher|U|CNVL
+#120|Winged Explorer|U|CNVL
+#121|Feel the Drop|U|CNVL
+#122|Nomadic Necessity|C|CNVL
+#123|Avid Seeker|C|CNVL
+#124|Ruthless Mother|U|CNVL
+#125|Voracious Onslaught|R|CNVL
+#126|Allocator of Arms|R|CNVL
+#127|Edit History|R|CNVL
+#128|Infernal Dreams|U|CNVL
+#129|Wearer of a Thousand Faces|R|CNVL
+#130|Hallowed Punisher|U|CNVL
+#131|Skybound Acropolis|R|CNVL
+#132|Cease Matter|C|CNVL
+#133|Nimble Harvester|U|CNVL
+#134|Guzzlemouth Beast|U|CNVL
+#135|Preposterous Growth|C|CNVL
+#136|Take Flight I|C|CNVL
+#137|Cleanse Essence|U|CNVL
+#138|Aetherised Remembrance|R|CNVL
+#139|Aerial Intelligence|R|CNVL
+#140|Touch of Eternity|M|CNVL
+#141|Eye of Evolution|R|CNVL
+#142|Manifested Horror|C|CNVL
+#143|Carcass Aviator|C|CNVL
+#144|Explosive Brawl|C|CNVL
+#145|Blazing Charge|U|CNVL
+#146|Harvest Energy|U|CNVL
+#147|Deformed Colossus|R|CNVL
+#148|Caveborn Elder|C|CNVL
+#149|Excavation Site|C|CNVL
+#150|Martial Cleric|U|CNVL
+#151|Surveillance Engine|C|CNVL
+#152|Hunting Gear|C|CNVL
+#153|Hands of Cremation|U|CNVL
+#154|Pyroclastic Wings|C|CNVL
+#155|Portal Guard|C|CNVL
+#156|Library of Memories|R|CNVL
+#157|Treetop Giant|C|CNVL
+#158|Home of Nightmares|R|CNVL
+#159|Boundless Perception|R|CNVL
+#160|Mistbringer|C|CNVL
+#161|Leaping Executioner|C|CNVL
+#162|Fallen Watchman|C|CNVL
+#163|Primal Power|C|CNVL
+#164|Wistful Anthophile|C|CNVL
+#165|Elder Merchant|C|CNVL
+#166|Sudden Growth|U|CNVL
+#167|Aerial Intervention|U|CNVL
+#168|Domain Shift|U|CNVL
+#169|Sacred Hunting Grounds|R|CNVL
+#170|Blood Magic|U|CNVL
+#171|Paramount Scholar|U|CNVL
+#172|Feed on the Mind|U|CNVL
 #173|Inciting Warchanter|R|CNVL
-#174|Aberrant Heart|C|CNVL
-#175|Pyroclastic Landing|C|CNVL
-#176|Replenishing Rock|C|CNVL
-#177|Silver Diamond|C|CNVL
-#178|Sulfur Pool|C|CNVL
-#179|Amphibian Hunter|C|CNVL
-#180|Aetherised Pumice|C|CNVL
-#181|Eternal Furnace|C|CNVL
-#182|Explorer's Diary|C|CNVL
-#183|Sunlight Orb|C|CNVL
-#184|Churn Existence|C|CNVL
-#185|Prompt Response|U|CNVL
-#186|Frenzied Believer|C|CNVL
-#187|Persistent Stalker|U|CNVL
-#188|Commander's Compass|U|CNVL
-#189|Barkskin Stalker|C|CNVL
-#190|Intangible Oculus|C|CNVL
-#191|Fading Soul|C|CNVL
-#192|Self-Righteous Paladin|C|CNVL
-#193|Lethal Defense|C|CNVL
-#194|Nightmare Vessel|C|CNVL
-#195|Cane of Evolution|C|CNVL
-#196|Read the Future|U|CNVL
-#197|Lone Traveler|C|CNVL
-#198|Dispense Vitality|U|CNVL
-#199|Aether Wings|U|CNVL
-#200|Force of Mind|C|CNVL
-#201|Shadowplated Pounder|C|CNVL
+#174|Inquirer of Knowledge|C|CNVL
+#175|Frenzied Believer|U|CNVL
+#176|Aberrant Heart|C|CNVL
+#177|Pyroclastic Landing|C|CNVL
+#178|Replenishing Rock|C|CNVL
+#179|Silver Diamond|C|CNVL
+#180|Cane of Evolution|C|CNVL
+#181|Sulfur Pool|C|CNVL
+#182|Frontline Preacher|C|CNVL
+#183|Amphibian Hunter|C|CNVL
+#184|Barkskin Stalker|C|CNVL
+#185|Aetherised Pumice|C|CNVL
+#186|Prompt Response|U|CNVL
+#187|Eternal Furnace|C|CNVL
+#188|Explorer's Diary|C|CNVL
+#189|Persistent Stalker|U|CNVL
+#190|Sunlight Orb|C|CNVL
+#191|Commander's Compass|U|CNVL
+#192|Churn Existence|C|CNVL
+#193|Intangible Oculus|C|CNVL
+#194|Zealous Gamekeeper|U|CNVL
+#195|Transmuting Entry|R|CNVL
+#196|Fading Soul|C|CNVL
+#197|Self-Righteous Paladin|C|CNVL
+#198|Lethal Defense|C|CNVL
+#199|Nightmare Vessel|C|CNVL
+#200|Aether Wings|U|CNVL
+#201|Read the Future|U|CNVL
 #202|Freeze|C|CNVL
-#203|Zealous Gamekeeper|U|CNVL
-#204|Ashen Mesa|U|CNVL
-#205|Barren Tundra|U|CNVL
-#206|Desert Hill|U|CNVL
-#207|Dry Rainforest|U|CNVL
-#208|Forest Glade|U|CNVL
-#209|Freshwater Wetlands|U|CNVL
-#210|Glacier Cave|U|CNVL
-#211|Grey Eyrie|U|CNVL
-#212|Twisted Forest|U|CNVL
-#213|Underwater Grotto|U|CNVL
-#214|Disdainful Explorer|U|CNVL
-#215|Disgraced Noble|U|CNVL
-#216|Hallowed Punisher|U|CNVL
-#217|Sudden Scales|C|CNVL
-#218|Sensory Arena|R|CNVL
-#219|Heart for a Heart|C|CNVL
-#220|Stern Guardian|C|CNVL
-#221|Distorter of Senses|C|CNVL
-#222|Tagteam Tactics|C|CNVL
-#223|Rooted Carnivore|C|CNVL
-#224|Recharge|U|CNVL
-#225|Komonitor Bait|C|CNVL
-#226|Grave Dweller|C|CNVL
-#227|Young Huntress|C|CNVL
-#228|Enter Berserk|C|CNVL
-#229|Divine Destroyer|U|CNVL
-#230|Disposable Servant|C|CNVL
-#231|Lightning Predator|U|CNVL
-#232|Callous Healer|U|CNVL
-#233|Gross Enlargement|U|CNVL
-#234|Innate Horror|C|CNVL
-#235|Return to Prevalence|C|CNVL
-#236|Revitalise|C|CNVL
-#237|Astute One|U|CNVL
-#238|Award Prestige|U|CNVL
-#239|Blinding Prophet|U|CNVL
-#240|Transmuting Entry|R|CNVL
-#241|Unadorned Servant|C|CNVL
-#242|Swellskin Diver|C|CNVL
-#243|Selfless Cadet|C|CNVL
-#244|Resource Carrier|C|CNVL
-#245|Cinmund Virtuoso|U|CNVL
-#246|Elder Explorer|C|CNVL
-#247|Giant of Harvest|M|CNVL
-#248|Nightmare Call|U|CNVL
-#249|Avid Collector|C|CNVL
-#250|Swift Response I|C|CNVL
-#251|Frame Forger|U|CNVL
-#252|Secret Observatory|U|CNVL
-#253|Lone Prophet|C|CNVL
-#254|Anguish Weaver|C|CNVL
-#255|Knight of Diamonds|C|CNVL
-#256|Swamp Elder|C|CNVL
-#257|Volcanic Creation|R|CNVL
-#258|Law of the Jungle|R|CNVL
-#259|Anxious Nestling|C|CNVL
-#260|Channel the Force|U|CNVL
-#261|Ground Patrol|C|CNVL
-#262|Herald of Pain|C|CNVL
-#263|Meditating Warrior|C|CNVL
-#264|Supernatural Journeyer|M|CNVL
-#265|Swarm Strike|C|CNVL
-#266|Plagued by Nightmares|C|CNVL
-#267|Faceless Dread|C|CNVL
-#268|Harvesting Apparatus|C|CNVL
-#269|Green Sentry|C|CNVL
-#270|Tainted Reality|R|CNVL
-#271|Festive Gatekeeper|C|CNVL
-#272|Newborn Arachnid|C|CNVL
-#273|Nightmare Neophyte|C|CNVL
-#274|Keeper of Songs|C|CNVL
-#275|Incautious Agent|C|CNVL
-#276|Reckless Juvenile|C|CNVL
-#277|Infuse With Life|U|CNVL
-#278|Religion of War|R|CNVL
-#279|Volcanic Drive|U|CNVL
-#280|Fallen Watchman|U|CNVL
-#281|Arcane Commander|U|CNVL
-#282|Bold Standard-bearer|C|CNVL
-#283|Redistribute|C|CNVL
+#203|Lone Traveler|C|CNVL
+#204|Dispense Vitality|U|CNVL
+#205|Aether Bomb|U|CNVL
+#206|Force of Mind|C|CNVL
+#207|Disgraced Noble|U|CNVL
+#208|Disdainful Explorer|U|CNVL
+#209|Shadowplated Pounder|C|CNVL
+#210|Secret Observatory|U|CNVL
+#211|Ashen Mesa|U|CNVL
+#212|Barren Tundra|U|CNVL
+#213|Stern Guardian|C|CNVL
+#214|Grave Dweller|C|CNVL
+#215|Desert Hill|U|CNVL
+#216|Sudden Scales|C|CNVL
+#217|Dry Rainforest|U|CNVL
+#218|Gross Enlargement|U|CNVL
+#219|Forest Glade|U|CNVL
+#220|Freshwater Wetlands|U|CNVL
+#221|Glacier Cave|U|CNVL
+#222|Distorter of Senses|C|CNVL
+#223|Grey Eyrie|U|CNVL
+#224|Tagteam Tactics|C|CNVL
+#225|Twisted Forest|U|CNVL
+#226|Sensory Arena|R|CNVL
+#227|Callous Healer|U|CNVL
+#228|Underwater Grotto|U|CNVL
+#229|Heart for a Heart|C|CNVL
+#230|Divine Destroyer|U|CNVL
+#231|Komonitor Bait|C|CNVL
+#232|Young Huntress|C|CNVL
+#233|Rooted Carnivore|C|CNVL
+#234|Recharge|U|CNVL
+#235|Disposable Servant|C|CNVL
+#236|Blinding Prophet|U|CNVL
+#237|Swellskin Diver|C|CNVL
+#238|Enter Berserk|C|CNVL
+#239|Lightning Predator|U|CNVL
+#240|Revitalise|C|CNVL
+#241|Astute One|U|CNVL
+#242|Nightmare Neophyte|C|CNVL
+#243|Innate Horror|C|CNVL
+#244|Anguish Weaver|C|CNVL
+#245|Return to Prevalence|C|CNVL
+#246|Frame Forger|U|CNVL
+#247|Unadorned Servant|C|CNVL
+#248|Award Prestige|U|CNVL
+#249|Selfless Cadet|C|CNVL
+#250|Avid Collector|C|CNVL
+#251|Cinmund Virtuoso|U|CNVL
+#252|Resource Carrier|C|CNVL
+#253|Elder Explorer|C|CNVL
+#254|Nightmare Call|U|CNVL
+#255|Lone Prophet|C|CNVL
+#256|Anxious Nestling|C|CNVL
+#257|Swift Response I|C|CNVL
+#258|Infuse With Life|U|CNVL
+#259|Knight of Diamonds|C|CNVL
+#260|Giant of Harvest|M|CNVL
+#261|Channel the Force|U|CNVL
+#262|Swamp Elder|C|CNVL
+#263|Volcanic Creation|R|CNVL
+#264|Herald of Pain|C|CNVL
+#265|Law of the Jungle|R|CNVL
+#266|Harvesting Apparatus|C|CNVL
+#267|Ground Patrol|C|CNVL
+#268|Festive Gatekeeper|C|CNVL
+#269|Meditating Warrior|C|CNVL
+#270|Faceless Dread|C|CNVL
+#271|Supernatural Journeyer|M|CNVL
+#272|Green Sentry|C|CNVL
+#273|Keeper of Songs|C|CNVL
+#274|Swarm Strike|C|CNVL
+#275|Plagued by Nightmares|C|CNVL
+#276|Newborn Arachnid|C|CNVL
+#277|Bold Standard-bearer|C|CNVL
+#278|Tainted Reality|R|CNVL
+#279|Incautious Agent|C|CNVL
+#280|Reckless Juvenile|C|CNVL
+#281|Religion of War|R|CNVL
+#282|Redistribute|C|CNVL
+#283|Volcanic Drive|U|CNVL
 #284|Absence of Gravity|U|CNVL
-#285|Arbitrary Punishment|C|CNVL
-#286|Purposeful One|C|CNVL
-#287|Sinister Scheme|R|CNVL
-#288|Mutilated Memories|R|CNVL
-#289|Mirrorscale Mutation|C|CNVL
-#290|Winged Explorer|U|CNVL
-#291|Festival of the Hunt|U|CNVL
-#292|Sudden Existence|R|CNVL
-#293|Anxiety Attack|C|CNVL
-#294|Blinded by the Light|C|CNVL
-#295|Return To The Sun|C|CNVL
-#296|Essence Carrier|U|CNVL
-#297|Terramorph I|C|CNVL
-#298|Healing Palms|C|CNVL
+#285|Arcane Commander|U|CNVL
+#286|Arbitrary Punishment|C|CNVL
+#287|Purposeful One|C|CNVL
+#288|Sinister Scheme|R|CNVL
+#289|Sudden Existence|R|CNVL
+#290|Mutilated Memories|R|CNVL
+#291|Mirrorscale Mutation|C|CNVL
+#292|Blinded by the Light|C|CNVL
+#293|Festival of the Hunt|U|CNVL
+#294|Essence Carrier|U|CNVL
+#295|Anxiety Attack|C|CNVL
+#296|Terramorph I|C|CNVL
+#297|Healing Palms|C|CNVL
+#298|Return To The Sun|C|CNVL
 #299|Exothermicity|C|CNVL
 #300|Cinmund Fanatic|R|CNVL
