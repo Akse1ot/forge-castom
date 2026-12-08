@@ -27,10 +27,6 @@ final class ChaosRatings {
         custom = loadCustomRatings(directory.resolve("custom_ratings.tsv"));
     }
 
-    boolean isAvailable() {
-        return !standard.isEmpty() || !custom.isEmpty();
-    }
-
     int standardSize() {
         return standard.size();
     }
@@ -66,7 +62,7 @@ final class ChaosRatings {
         return identified && custom.containsKey(name) ? new Rating(custom.get(name), "supplemental_rating") : null;
     }
 
-    private static boolean isCanonicalCustom(PaperCard card) {
+    static boolean isCanonicalCustom(PaperCard card) {
         StaticData data = StaticData.instance();
         if (data == null) {
             return false;

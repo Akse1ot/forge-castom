@@ -209,7 +209,7 @@ final class ChaosDeckTuner {
                 value += evaluator.landUtility(source);
                 var strength = evaluator.strength(card);
                 if (strength.value() != null) {
-                    value += (evaluator.poolValue(card, strength, 35) - 35) * .1;
+                    value += (evaluator.poolValue(card, strength) - 35) * .1;
                 }
             }
             return value;
@@ -222,7 +222,7 @@ final class ChaosDeckTuner {
         if (strength.aiSupport() == ChaosAiEvidence.Status.UNSUPPORTED) {
             return 0;
         }
-        return evaluator.poolValue(card, strength, 30);
+        return evaluator.poolValue(card, strength);
     }
 
     static void reconcile(Deck deck, List<PaperCard> stock) {

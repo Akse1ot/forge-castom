@@ -75,7 +75,7 @@ public class ChaosDraftEvaluatorTest extends AITest {
     }
 
     @Test
-    public void replaysEightArchivedUnratedPicksWithoutChangingTheirScores() throws IOException {
+    public void replaysEightArchivedPacksWithComparableNativeEvidence() throws IOException {
         JsonObject fixtures = unratedFixtures();
         try (RatingFiles files = new RatingFiles()) {
             ChaosRatings ratings = fixtureRatings(files, fixtures);
@@ -87,10 +87,11 @@ public class ChaosDraftEvaluatorTest extends AITest {
                 DeckColors colors = colors(fixture.get("colors").getAsInt());
                 var evaluator = new ChaosDraftEvaluator(ratings, pool, colors.getChosenColors(), new Deck(), true);
                 var before = evaluator.evaluatePack(pack, 2, true);
-                assertEquals(before.get(0).exclusion(), "unrated");
-                assertNull(before.get(0).strength().value());
-                assertEquals(before.get(0).support(), Support.UNKNOWN);
-                assertEquals(before.get(0).score(), Double.NEGATIVE_INFINITY);
+                assertTrue(before.get(0).selectable(), "case " + fixture.get("id"));
+                assertEquals(before.get(0).strength().base().source(), "forge_rnk");
+                assertEquals(before.get(0).strength().base().value(),
+                        ChaosCardValuation.calibrate(CardRanker.getRawScore(pack.get(0))), .000001);
+                assertTrue(Double.isFinite(before.get(0).score()));
                 PaperCard expected = pack.stream().filter(card -> card.getName().equals(
                         fixture.get("expected").getAsString())).findFirst().orElseThrow();
                 for (int repeat = 0; repeat < 3; repeat++) {
@@ -126,15 +127,16 @@ public class ChaosDraftEvaluatorTest extends AITest {
         try (RatingFiles files = new RatingFiles()) {
             PaperCard orb = FModel.getMagicDb().getCommonCards().getCard("Sunlight Orb", "CNVL");
             PaperCard winds = FModel.getMagicDb().getCommonCards().getCard("Shredding Winds", "THS");
-            double nativeScore = CardRanker.getRawScore(orb);
-            assertTrue(nativeScore >= 0);
+            double rawScore = CardRanker.getRawScore(orb);
+            assertTrue(rawScore >= 0);
+            double nativeScore = ChaosCardValuation.calibrate(rawScore);
             // The first native slot has a 0.5 larger booster preference than the second.
             Files.writeString(files.directory.resolve("ratings.tsv"),
                     "Shredding Winds\t" + (nativeScore + 0.5) + "\nGrizzly Bears\t65\n");
             var ratings = files.load();
             var tie = new ChaosDraftEvaluator(ratings, List.of(), ColorSet.fromMask(MagicColor.WHITE | MagicColor.GREEN),
                     new Deck(), true).evaluatePack(List.of(orb, winds), 2, true);
-            assertEquals(tie.get(0).exclusion(), "unrated");
+            assertTrue(tie.get(0).selectable());
             assertEquals(nativeScore + tie.get(0).nativeBonus(), tie.get(1).score());
             assertSame(choose(List.of(orb, winds), List.of(), colors(MagicColor.WHITE | MagicColor.GREEN), ratings), orb);
 
@@ -391,7 +393,7 @@ public class ChaosDraftEvaluatorTest extends AITest {
             var evaluator = evaluator(files, new Deck(), List.of());
             assertEquals(evaluator.strength(official).value(), 87.0);
             assertNull(evaluator.strength(collision).external());
-            assertEquals(evaluator.strength(collision).source(), "estimated");
+            assertEquals(evaluator.strength(collision).base().confidence(), ChaosCardValuation.Confidence.APPROXIMATE);
             assertEquals(evaluator.strength(collision).support(), Support.UNKNOWN);
             assertTrue(evaluator.strength(collision).value() > 0);
             assertNull(evaluator.strength(noEstimate).value());
@@ -432,17 +434,16 @@ public class ChaosDraftEvaluatorTest extends AITest {
             assertTrue(evaluator.preview(List.of(bears, bears)).get(bears).recommended());
             BoosterDraft full = new BoosterDraft(LimitedPoolType.Full, 1);
             BoosterDraft block = new BoosterDraft(LimitedPoolType.Block, 1);
-            assertTrue(FullChaosDraftPicker.usesRatings(true, true, full));
-            assertFalse(FullChaosDraftPicker.usesRatings(false, true, full));
-            assertFalse(FullChaosDraftPicker.usesRatings(true, false, full));
-            assertFalse(FullChaosDraftPicker.usesRatings(true, true, block));
+            assertTrue(FullChaosDraftPicker.usesValuation(true, full));
+            assertFalse(FullChaosDraftPicker.usesValuation(false, full));
+            assertFalse(FullChaosDraftPicker.usesValuation(true, block));
             assertSame(FullChaosDraftPicker.choose(List.of(bears, PaperCard.FAKE_CARD), List.of(),
                     new DeckColors(), 1, block), bears);
 
             PaperCard land = script("t/temple_garden.txt", "GRN");
             for (boolean enabled : List.of(false, true)) {
                 DeckColors inactive = new DeckColors();
-                FullChaosDraftPicker.updateColors(inactive, land, FullChaosDraftPicker.usesRatings(enabled, false, full));
+                FullChaosDraftPicker.updateColors(inactive, land, FullChaosDraftPicker.usesValuation(enabled, block));
                 DeckColors nativeColors = new DeckColors();
                 nativeColors.getChosenColors();
                 nativeColors.addColorsOf(land);
@@ -450,6 +451,164 @@ public class ChaosDraftEvaluatorTest extends AITest {
                 assertEquals(inactive.getChosenColors(), nativeColors.getChosenColors());
             }
         }
+    }
+
+    @Test
+    public void comparesAllSourcesWithoutAnExternalFileAndKeepsNativeOptOut() throws IOException {
+        try (RatingFiles files = new RatingFiles()) {
+            PaperCard strong = custom("Name:Strong Unknown Body", "ManaCost:2 G", "Types:Creature Bear",
+                    "PT:4/4", "K:Trample");
+            PaperCard weak = custom("Name:Weak Unknown Body", "ManaCost:2 G", "Types:Creature Bear",
+                    "PT:1/1", "K:Defender");
+            PaperCard unknown = custom("Name:Unclassified Effect", "ManaCost:2 G", "Types:Sorcery",
+                    "A:SP$ DigUntil | DigNum$ X", "SVar:X:Count$Valid Creature.YouCtrl");
+            PaperCard nativeOfficial = script("m/murder.txt", "M13");
+            PaperCard nativeCustom = FModel.getMagicDb().getCommonCards().getCard("Sunlight Orb", "CNVL");
+            PaperCard unrankedCustom = FModel.getMagicDb().getCommonCards().getCard("Fantasy Dragon", "TWDS");
+            Files.delete(files.directory.resolve("ratings.tsv"));
+            var ratings = files.load();
+            var nonlandPack = List.of(weak, strong, unknown, nativeOfficial, nativeCustom, unrankedCustom);
+            var draft = new BoosterDraft(LimitedPoolType.Chaos, 2);
+            var colors = colors(MagicColor.GREEN);
+            var picker = new ChaosDraftEvaluator(ratings, List.of(), colors.getChosenColors(), new Deck(), true);
+            var builder = new ChaosDraftEvaluator(ratings, nonlandPack, colors.getChosenColors(), new Deck(), true, true);
+            var tuner = new ChaosDraftEvaluator(ratings, nonlandPack, colors.getChosenColors(), new Deck(), true, true,
+                    new ChaosManaPlan(nonlandPack, new java.util.IdentityHashMap<>()), new java.util.IdentityHashMap<>());
+            for (PaperCard card : nonlandPack) {
+                assertEquals(builder.strength(card).base(), picker.strength(card).base(), card.getName());
+                assertEquals(tuner.strength(card).base(), picker.strength(card).base(), card.getName());
+            }
+            assertEquals(picker.strength(nativeOfficial).base().source(), "forge_rnk");
+            assertEquals(picker.strength(nativeCustom).base().source(), "forge_rnk");
+            assertNull(picker.strength(nativeCustom).external());
+            assertTrue(ChaosRatings.isCustom(unrankedCustom));
+            assertNull(DraftRankCache.getRanking(unrankedCustom.getName(), unrankedCustom.getEdition()));
+            assertEquals(picker.strength(unrankedCustom).base().confidence(), ChaosCardValuation.Confidence.APPROXIMATE);
+            assertEquals(picker.strength(strong).base().confidence(), ChaosCardValuation.Confidence.APPROXIMATE);
+            assertTrue(picker.strength(strong).base().value() > picker.strength(weak).base().value());
+            assertEquals(picker.strength(unknown).base(), ChaosCardValuation.UNKNOWN);
+            assertNull(picker.strength(unknown).value());
+            var pack = List.of(weak, strong);
+            assertSame(FullChaosDraftPicker.choose(pack, List.of(), colors, 1, draft, null, ratings, true), strong);
+            assertSame(FullChaosDraftPicker.choose(pack, List.of(), colors, 1, draft, null, ratings, false), weak);
+            assertSame(FullChaosDraftPicker.choose(List.of(weak, nativeOfficial), List.of(),
+                    colors(MagicColor.BLACK), 1, draft, null, ratings, true), nativeOfficial);
+            var visible = FullChaosDraftPicker.evaluateVisiblePack(draft, pack, new Deck(), ratings, true);
+            assertTrue(visible.get(strong).recommended());
+            assertTrue(visible.get(strong).value() > visible.get(weak).value());
+
+            var normal = picker.strength(nativeOfficial).base();
+            String saved = IBoosterDraft.CUSTOM_RANKINGS_FILE[0];
+            try {
+                IBoosterDraft.CUSTOM_RANKINGS_FILE[0] = "not-a-chaos-ranking.rnk";
+                var separate = new ChaosDraftEvaluator(ratings, List.of(), ColorSet.C, new Deck(), true);
+                assertEquals(separate.strength(nativeOfficial).base(), normal);
+                var cube = new BoosterDraft(LimitedPoolType.Custom, 2);
+                assertSame(FullChaosDraftPicker.choose(pack, List.of(), colors, 1, cube, null, ratings, true), weak);
+                assertSame(FullChaosDraftPicker.evaluateVisiblePack(cube, pack, new Deck(), ratings, true), PackEvaluation.empty());
+            } finally {
+                IBoosterDraft.CUSTOM_RANKINGS_FILE[0] = saved;
+            }
+        }
+    }
+
+    @Test
+    public void verifiesScriptCostsAndConditionsWhenMechanicalRatingsAreNeeded() throws IOException {
+        try (RatingFiles files = new RatingFiles()) {
+            PaperCard abrade = FModel.getMagicDb().getCommonCards().getCard("Abrade", "HOU");
+            PaperCard fetch = FModel.getMagicDb().getCommonCards().getCard("Fabled Passage", "ELD");
+            PaperCard kicker = FModel.getMagicDb().getCommonCards().getCard("Burst Lightning", "ZEN");
+            PaperCard costly = custom("Name:Costly Draw Probe", "ManaCost:1 U", "Types:Sorcery",
+                    "A:SP$ Draw | NumCards$ 2 | Cost$ Sac<1/Creature>");
+            PaperCard clean = custom("Name:Clean Draw Probe", "ManaCost:1 U", "Types:Sorcery", "A:SP$ Draw | NumCards$ 2");
+            PaperCard explicitMana = custom("Name:Explicit Mana Draw Probe", "ManaCost:1 U", "Types:Sorcery",
+                    "A:SP$ Draw | NumCards$ 2 | Cost$ 1 U");
+            PaperCard limited = custom("Name:Restricted Repeat Draw Probe", "ManaCost:U", "Types:Artifact",
+                    "A:AB$ Draw | Cost$ T | NumCards$ 1 | Activation$ Threshold | GameActivationLimit$ 1");
+            var context = new ChaosCardProfile.Context(List.of(), List.of(), new Deck(), false, true);
+            for (PaperCard card : List.of(abrade, fetch, kicker)) {
+                var masked = ChaosCardProfile.read(card).strength(null, null, context);
+                assertEquals(masked.base().confidence(), ChaosCardValuation.Confidence.APPROXIMATE, card.getName());
+                assertTrue(masked.value() >= 45, card.getName());
+            }
+            var evaluator = evaluator(files, new Deck(), List.of());
+            assertTrue(evaluator.strength(costly).base().value() < evaluator.strength(clean).base().value());
+            assertEquals(evaluator.strength(explicitMana).base().value(), evaluator.strength(clean).base().value());
+            assertEquals(evaluator.strength(limited).base().confidence(), ChaosCardValuation.Confidence.INSUFFICIENT);
+        }
+    }
+
+    @Test
+    public void distinguishesVanillaBodiesIncompleteScriptsAndRecognizedGrowth() throws IOException {
+        PaperCard hydra = FModel.getMagicDb().getCommonCards().getCard("Mossborn Hydra", "FDN");
+        PaperCard vanilla = custom("Name:Vanilla Growth Control", "ManaCost:2 G", "Types:Creature Bear", "PT:3/3");
+        PaperCard uncertain = custom("Name:Uncertain Growth Control", "ManaCost:2 G", "Types:Creature Bear", "PT:3/3",
+                "A:AB$ DigUntil | Cost$ T | DigNum$ X", "SVar:X:Count$Valid Creature.YouCtrl");
+        var empty = new ChaosCardProfile.Context(List.of(), List.of(), new Deck(), false, true);
+        var known = ChaosCardProfile.read(hydra).strength(null, null, empty);
+        var plain = ChaosCardProfile.read(vanilla).strength(null, null, empty);
+        var open = ChaosCardProfile.read(uncertain).strength(null, null, empty);
+        assertEquals(plain.base().coverage(), ChaosCardValuation.Coverage.NONE);
+        assertEquals(open.base().coverage(), ChaosCardValuation.Coverage.UNRECOGNIZED);
+        assertEquals(known.base().coverage(), ChaosCardValuation.Coverage.COMPLETE);
+        assertTrue(known.value() > plain.value());
+        assertEquals(open.base().value(), plain.base().value());
+        assertTrue(open.value() < plain.value());
+        try (RatingFiles files = new RatingFiles()) {
+            assertSame(choose(List.of(uncertain, vanilla), List.of(), colors(MagicColor.GREEN), files.load()), vanilla);
+        }
+    }
+
+    @Test
+    public void limitsThematicRankPremiumWhileKeepingIndependentPower() {
+        PaperCard theme = FModel.getMagicDb().getCommonCards().getAllCards("Arbitrary Punishment").stream()
+                .filter(paper -> DraftRankCache.getRanking(paper.getName(), paper.getEdition()) != null)
+                .findFirst().orElseThrow();
+        PaperCard enabler = custom("Name:Theme Enabler", "ManaCost:B", "Types:Creature Bear", "PT:1/1",
+                "A:AB$ Draw | Cost$ Discard<1/Card> | NumCards$ 1");
+        PaperCard hintOnly = custom("Name:Theme Hint Control", "ManaCost:B", "Types:Creature Bear", "PT:1/1",
+                "DeckHas:Ability$Token");
+        PaperCard body = custom("Name:Independent Theme Body", "ManaCost:1 B", "Types:Creature Bear", "PT:5/5",
+                "T:Mode$ Discarded | ValidPlayer$ You | Execute$ Drain",
+                "SVar:Drain:DB$ LoseLife | LifeAmount$ 1 | Defined$ Opponent", "DeckHints:Ability$Discard");
+        var profile = ChaosCardProfile.read(theme);
+        var empty = new ChaosCardProfile.Context(List.of(), List.of(), new Deck(), false, true);
+        var completed = new ChaosCardProfile.Context(List.of(), List.of(), new Deck(), true, true);
+        var supported = new ChaosCardProfile.Context(List.of(ChaosCardProfile.read(enabler)), List.of(enabler), new Deck(), true, true);
+        var hinted = new ChaosCardProfile.Context(List.of(ChaosCardProfile.read(hintOnly)), List.of(hintOnly), new Deck(), true, true);
+        var early = profile.strength(null, empty);
+        var late = profile.strength(null, completed);
+        assertEquals(early.base().source(), "forge_rnk");
+        assertEquals(early.base(), late.base());
+        assertTrue(late.value() < early.value());
+        assertTrue(early.value() < profile.strength(null, supported).value());
+        assertEquals(profile.strength(null, hinted).value(), late.value());
+        assertTrue(late.dependencyReason().contains("thematic_support_unobserved"));
+        var high = new ChaosCardValuation.Base(62, "forge_rnk", ChaosCardValuation.Confidence.RATED);
+        assertEquals(ChaosCardProfile.read(body).strength(high, null, completed).value(), high.value());
+    }
+
+    @Test
+    public void valuesReanimationTargetsAndCountsLinkedDrawOnlyOnce() {
+        PaperCard zombify = FModel.getMagicDb().getCommonCards().getCard("Zombify");
+        PaperCard small = custom("Name:Small Reanimation Target", "ManaCost:B", "Types:Creature Bear", "PT:1/1");
+        PaperCard big = custom("Name:Large Reanimation Target", "ManaCost:5 B", "Types:Creature Bear", "PT:5/5");
+        PaperCard draw = custom("Name:Draw Control", "ManaCost:2 U", "Types:Sorcery", "A:SP$ Draw | NumCards$ 2");
+        PaperCard modal = custom("Name:Equivalent Modal Draw", "ManaCost:2 U", "Types:Sorcery",
+                "A:SP$ Charm | Choices$ DBDraw,DBScry",
+                "SVar:DBDraw:DB$ Draw | NumCards$ 2", "SVar:DBScry:DB$ Scry | ScryNum$ 2");
+        var empty = new ChaosCardProfile.Context(List.of(), List.of(), new Deck(), false, true);
+        var smallPool = new ChaosCardProfile.Context(List.of(ChaosCardProfile.read(small)), List.of(small), null, false, true);
+        var bigPool = new ChaosCardProfile.Context(List.of(ChaosCardProfile.read(big)), List.of(big), null, false, true);
+        var reanimate = ChaosCardProfile.read(zombify);
+        var independent = reanimate.strength(null, null, empty);
+        var smallTarget = reanimate.strength(null, null, smallPool);
+        var bigTarget = reanimate.strength(null, null, bigPool);
+        assertEquals(independent.base(), bigTarget.base());
+        assertTrue(independent.value() < smallTarget.value());
+        assertTrue(smallTarget.value() < bigTarget.value());
+        assertEquals(ChaosCardProfile.read(modal).strength(null, null, empty).base().value(),
+                ChaosCardProfile.read(draw).strength(null, null, empty).base().value());
     }
 
     @Test
@@ -563,7 +722,7 @@ public class ChaosDraftEvaluatorTest extends AITest {
         @Override
         public void close() throws IOException {
             Files.deleteIfExists(directory.resolve("custom_ratings.tsv"));
-            Files.delete(directory.resolve("ratings.tsv"));
+            Files.deleteIfExists(directory.resolve("ratings.tsv"));
             Files.delete(directory);
         }
     }

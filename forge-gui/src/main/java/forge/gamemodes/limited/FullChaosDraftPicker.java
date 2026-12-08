@@ -60,11 +60,11 @@ public final class FullChaosDraftPicker {
     }
 
     public static boolean isEnabledForDraft(final IBoosterDraft draft) {
-        return usesRatings(ENABLED, RATINGS.isAvailable(), draft);
+        return usesValuation(ENABLED, draft);
     }
 
-    static boolean usesRatings(boolean enabled, boolean hasRatings, IBoosterDraft draft) {
-        return enabled && hasRatings && chaosDraft(draft);
+    static boolean usesValuation(boolean enabled, IBoosterDraft draft) {
+        return enabled && chaosDraft(draft);
     }
 
     public static boolean showHumanHints(final IBoosterDraft draft) {
@@ -142,18 +142,14 @@ public final class FullChaosDraftPicker {
             return null;
         }
         final PaperCard nativePick = ranked.get(0);
-        if (!usesRatings(enabled, ratings.isAvailable(), draft)) {
+        if (!usesValuation(enabled, draft)) {
             return nativePick;
         }
         final ColorSet chosen = deckColors.getChosenColors();
         final ChaosDraftEvaluator evaluator = new ChaosDraftEvaluator(ratings, picked, chosen, ownDeck, true);
         final List<Candidate> candidates = evaluator.evaluatePack(ranked, deckColors.MAX_COLORS, true);
         Candidate best = null;
-        Candidate nativeCandidate = null;
         for (Candidate candidate : candidates) {
-            if (nativeCandidate == null && candidate.card() == nativePick) {
-                nativeCandidate = candidate;
-            }
             if (candidate.selectable() && (best == null || candidate.score() > best.score())) {
                 best = candidate;
             }
@@ -170,20 +166,6 @@ public final class FullChaosDraftPicker {
                 reason = "unrated_eligible_native_fallback";
             } else {
                 reason = "no_eligible_native_fallback";
-            }
-        } else if (fallback == nativePick && nativeCandidate != null && "unrated".equals(nativeCandidate.exclusion())
-                && eligible(nativePick, chosen, deckColors.MAX_COLORS)) {
-            // Unknown native top pick remains authoritative, but unknown lower-ranked cards do not veto the pack.
-            // Bound that priority by its native evidence and the already calculated context adjustments.
-            final double nativeRaw = CardRanker.getRawScore(nativePick);
-            final double priority = nativeRaw - nativeCandidate.colorPenalty() + nativeCandidate.curveBonus()
-                    + nativeCandidate.landBonus() + nativeCandidate.manaBonus() + nativeCandidate.nativeBonus();
-            if (nativeRaw >= 0 && best.score() <= priority) {
-                pick = nativePick;
-                reason = "native_top_unrated";
-            } else {
-                pick = best.card();
-                reason = "rated_score";
             }
         } else {
             pick = best.card();
@@ -342,7 +324,7 @@ public final class FullChaosDraftPicker {
 
     static PackEvaluation evaluateVisiblePack(IBoosterDraft draft, List<PaperCard> visible, Deck ownDeck,
                                                ChaosRatings ratings, boolean showHints) {
-        if (!showHints || draft.getHumanPlayer().hasArchdemonCurse() || visible.isEmpty()) {
+        if (!usesValuation(showHints, draft) || draft.getHumanPlayer().hasArchdemonCurse() || visible.isEmpty()) {
             return PackEvaluation.empty();
         }
         List<PaperCard> picked = ownDeck.getMain().toFlatList();
@@ -482,6 +464,11 @@ public final class FullChaosDraftPicker {
 
     private static void appendStrength(StringBuilder out, ChaosCardProfile.Strength strength) {
         out.append(",\"standalone\":").append(strength.standalone()).append(",\"contextualBase\":").append(strength.value())
+                .append(",\"baseValue\":").append(strength.base().value()).append(",\"baseSource\":");
+        appendString(out, strength.base().source());
+        out.append(",\"baseConfidence\":");
+        appendString(out, strength.base().confidence().name());
+        out
                 .append(",\"availableContribution\":").append(strength.availableContribution())
                 .append(",\"unavailableContribution\":").append(strength.unavailableContribution())
                 .append(",\"dependencyReason\":");

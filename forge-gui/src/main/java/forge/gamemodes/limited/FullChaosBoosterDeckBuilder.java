@@ -1,14 +1,16 @@
 package forge.gamemodes.limited;
 
+import forge.card.ColorSet;
 import forge.item.PaperCard;
+import forge.item.PaperCardPredicates;
 import forge.model.FModel;
+import forge.util.IterableUtil;
 
-import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
 
 /**
- * Uses the optional Chaos ratings for the selection order of an AI Limited deck.
- * All construction, land allocation and AI restriction checks stay in LimitedDeckBuilder.
+ * Uses Chaos valuations for the selection order of an AI Limited deck.
  */
 public final class FullChaosBoosterDeckBuilder extends BoosterDeckBuilder {
     private final ChaosDraftEvaluator evaluator;
@@ -22,21 +24,15 @@ public final class FullChaosBoosterDeckBuilder extends BoosterDeckBuilder {
         this.evaluator = evaluator;
     }
 
-    private List<PaperCard> rank(final Iterable<PaperCard> cards) {
-        final java.util.Map<PaperCard, Double> scores = new java.util.IdentityHashMap<>();
-        final List<PaperCard> result = new ArrayList<>();
-        for (final PaperCard card : cards) {
-            result.add(card);
-            scores.computeIfAbsent(card, this::score);
-        }
+    private void rank(final List<PaperCard> cards) {
+        final var scores = new IdentityHashMap<PaperCard, Double>();
+        cards.forEach(card -> scores.computeIfAbsent(card, this::score));
         // Java's stable sort preserves Forge's original order on ties.
-        result.sort((left, right) -> Double.compare(scores.get(right), scores.get(left)));
-        return result;
+        cards.sort((left, right) -> Double.compare(scores.get(right), scores.get(left)));
     }
 
     private double score(final PaperCard card) {
-        final var strength = evaluator.strength(card);
-        return evaluator.poolValue(card, strength, strength.value() == null ? CardRanker.getRawScore(card) : 0);
+        return evaluator.poolValue(card, evaluator.strength(card));
     }
 
     @Override
@@ -44,17 +40,33 @@ public final class FullChaosBoosterDeckBuilder extends BoosterDeckBuilder {
         // Avoid the native 16-creature opening quota monopolizing the 22 spell slots
         // when strong noncreature spells are available; the native fallback can still
         // add additional creatures if the pool lacks enough good noncreature spells.
-        super.addManaCurveCreatures(rank(creatures), Math.min(num, 12));
+        // The parent views and its extra-spell selection all share this backing list.
+        rank(rankedColorList);
+        super.addManaCurveCreatures(creatures, Math.min(num, 12));
     }
 
     @Override
-    protected void addNonCreatures(final Iterable<PaperCard> nonCreatures, final int num) {
-        super.addNonCreatures(rank(nonCreatures), num);
-    }
-
-    @Override
-    protected void addCreatures(final Iterable<PaperCard> creatures, final int num) {
-        super.addCreatures(rank(creatures), num);
+    protected void addThirdColorCards(final int num) {
+        if (num <= 0) {
+            return;
+        }
+        // Preserve the parent's choice of third color, then rank within that color plan.
+        var others = IterableUtil.filter(aiPlayables, PaperCardPredicates.IS_NON_LAND);
+        var ranked = CardRanker.rankCardsInPack(others, deckList, colors, true);
+        for (PaperCard card : ranked) {
+            ColorSet off = colors.getOffColors(card.getRules().getColor());
+            if (off.isMonoColor()) {
+                colors = ColorSet.combine(colors, off);
+                break;
+            }
+        }
+        hasColor = new MatchColorIdentity(colors).or(COLORLESS_CARDS);
+        ranked.removeIf(card -> !hasColor.test(card.getRules()));
+        rank(ranked);
+        var added = ranked.subList(0, Math.min(num, ranked.size()));
+        deckList.addAll(added);
+        aiPlayables.removeAll(added);
+        rankedColorList.removeAll(added);
     }
 
     @Override

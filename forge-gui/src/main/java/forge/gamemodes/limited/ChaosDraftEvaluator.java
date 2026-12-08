@@ -71,6 +71,7 @@ public final class ChaosDraftEvaluator {
     private final ColorSet chosen;
     private final ChaosCardProfile.Context support;
     private final Map<PaperCard, ChaosCardProfile> profiles;
+    private final Map<PaperCard, ChaosCardProfile.Strength> strengths = new IdentityHashMap<>();
     private final ChaosDraftPlan plan;
 
     ChaosDraftEvaluator(ChaosRatings ratings, List<PaperCard> picked, ColorSet chosen, Deck ownDeck, boolean forAi) {
@@ -101,11 +102,11 @@ public final class ChaosDraftEvaluator {
     }
 
     ChaosCardProfile.Strength strength(PaperCard card) {
-        return profile(card).strength(ratings.lookup(card), support);
+        return strengths.computeIfAbsent(card, key -> profile(key).strength(ratings.lookup(key), support));
     }
 
-    double poolValue(PaperCard card, ChaosCardProfile.Strength strength, double unrated) {
-        double base = strength.value() == null ? unrated : strength.value();
+    double poolValue(PaperCard card, ChaosCardProfile.Strength strength) {
+        double base = strength.value() == null ? strength.base().value() : strength.value();
         var source = profile(card).manaSource();
         if (formatUnavailable(source)) {
             return Math.min(base, 1);
@@ -161,7 +162,7 @@ public final class ChaosDraftEvaluator {
             double land = plan.landBonus(mana);
             double manaBonus = plan.rockBonus(mana);
             double nativeBonus = Math.max(0, 4 - i * 0.5);
-            double poolBase = poolValue(card, strength, unavailable ? 1 : 0);
+            double poolBase = poolValue(card, strength);
             double score = unavailable ? poolBase : strength.value() == null ? Double.NEGATIVE_INFINITY
                     : poolBase - colorPenalty + curve + land + nativeBonus + manaBonus;
             String reason = isLand ? (land > 0 ? "mana_supports_plan" : "no_fixing_bonus")

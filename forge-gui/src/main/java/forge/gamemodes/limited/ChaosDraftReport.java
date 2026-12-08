@@ -61,6 +61,8 @@ public final class ChaosDraftReport {
                     var strength = candidate.strength();
                     row.putAll(fields("nativeRank", candidate.nativeRank(), "rating", candidate.rating(),
                             "ratingSource", candidate.ratingSource(), "contextualBase", strength.value(),
+                            "baseValue", strength.base().value(), "baseSource", strength.base().source(),
+                            "baseConfidence", strength.base().confidence(),
                             "poolBase", strength.value() == null ? null : candidate.poolBase(),
                             "score", candidate.selectable() ? candidate.score() : null,
                             "excluded", candidate.exclusion(), "standalone", strength.standalone(),

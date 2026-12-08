@@ -234,7 +234,7 @@ public class ChaosDraftCalibrationTest extends AITest {
             var strength = evaluator.strength(card);
             assertEquals(strength.value(), ratings.lookup(card).value(), name);
             assertNull(strength.standalone(), name);
-            assertEquals(evaluator.poolValue(card, strength, 0), strength.value().doubleValue(), name);
+            assertEquals(evaluator.poolValue(card, strength), strength.value().doubleValue(), name);
             assertTrue(ChaosManaPlan.readSource(card).produces() != 0, name);
         }
     }
