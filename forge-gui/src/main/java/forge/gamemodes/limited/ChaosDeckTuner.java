@@ -143,17 +143,30 @@ final class ChaosDeckTuner {
     }
 
     private static String reject(Metrics next, Metrics current, Metrics baseline) {
+        String protection = protect(next, current, baseline);
+        if (protection != null) {
+            return protection;
+        }
+        return next.score() < current.score() + MIN_GAIN ? "no_deck_gain" : null;
+    }
+
+    static String protect(Metrics next, Metrics current, Metrics baseline) {
+        return protect(next, current, baseline, true);
+    }
+
+    static String protect(Metrics next, Metrics current, Metrics baseline, boolean compareTotalCastability) {
         if (next.restricted() != 0) {
             return "ai_deck_restriction";
         }
-        if (next.uncastable() > current.uncastable() || next.castability() + .45 < current.castability()) {
+        if (next.uncastable() > current.uncastable()
+                || compareTotalCastability && next.castability() + .45 < current.castability()) {
             return "castability";
         }
         if (next.early() < roleFloor(7, baseline.early()) || next.creatures() < roleFloor(12, baseline.creatures())
                 || next.interaction() < roleFloor(4, baseline.interaction())) {
             return "role_floor";
         }
-        return next.score() < current.score() + MIN_GAIN ? "no_deck_gain" : null;
+        return null;
     }
 
     private static int roleFloor(int target, int baseline) {
@@ -164,7 +177,7 @@ final class ChaosDeckTuner {
         return new ChaosDraftEvaluator(ratings, main, colors, deck, true, true, mana, profiles);
     }
 
-    private Metrics metrics(List<PaperCard> main, Deck deck) {
+    Metrics metrics(List<PaperCard> main, Deck deck) {
         ChaosManaPlan mana = new ChaosManaPlan(main, sources);
         ChaosDraftEvaluator evaluator = evaluator(main, deck, mana);
         double score = 0;

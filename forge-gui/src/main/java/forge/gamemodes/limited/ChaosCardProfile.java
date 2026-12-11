@@ -717,6 +717,16 @@ final class ChaosCardProfile {
         });
     }
 
+    int manaDeadline(int manaValue, boolean accelerator) {
+        if (accelerator && manaValue <= 3) return Math.max(1, manaValue);
+        if (effects.stream().anyMatch(effect -> effect.api() == ApiType.Counter)) return Math.max(2, manaValue);
+        if (interaction() || effects.stream().anyMatch(effect -> effect.api() == ApiType.Draw)) {
+            return Math.max(3, manaValue + 1);
+        }
+        return manaValue <= 4 && card.getMainFace().getType().isCreature()
+                ? Math.max(1, manaValue) : Math.max(2, manaValue + 1);
+    }
+
     boolean manaOnly() {
         return !card.getRules().getType().isCreature() && !effects.isEmpty()
                 && effects.stream().anyMatch(effect -> effect.api() == ApiType.Mana)

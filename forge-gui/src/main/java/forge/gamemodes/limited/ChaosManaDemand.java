@@ -8,7 +8,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/** Bounded mana-development diagnostic. It never creates game objects or changes a tuner score. */
+/** Bounded mana development shared by the fixed-workload diagnostic and deck optimization. */
 final class ChaosManaDemand implements AutoCloseable {
     record Config(int samples, int horizon, long seed, boolean onDraw, boolean expandedQueries,
                   int cacheEntries, long cacheBytes, int maxNodesPerScenario) {
@@ -30,7 +30,24 @@ final class ChaosManaDemand implements AutoCloseable {
         Source { units = units.stream().sorted().collect(Collectors.collectingAndThen(
                 Collectors.toList(), Collections::unmodifiableList)); }
     }
-    record Card(String id, Cost cost, boolean land, boolean creature, boolean tapped, Source source) {}
+    enum Search { NONE, BASIC_TAPPED, BASIC_HAND }
+
+    record Card(String id, Cost cost, boolean land, boolean creature, boolean tapped, Source source,
+                boolean singleUse, boolean basic, Search search) {
+        Card(String id, Cost cost, boolean land, boolean creature, boolean tapped, Source source) {
+            this(id, cost, land, creature, tapped, source, false, false, Search.NONE);
+        }
+
+        boolean fetch() {
+            return search != Search.NONE;
+        }
+
+        @Override public String toString() {
+            String description = "Card[id=" + id + ", cost=" + cost + ", land=" + land + ", creature=" + creature
+                    + ", tapped=" + tapped + ", source=" + source + "]";
+            return singleUse || basic || fetch() ? description + "/" + singleUse + "/" + basic + "/" + search : description;
+        }
+    }
     record Probe(Cost cost, int deadline, int weight) {}
     record Unit(int mask, int parent) {}
     record Payment(List<Unit> remainder, Set<Integer> used) {}
@@ -308,7 +325,7 @@ final class ChaosManaDemand implements AutoCloseable {
         x = (x ^ (x >>> 27)) * 0x94d049bb133111ebL;
         return x ^ (x >>> 31);
     }
-    private static int[][] scenarios(int n, int size, long seed) {
+    static int[][] scenarios(int n, int size, long seed) {
         int[][] result = new int[n][size];
         for (int k = 0; k < n; k++) {
             var rng = new SplittableRandom(mix(seed + k));
@@ -461,6 +478,8 @@ final class ChaosManaDemand implements AutoCloseable {
         for(int i:f.activated)b.tapped[i]=true;
         b.floating=new ArrayList<>();
         for(var u:f.payment.remainder)if(u.parent<0||b.tapped[u.parent])b.floating.add(new Unit(u.mask, -1));
+        for (int i : f.payment.used) if (b.cards.get(i).singleUse) b.on[i] = false;
+        for (int i : f.activated) if (b.cards.get(i).singleUse) b.on[i] = false;
     }
     private static void witness(Development b, List<Probe> probes, List<Probe> workload, double[] hit) {
         for(int j=0; j<probes.size(); j++)if(hit[j]==0&&b.turn<=probes.get(j).deadline&&fund(b, probes.get(j).cost, workload)!=null)hit[j]=1;
@@ -496,52 +515,181 @@ final class ChaosManaDemand implements AutoCloseable {
         return false;
     }
     private double[] simulate(List<Card> cards, List<Probe> queries, int[] order, boolean onDraw) {
-        Development b=new Development(cards, config.maxNodesPerScenario);
-        boolean[] hand=new boolean[cards.size()];
-        int drawn=0;
-        for(; drawn<7; drawn++)hand[order[drawn]]=true;
         double[] hit=new double[queries.size()];
-        for(int t=1; t<=config.horizon; t++) {
+        develop(cards, order, onDraw, config.horizon, config.maxNodesPerScenario, workload, queries, hit, null);
+        return hit;
+    }
+
+    interface DevelopmentObserver {
+        void observe(Development board, int landsDrawn, int landsPlayed, int draws, boolean beforeRamp);
+    }
+
+    static int develop(List<Card> cards, int[] order, boolean onDraw, int horizon, int nodes,
+                       List<Probe> workload, List<Probe> queries, double[] hit, DevelopmentObserver observer) {
+        Development b=new Development(cards, nodes);
+        boolean[] hand=new boolean[cards.size()];
+        boolean[] library=new boolean[cards.size()];
+        Arrays.fill(library, true);
+        int drawn=0;
+        for(; drawn<7; drawn++) {
+            hand[order[drawn]]=true;
+            library[order[drawn]]=false;
+        }
+        int draws=drawn;
+        int landsDrawn=0, landsPlayed=0;
+        if (observer != null) {
+            for (int i=0; i<drawn; i++) if (cards.get(order[i]).land) landsDrawn++;
+        }
+        for(int t=1; t<=horizon; t++) {
             b.turn=t;
             Arrays.fill(b.tapped, false);
             b.floating.clear();
-            if((t>1||onDraw)&&drawn<order.length)hand[order[drawn++]]=true;
+            if((t>1||onDraw)&&drawn<order.length) {
+                while (drawn < order.length) {
+                    int slot=order[drawn++];
+                    if (!library[slot]) continue;
+                    library[slot]=false;
+                    hand[slot]=true;
+                    draws++;
+                    if (observer != null && cards.get(slot).land) landsDrawn++;
+                    break;
+                }
+            }
             // Fixed lexicographic policy; no access to undrawn order or card ratings.
             int land=-1;
+            int fetchTarget=-1;
             double[] priority=null;
             Set<String> checked=new HashSet<>();
-            for(int i=0; i<cards.size(); i++)if(hand[i]&&cards.get(i).land&&cards.get(i).source!=null&&checked.add(cards.get(i).id)) {
-                double[] candidate=landPriority(b, i, workload);
+            for(int i=0; i<cards.size(); i++)if(hand[i]&&cards.get(i).land
+                    &&(observer!=null||cards.get(i).source!=null)&&checked.add(cards.get(i).id)) {
+                int target=cards.get(i).fetch() ? fetchTarget(b, library, workload) : -1;
+                double[] candidate=observer==null ? landPriority(b, i, workload)
+                        : optimizationLandPriority(b, target < 0 ? i : target, workload, target >= 0);
                 if(land<0||greater(candidate, priority)) {
                     land=i;
+                    fetchTarget=target;
                     priority=candidate;
                 }
             }
             if(land>=0) {
-                b.enter(land);
                 hand[land]=false;
+                if (fetchTarget >= 0) {
+                    b.enter(fetchTarget);
+                    b.ready[fetchTarget]=t+1;
+                    library[fetchTarget]=false;
+                } else {
+                    b.enter(land);
+                }
+                landsPlayed++;
             }
-            witness(b, queries, workload, hit);
+            if (observer == null) witness(b, queries, workload, hit);
+            else observer.observe(b, landsDrawn, landsPlayed, draws, true);
             for(int step=0; step<cards.size(); step++) {
                 int best=-1;
+                int searchTarget=-1;
                 Funding payment=null;
                 for(int i=0; i<cards.size(); i++) {
                     Card c=cards.get(i);
-                    if(!hand[i]||c.land||c.source==null)continue;
+                    if(!hand[i]||c.land||c.source==null&&!c.fetch())continue;
                     Funding f=fund(b, c.cost, workload);
                     if(f==null)continue;
+                    int target=c.fetch() ? fetchTarget(b, library, workload) : -1;
+                    if (c.fetch() && target < 0) continue;
                     if(best<0||c.cost.cmc<cards.get(best).cost.cmc||c.cost.cmc==cards.get(best).cost.cmc&&relevance(c, workload)>relevance(cards.get(best), workload)) {
                         best=i;
+                        searchTarget=target;
                         payment=f;
                     }
                 }
                 if(best<0)break;
                 commit(b, payment);
-                b.enter(best);
                 hand[best]=false;
-                witness(b, queries, workload, hit);
+                if (searchTarget < 0) {
+                    b.enter(best);
+                } else {
+                    library[searchTarget]=false;
+                    if (cards.get(best).search == Search.BASIC_HAND) {
+                        hand[searchTarget]=true;
+                    } else {
+                        b.enter(searchTarget);
+                        b.ready[searchTarget]=t+1;
+                    }
+                }
+                if (observer == null) witness(b, queries, workload, hit);
+                else observer.observe(b, landsDrawn, landsPlayed, draws, false);
             }
         }
-        return hit;
+        return nodes-b.fuel;
+    }
+
+    private static int fetchTarget(Development b, boolean[] library, List<Probe> workload) {
+        int target=-1;
+        double[] priority=null;
+        Set<String> checked=new HashSet<>();
+        for (int i=0; i<library.length; i++) {
+            Card card=b.cards.get(i);
+            if (!library[i] || !card.basic || card.source==null || !checked.add(card.id)) continue;
+            var candidate=optimizationLandPriority(b, i, workload, true);
+            if (target<0 || greater(candidate, priority)) {
+                target=i;
+                priority=candidate;
+            }
+        }
+        return target;
+    }
+
+    private static double[] optimizationLandPriority(Development b, int slot, List<Probe> workload, boolean fetched) {
+        Card land=b.cards.get(slot);
+        if (land.source==null) return new double[]{-1, 0};
+        b.enter(slot);
+        if (fetched) b.ready[slot]=b.turn+1;
+        List<Unit> free=b.free();
+        List<Integer> activated=b.activated();
+        double now=0, future=0;
+        int[] sources=new int[6];
+        for (int i=0; i<b.cards.size(); i++) {
+            if (!b.on[i] || b.cards.get(i).source==null) continue;
+            for (int mask : b.cards.get(i).source.units) {
+                for (int color=0; color<sources.length; color++) if ((mask & (1<<color))!=0) sources[color]++;
+            }
+        }
+        for (Probe probe : workload) {
+            if (probe.deadline>=b.turn && probe.cost.cmc<=b.turn+1
+                    && canFund(b, probe.cost, workload, free, activated)) now+=probe.weight;
+            for (int pip : probe.cost.pips) {
+                int available=0;
+                for (int color=0; color<sources.length; color++) if ((pip & (1<<color))!=0) available+=sources[color];
+                future-=probe.weight/(1.0+available)/Math.max(1, probe.deadline-b.turn+1);
+            }
+        }
+        b.on[slot]=false;
+        b.ready[slot]=0;
+        return new double[]{now, future+(land.tapped || fetched ? 0 : .25)};
+    }
+
+    static boolean canFund(Development b, Cost cost, List<Probe> workload, List<Unit> free, List<Integer> activated) {
+        if (activated.isEmpty()) {
+            if (--b.fuel<0) throw new IllegalStateException("scenario_node_budget");
+            if (free.size()<cost.generic+cost.pips.size()) return false;
+            int[] matched=new int[free.size()];
+            Arrays.fill(matched, -1);
+            for (int i=0; i<cost.pips.size(); i++) {
+                if (!assign(i, cost.pips, free, matched, new boolean[free.size()])) return false;
+            }
+            return true;
+        }
+        return fund0(b, 0, activated, free, new HashSet<>(), cost, workload)!=null;
+    }
+
+    private static boolean assign(int pip, List<Integer> pips, List<Unit> units, int[] matched, boolean[] visited) {
+        for (int i=0; i<units.size(); i++) {
+            if (visited[i] || (pips.get(pip)&units.get(i).mask)==0) continue;
+            visited[i]=true;
+            if (matched[i]<0 || assign(matched[i], pips, units, matched, visited)) {
+                matched[i]=pip;
+                return true;
+            }
+        }
+        return false;
     }
 }

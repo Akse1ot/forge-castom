@@ -233,7 +233,9 @@ public final class FullChaosDraftPicker {
             ChaosDeckTuner.reconcile(seed, stock);
             return seed;
         } : null;
+        long buildStarted = REPORT ? System.nanoTime() : 0;
         BuildResult result = buildWithFallback(pool, deckColors, landSetCode, improved);
+        long tuningStarted = REPORT ? System.nanoTime() : 0;
         Deck deck = result.deck();
         ChaosDeckTuner.Result tuning = null;
         String tuningStatus = "disabled";
@@ -256,7 +258,23 @@ public final class FullChaosDraftPicker {
                 System.err.println("FullChaosDraftPicker: native result failed Chaos validation: " + invalidNativeDeck);
             }
         }
+        ChaosManaOptimizer.Result mana = null;
+        long manaStarted = REPORT ? System.nanoTime() : 0;
+        ManaMode manaMode = useChaosBuilder ? ManaMode.configured() : ManaMode.A;
+        Deck tunedDeck = deck;
+        if (tuning != null && manaMode != ManaMode.A) {
+            var optimizer = new ChaosManaOptimizer(RATINGS, REPORT);
+            mana = manaMode == ManaMode.C ? optimizer.improve(deck, stock, landSetCode)
+                    : optimizer.improveSources(deck, stock, landSetCode);
+            deck = mana.deck();
+        }
+        long optimizerNs = REPORT && mana != null ? System.nanoTime() - manaStarted : 0;
         try {
+            if (REPORT && isEnabledForDraft(draft)) {
+                ((BoosterDraft) draft).chaosReport().manaOptimization(seat, manaMode, mana,
+                        deck != tunedDeck, tuningStatus, tuningStarted - buildStarted, manaStarted - tuningStarted,
+                        optimizerNs);
+            }
             return onDeckBuilt(deck, seat, draft, result.chaosBuilder(), tuning, tuningStatus);
         } catch (RuntimeException reportingFailure) {
             System.err.println("FullChaosDraftPicker: deck diagnostics failed: " + reportingFailure);
@@ -266,6 +284,24 @@ public final class FullChaosDraftPicker {
 
     static boolean useDeckBuilder(boolean helperActive) {
         return helperActive && Boolean.parseBoolean(System.getProperty("forge.chaosDraft.deckBuilder", "true"));
+    }
+
+    enum ManaMode {
+        A, B, C;
+
+        static final boolean ENABLED_BY_DEFAULT = true;
+        private static final String PROPERTY = "forge.chaosDraft.manaOptimizer";
+
+        static ManaMode configured() {
+            String setting = System.getProperty(PROPERTY);
+            if (setting == null) {
+                return ENABLED_BY_DEFAULT ? B : A;
+            }
+            if (!Boolean.parseBoolean(setting)) {
+                return A;
+            }
+            return Boolean.getBoolean(PROPERTY + ".experimental") ? C : B;
+        }
     }
 
     private static void copySpecialSections(Deck from, Deck to) {

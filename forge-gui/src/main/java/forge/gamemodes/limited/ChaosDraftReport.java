@@ -44,6 +44,21 @@ public final class ChaosDraftReport {
         output.appendLegacy(json, id.toString());
     }
 
+    void manaOptimization(int seat, FullChaosDraftPicker.ManaMode mode, ChaosManaOptimizer.Result result,
+                          boolean changed, String tuningStatus, long builderNs, long tunerNs, long optimizerNs) {
+        boolean attempted = result != null;
+        boolean enabled = mode != FullChaosDraftPicker.ManaMode.A;
+        String status = attempted ? result.status() : enabled ? tuningStatus : "disabled";
+        output.append(fields("event", "mana_optimization", "draftId", id.toString(), "seat", seat,
+                "status", status, "candidates", attempted ? result.candidates() : 0,
+                "evaluations", attempted ? result.evaluations() : 0, "cacheHits", attempted ? result.cacheHits() : 0,
+                "nodes", attempted ? result.nodes() : 0, "validationDelta", attempted ? result.delta() : null,
+                "builderNs", builderNs, "tunerNs", tunerNs, "optimizerNs", optimizerNs,
+                "evidence", attempted ? result.evidence() : Map.of(), "mode", mode.name(), "enabled", enabled,
+                "attempted", attempted, "changed", changed, "fallback", attempted ? result.fallback() : enabled,
+                "budgetExhausted", status.startsWith("budget_exhausted")), false);
+    }
+
     void humanPick(ChaosDraftEvaluator.PackEvaluation snapshot, PaperCard selected, int pack, int pick) {
         if (selected == PaperCard.FAKE_CARD || snapshot.visible().stream().noneMatch(selected::equals)) {
             return;
