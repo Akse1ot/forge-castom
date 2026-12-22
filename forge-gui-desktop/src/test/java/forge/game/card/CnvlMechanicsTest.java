@@ -152,15 +152,26 @@ public class CnvlMechanicsTest extends AITest {
 
     @Test
     public void taxCanChangeTheEnteringPermanentsCounters() {
+        checkTaxEntry(true);
+    }
+
+    @Test
+    public void decliningTaxKeepsLifeAndAddsNoCounter() {
+        checkTaxEntry(false);
+    }
+
+    private void checkTaxEntry(boolean payTax) {
         Game game = initAndCreateGame();
         Player player = game.getPlayers().get(1);
+        List<WrappedAbility> choices = new ArrayList<>();
         player.dangerouslySetController(new PlayerControllerAi(game, player, player.getLobbyPlayer()) {
             @Override
-            public boolean playTrigger(Card host, WrappedAbility ability, boolean mandatory) {
+            public boolean confirmTrigger(WrappedAbility ability) {
                 if (ApiType.Tax.equals(ability.getApi())) {
-                    return ComputerUtil.playNoStack(player, ability, game, true);
+                    choices.add(ability);
+                    return payTax;
                 }
-                return super.playTrigger(host, ability, mandatory);
+                return super.confirmTrigger(ability);
             }
         });
         Card knight = addCardToZone("Knight of Diamonds", player, ZoneType.Hand);
@@ -172,8 +183,9 @@ public class CnvlMechanicsTest extends AITest {
         drain(game);
         Card permanent = game.getCardState(knight);
         assertTrue(permanent.isInZone(ZoneType.Battlefield));
-        assertEquals(permanent.getCounters(CounterEnumType.P1P1), 1);
-        assertEquals(player.getLife(), 17);
+        assertEquals(choices.size(), 1);
+        assertEquals(permanent.getCounters(CounterEnumType.P1P1), payTax ? 1 : 0);
+        assertEquals(player.getLife(), payTax ? 17 : 20);
     }
 
     @Test
