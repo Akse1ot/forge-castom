@@ -269,11 +269,18 @@ public final class FullChaosDraftPicker {
             deck = mana.deck();
         }
         long optimizerNs = REPORT && mana != null ? System.nanoTime() - manaStarted : 0;
+        Deck manaDeck = deck;
+        ChaosDeckOptimizer.Result construction = null;
+        if (mana != null && manaMode == ManaMode.B && Boolean.getBoolean("forge.chaosDraft.deckOptimizer")) {
+            construction = new ChaosDeckOptimizer(RATINGS).optimize(deck, stock, landSetCode);
+            deck = construction.deck();
+        }
         try {
             if (REPORT && isEnabledForDraft(draft)) {
                 ((BoosterDraft) draft).chaosReport().manaOptimization(seat, manaMode, mana,
-                        deck != tunedDeck, tuningStatus, tuningStarted - buildStarted, manaStarted - tuningStarted,
+                        manaDeck != tunedDeck, tuningStatus, tuningStarted - buildStarted, manaStarted - tuningStarted,
                         optimizerNs);
+                if (construction != null) ((BoosterDraft) draft).chaosReport().construction(seat, construction);
             }
             return onDeckBuilt(deck, seat, draft, result.chaosBuilder(), tuning, tuningStatus);
         } catch (RuntimeException reportingFailure) {

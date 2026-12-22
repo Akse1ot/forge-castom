@@ -82,6 +82,7 @@ final class ChaosCardProfile {
     private final List<Effect> effects = new ArrayList<>();
     private final List<ChaosRequirement> requirements = new ArrayList<>();
     private final List<CardType> tokens = new ArrayList<>();
+    private int disposableBodies;
     private boolean unresolvedToken;
     private int primarySpellRoots;
     private boolean rollsMatter;
@@ -677,6 +678,10 @@ final class ChaosCardProfile {
                     unresolvedToken = true;
                 } else {
                     tokens.add(token.getRules().getType());
+                    if (token.getRules().getType().isCreature() && !effect.mechanicalConditional()
+                            && !effect.params().containsKey("AtEOT")) {
+                        disposableBodies += Math.max(0, smallNumber(effect.params().getOrDefault("TokenAmount", "1")));
+                    }
                     if (!effect.mechanicalConditional()) {
                         for (String ability : token.getRules().getMainPart().getAbilities()) {
                             suppliedEvents |= costEvents(AbilityFactory.getMapParams(ability).getOrDefault("Cost", ""));
@@ -715,6 +720,23 @@ final class ChaosCardProfile {
             case DealDamage, ChangeZone -> effect.params().getOrDefault("ValidTgts", "").contains("Creature");
             default -> false;
         });
+    }
+
+    List<ChaosRequirement> constructionRequirements() {
+        return List.copyOf(requirements);
+    }
+
+    List<CardType> constructionTokens() {
+        return List.copyOf(tokens);
+    }
+
+    int disposableBodies() {
+        return disposableBodies;
+    }
+
+    boolean supplies(ApiType api) {
+        return effects.stream().anyMatch(effect -> effect.api() == api && !effect.mechanicalConditional()
+                && effect.ai().status() != ChaosAiEvidence.Status.UNSUPPORTED && isOwnEffect(effect.params()));
     }
 
     int manaDeadline(int manaValue, boolean accelerator) {

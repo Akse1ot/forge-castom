@@ -239,7 +239,11 @@ final class ChaosDeckTuner {
     }
 
     static void reconcile(Deck deck, List<PaperCard> stock) {
-        if (deck.getMain().countAll() != 40) {
+        reconcile(deck, stock, 40);
+    }
+
+    static void reconcile(Deck deck, List<PaperCard> stock, int size) {
+        if (size < 40 || deck.getMain().countAll() != size) {
             throw new IllegalStateException("Chaos seed has " + deck.getMain().countAll() + " main cards");
         }
         DeckFormat limited = DeckFormat.Limited;

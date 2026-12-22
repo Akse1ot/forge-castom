@@ -7,6 +7,9 @@ the exact spell printings selected by the tuner. The custom builder requires
 `-Dforge.chaosDraft.dir=<directory>`. The builder is bypassed with
 `-Dforge.chaosDraft.deckBuilder=false`. External ratings TSV files are optional.
 
+An [experimental deck search](chaos-draft-construction.md) can run after mode B.
+It is off by default. When enabled it can replace spells and change the land count.
+
 | `forge.chaosDraft.manaOptimizer` | `forge.chaosDraft.manaOptimizer.experimental` | Mode |
 | --- | --- | --- |
 | Unset | Any value | B |

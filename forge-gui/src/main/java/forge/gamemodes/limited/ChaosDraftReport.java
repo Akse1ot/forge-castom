@@ -59,6 +59,12 @@ public final class ChaosDraftReport {
                 "budgetExhausted", status.startsWith("budget_exhausted")), false);
     }
 
+    void construction(int seat, ChaosDeckOptimizer.Result result) {
+        output.append(fields("event", "deck_optimization", "draftId", id.toString(), "seat", seat,
+                "status", result.status(), "candidates", result.candidates(), "nodes", result.nodes(),
+                "masks", result.masks(), "linkedProposals", result.linkedProposals(), "gain", result.gain()), false);
+    }
+
     void humanPick(ChaosDraftEvaluator.PackEvaluation snapshot, PaperCard selected, int pack, int pick) {
         if (selected == PaperCard.FAKE_CARD || snapshot.visible().stream().noneMatch(selected::equals)) {
             return;

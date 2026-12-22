@@ -122,6 +122,17 @@ public class ChaosManaRoutingTest {
                 Deck nativeDeck = build(settings, LimitedPoolType.Full, pool, own, "false", null, false, "A", "disabled");
                 same(nativeDeck, build(settings, LimitedPoolType.Full, pool, own, "true", "true", false, "A", "disabled"));
                 assertFalse(nativeDeck.has(DeckSection.Conspiracy));
+                System.setProperty("forge.chaosDraft.deckOptimizer", "true");
+                try {
+                    var optimized = build(settings, LimitedPoolType.Full, pool, own, null, null, true, "B", null);
+                    assertEquals(printings(owned(pool, optimized)), printings(pool));
+                    assertEquals(printings(optimized.get(DeckSection.Conspiracy).toFlatList()), special);
+                    same(nativeDeck, build(settings, LimitedPoolType.Full, pool, own, null, null, false, "A", "disabled"));
+                    same(optimized, build(settings, LimitedPoolType.Full, pool, own, null, null, true, "B", null));
+                    same(c, build(settings, LimitedPoolType.Full, pool, own, "true", "true", true, "C", null));
+                } finally {
+                    System.clearProperty("forge.chaosDraft.deckOptimizer");
+                }
 
                 var oversized = new ArrayList<>(pool);
                 oversized.addAll(Collections.nCopies(257, card("Grizzly Bears")));
@@ -169,6 +180,13 @@ public class ChaosManaRoutingTest {
             assertEquals(mana.get("mode").getAsString(), mode);
             assertEquals(mana.get("enabled").getAsBoolean(), !mode.equals("A"));
             assertEquals(mana.get("attempted").getAsBoolean(), !mode.equals("A"));
+            boolean construction = builder && mode.equals("B") && Boolean.getBoolean("forge.chaosDraft.deckOptimizer");
+            var searches = events.stream().filter(e -> e.get("event").getAsString().equals("deck_optimization")).toList();
+            assertEquals(searches.size(), construction ? 1 : 0);
+            if (construction) {
+                assertEquals(searches.get(0).get("masks").getAsInt(), 32);
+                assertFalse(searches.get(0).get("status").getAsString().startsWith("failed"));
+            }
             if (status != null) {
                 assertEquals(mana.get("status").getAsString(), status);
                 assertFalse(mana.get("changed").getAsBoolean());

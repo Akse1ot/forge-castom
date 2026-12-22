@@ -348,6 +348,10 @@ final class ChaosManaOptimizer {
     }
 
     private List<PaperCard> basics(String landSetCode, int mask) {
+        return basics(landSetCode, mask, original);
+    }
+
+    static List<PaperCard> basics(String landSetCode, int mask, List<PaperCard> original) {
         String edition = landSetCode;
         if (edition == null) {
             edition = original.stream().filter(c -> BASICS.contains(c.getName()) && !c.getName().equals("Wastes"))
@@ -464,6 +468,26 @@ final class ChaosManaOptimizer {
                     new ChaosManaDemand.Probe(e.getKey().cost(), e.getKey().deadline(), e.getValue())).collect(Collectors.toList());
             return new Workload(queries, weights, fixed);
         });
+    }
+
+    // A fresh instance per finalist keeps the reference slots, workload and scenario bank local.
+    double[] constructionScores(Deck deck, int[][] scenarios) {
+        seed = deck;
+        original = deck.getMain().toFlatList();
+        int mask = original.stream().filter(c -> !land(c)).mapToInt(ChaosManaPlan::demand).reduce(0, (a, b) -> a | b);
+        colors = ColorSet.fromMask(mask & 31);
+        fixedEarly = List.of();
+        reference = original.stream().map(this::resource).sorted(Comparator.comparing(ChaosManaDemand.Card::id)).collect(Collectors.toList());
+        var candidate = new Candidate(original, new ChaosManaPlan(original, sources), 0, 0);
+        return evaluate(candidate, scenarios).score();
+    }
+
+    int constructionNodes() {
+        return nodes;
+    }
+
+    int constructionScenarioLimit() {
+        return Math.min(SCENARIO_NODES, budget - nodes);
     }
 
     private List<Scored> score(List<Candidate> candidates, int[][] scenarios) {
