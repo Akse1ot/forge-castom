@@ -1,0 +1,9 @@
+Name:Quill-Armor Sentry
+ManaCost:1 W
+Types:Creature Human Soldier
+PT:2/2
+K:Vigilance
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | IsPresent$ Card.Self+counters_GE1_P1P1 | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigRemoveCombat | TriggerDescription$ Whenever CARDNAME becomes blocked, if it has a +1/+1 counter on it, you may remove it from combat.
+SVar:TrigRemoveCombat:DB$ RemoveFromCombat | Defined$ Self
+DeckHints:Ability$Counters
+Oracle:Vigilance\nWhenever Quill-Armor Sentry becomes blocked, if it has a +1/+1 counter on it, you may remove it from combat.

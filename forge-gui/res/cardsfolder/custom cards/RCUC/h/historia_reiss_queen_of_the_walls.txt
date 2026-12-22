@@ -1,0 +1,12 @@
+Name:Historia Reiss, Queen of the Walls
+ManaCost:3 W
+Types:Legendary Creature Human Noble
+PT:2/3
+K:Vigilance
+K:Lifelink
+K:Hexproof
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Wall.YouCtrl | Execute$ TrigToken | TriggerDescription$ At the beginning of your upkeep, if you control a Wall, create a 2/2 white Soldier creature token.
+SVar:TrigToken:DB$ Token | TokenScript$ w_2_2_soldier | TokenOwner$ You
+DeckHas:Ability$Token|LifeGain
+DeckNeeds:Type$Wall
+Oracle:Vigilance, lifelink, hexproof\nAt the beginning of your upkeep, if you control a Wall, create a 2/2 white Soldier creature token.

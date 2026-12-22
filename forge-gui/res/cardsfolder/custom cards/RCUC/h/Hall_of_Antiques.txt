@@ -1,0 +1,11 @@
+Name:Hall of Antiques
+ManaCost:2 W
+Types:Artifact
+R:Event$ AddCounter | ActiveZones$ Battlefield | ValidSource$ You | ValidObject$ Permanent.YouCtrl+inZoneBattlefield | ReplaceWith$ AddOneMoreCounters | Description$ If you would put one or more counters on a permanent you control, put that many plus one of each of those kinds of counters on that permanent instead.
+SVar:AddOneMoreCounters:DB$ ReplaceCounter | ValidSource$ You | Amount$ X
+SVar:X:ReplaceCount$CounterNum/Plus.1
+A:AB$ Scry | Cost$ 1 T Sac<1/CARDNAME> | ScryNum$ Y | SubAbility$ DBDraw | SpellDescription$ Scry X, where X is the number of permanents you control with counters on them, then draw a card.
+SVar:Y:Count$Valid Permanent.YouCtrl+HasCounters
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+DeckNeeds:Ability$Counters
+Oracle:If you would put one or more counters on a permanent you control, put that many plus one of each of those kinds of counters on that permanent instead.\n{1}, {T}, Sacrifice Hall of Antiques: Scry X, where X is the number of permanents you control with counters on them, then draw a card.

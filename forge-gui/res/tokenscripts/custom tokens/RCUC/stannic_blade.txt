@@ -1,0 +1,8 @@
+Name:Stannic Blade
+ManaCost:no cost
+Colors:white
+Types:Artifact Equipment
+K:Indestructible
+K:Equip:2
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 5 | AddToughness$ 5 | AddKeyword$ Flying & Lifelink | Description$ Equipped creature gets +5/+5 and gains flying and lifelink.
+Oracle:Indestructible\nEquipped creature gets +5/+5 and gains flying and lifelink.\nEquip {2}

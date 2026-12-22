@@ -1,0 +1,13 @@
+Name:Backlash Trickster
+ManaCost:2 U
+Types:Creature Human Rogue
+PT:2/1
+K:Flash
+T:Mode$ SpellCast | ValidCard$ Card.Self | Execute$ TrigSift | TriggerDescription$ When you cast this spell, sift 2 (To sift 2, mill two cards, then return an artifact card from your graveyard to your hand.)
+SVar:TrigSift:DB$ Mill | NumCards$ 2 | Defined$ You | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Artifact.YouCtrl | ChangeNum$ 1 | Hidden$ True | Mandatory$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When CARDNAME enters, target creature gets -2/-0 until end of turn.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ -2 | IsCurse$ True
+DeckHas:Ability$Graveyard
+DeckHints:Type$Artifact
+Oracle:Flash\nWhen you cast this spell, sift 2 (To sift 2, mill two cards, then return an artifact card from your graveyard to your hand.)\nWhen Backlash Trickster enters, target creature gets -2/-0 until end of turn.

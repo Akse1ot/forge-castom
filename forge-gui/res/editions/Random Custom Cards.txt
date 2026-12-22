@@ -144,6 +144,12 @@ Type=CUSTOM_SET
 137 R Serene Gathering
 138 M Radiating Misery
 139 R Echostone
+140 R Historia Reiss, Queen of the Walls
+141 M Angelic Architect
+142 C Backwoods Vanguard
+143 R Hall of Antiques
+144 C Quill-Armor Sentry
+145 U Backlash Trickster
 
 [tokens]
 1 br_1_1_fox_haste
@@ -153,6 +159,7 @@ Type=CUSTOM_SET
 5 c_3_3_a_angel_flying
 6 c_a_exercise_sac
 7 c_1_1_a_skull
+8 stannic_blade
 
 [other]
 99 squish_land

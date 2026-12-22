@@ -1,0 +1,14 @@
+Name:Angelic Architect
+ManaCost:4 W W
+Types:Creature Angel
+PT:3/6
+K:Flying
+K:Vigilance
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+untapped | Execute$ TrigConstruct | TriggerDescription$ Construct 3 — At the beginning of your end step, if CARDNAME is untapped, put a progress counter on it. Then if there are three or more progress counters on it, remove them and create a white Stannic Blade artifact Equipment token with indestructible, equip {2}, and "Equipped creature gets +5/+5 and gains flying and lifelink."
+SVar:TrigConstruct:DB$ PutCounter | Defined$ Self | CounterType$ progress | CounterNum$ 1 | SubAbility$ DBBranch
+SVar:DBBranch:DB$ Branch | BranchConditionSVar$ ConstructReady | TrueSubAbility$ DBRemoveCounters
+SVar:DBRemoveCounters:DB$ RemoveCounter | Defined$ Self | CounterType$ progress | CounterNum$ All | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenScript$ stannic_blade | TokenOwner$ You
+SVar:ConstructReady:Count$Valid Card.Self+counters_GE3_progress
+DeckHas:Ability$Counters|Token
+Oracle:Flying, vigilance\nConstruct 3 — Create a white Stannic Blade artifact Equipment token with indestructible, equip {2}, and "Equipped creature gets +5/+5 and gains flying and lifelink." (At the beginning of your end step, if this creature is untapped, put a progress counter on it. Then if there are three or more progress counters on it, remove them and perform this creature's Construct effect.)
