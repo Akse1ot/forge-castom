@@ -1,12 +1,14 @@
 package forge.game.card;
 
 import forge.ai.AITest;
+import forge.ai.PlayerControllerAi;
 import forge.card.CardRarity;
 import forge.card.CardRules;
 import forge.card.CardRulesPredicates;
 import forge.card.DeckHints;
 import forge.card.mana.ManaCostShard;
 import forge.game.Game;
+import forge.game.GameEntity;
 import forge.game.GameActionUtil;
 import forge.game.ability.AbilityKey;
 import forge.game.ability.AbilityFactory;
@@ -14,6 +16,7 @@ import forge.game.ability.AbilityUtils;
 import forge.game.ability.ApiType;
 import forge.game.keyword.Keyword;
 import forge.game.cost.CostSacrifice;
+import forge.game.player.DelayedReveal;
 import forge.game.player.Player;
 import forge.game.spellability.SpellAbility;
 import forge.game.staticability.StaticAbilityMode;
@@ -21,6 +24,7 @@ import forge.game.phase.PhaseType;
 import forge.game.zone.ZoneType;
 import forge.item.PaperCard;
 import forge.localinstance.properties.ForgeConstants;
+import forge.util.collect.FCollectionView;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
@@ -30,6 +34,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
@@ -67,6 +72,34 @@ public class DWAPCardScriptTest extends AITest {
         SpellAbility ability = AbilityFactory.getAbility(card.getSVar(name), card);
         ability.setActivatingPlayer(player);
         return ability;
+    }
+
+    @Test
+    public void invokeTheStarsOffersInstantsSorceriesAndBackFaceSkills() throws IOException {
+        Game game = initAndCreateGame();
+        Player player = game.getPlayers().get(1);
+        Card host = load("Invoke_the_Stars.txt", player, ZoneType.Stack);
+        Card instant = addCardToZone("Shock", player, ZoneType.Library);
+        Card sorcery = addCardToZone("Divination", player, ZoneType.Library);
+        Card skill = load("Ari_Adventure_Seeker_Snowball_Fight!.txt", player, ZoneType.Library);
+        addCardToZone("Forest", player, ZoneType.Library);
+        player.dangerouslySetController(new PlayerControllerAi(game, player, player.getLobbyPlayer()) {
+            @Override
+            public <T extends GameEntity> List<T> chooseEntitiesForEffect(
+                    FCollectionView<T> options, int min, int max, DelayedReveal reveal, SpellAbility sa,
+                    String title, Player relatedPlayer, Map<String, Object> params) {
+                assertEquals(min, 0);
+                assertEquals(max, 1);
+                assertEquals(options.size(), 3);
+                assertTrue(options.containsAll(List.of(instant, sorcery, skill)));
+                return List.of(options.stream().filter(card -> card == instant).findFirst().orElseThrow());
+            }
+        });
+        SpellAbility spell = host.getFirstSpellAbility();
+        spell.setActivatingPlayer(player);
+        AbilityUtils.resolve(spell.getSubAbility());
+        assertTrue(game.findById(instant.getId()).isInZone(ZoneType.Hand));
+        assertEquals(player.getCardsIn(ZoneType.Library).size(), 3);
     }
 
     @Test
