@@ -41,6 +41,26 @@ import static org.testng.Assert.*;
 
 /** An explicit semantic review inventory: unknown types or fields must fail, not default to safe. */
 public class CostDefinitionCopyTest extends AITest {
+    @Test
+    public void copiedUntapCostRechecksSourceWhenPaid() {
+        final var player = initAndCreateGame().getPlayers().get(0);
+        final Card source = addCard("Forest", player);
+        final SpellAbility ability = forge.game.ability.AbilityFactory.getAbility("AB$ Draw | Cost$ Q | NumCards$ 1", source);
+        ability.setActivatingPlayer(player);
+        final Cost original = ability.getPayCosts();
+        final CostUntap first = original.copyForDefinition().getCostPartByType(CostUntap.class);
+        final CostUntap second = original.copyForDefinition().getCostPartByType(CostUntap.class);
+        assertNotSame(first, second);
+        source.setTapped(true);
+        assertTrue(second.canPay(ability, player, false));
+        assertTrue(first.payAsDecided(player, PaymentDecision.number(1), ability, false));
+        assertFalse(source.isTapped());
+        assertFalse(second.payAsDecided(player, PaymentDecision.number(1), ability, false));
+        source.setTapped(true);
+        assertTrue(second.payAsDecided(player, PaymentDecision.number(1), ability, false));
+        assertFalse(source.isTapped());
+    }
+
     private static final Map<String, String> SCRIPTS = new LinkedHashMap<>();
     static {
         SCRIPTS.put("CostAddMana", "AddMana<2/R>");

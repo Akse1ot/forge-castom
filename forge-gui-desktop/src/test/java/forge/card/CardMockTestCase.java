@@ -53,7 +53,6 @@ public class CardMockTestCase {
 
     protected MockedStatic<FModel> fModelMock;
     protected MockedStatic<ImageKeys> imageKeysMock;
-    private StaticData staticDataBeforeMocking;
 
     /**
      * The {@link Localizer} that was installed when this class last replaced it with a mock,
@@ -68,6 +67,9 @@ public class CardMockTestCase {
      * </p>
      */
     private static Localizer localizerBeforeMocking;
+
+    /** The {@link StaticData} to put back after every method. */
+    private StaticData staticDataBeforeMocking;
 
     @BeforeMethod
     protected void initMocks() throws Exception {
@@ -201,8 +203,8 @@ public class CardMockTestCase {
 
     /**
      * Points both {@code FModel.getMagicDb()} and {@link StaticData#instance()} at this class's
-     * database. The singleton needs setting too because {@link StaticData}'s constructor assigns it,
-     * until releaseMocks() restores the active database.
+     * database. The singleton needs setting too because {@link StaticData}'s constructor assigns it.
+     * {@link #releaseMocks()} puts the previous one back.
      */
     protected void useStaticData(StaticData data) {
         fModelMock.when(FModel::getMagicDb).thenReturn(data);

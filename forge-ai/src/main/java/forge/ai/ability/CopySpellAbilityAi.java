@@ -1,6 +1,7 @@
 package forge.ai.ability;
 
 import forge.ai.*;
+import forge.ai.simulation.StackLoops;
 import forge.game.Game;
 import forge.game.GameEntity;
 import forge.game.ability.AbilityUtils;
@@ -81,7 +82,7 @@ public class CopySpellAbilityAi extends SpellAbilityAi {
             } else if (top.hasParam("ConditionManaSpent") || top.getHostCard().hasSVar("AINoCopy")) {
                 // Mana spent is not copied, so these spells generally do nothing when copied.
                 return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
-            } else if (SpellApiToAi.Converter.get(top.getApi()) instanceof CannotPlayAi || ComputerUtilCard.isCardRemAIDeck(top.getHostCard())) {
+            } else if (top.getApi() == null || SpellApiToAi.Converter.get(top.getApi()) instanceof CannotPlayAi || ComputerUtilCard.isCardRemAIDeck(top.getHostCard())) {
                 // Don't try to copy anything you can't understand how to handle
                 return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
             }
@@ -169,11 +170,11 @@ public class CopySpellAbilityAi extends SpellAbilityAi {
         if ("TriggeredSpellAbility".equals(sa.getParam("Defined"))) {
             for (SpellAbility copied : AbilityUtils.getDefinedSpellAbilities(sa.getHostCard(), "TriggeredSpellAbility", sa)) {
                 if (copied.getActivatingPlayer() != null && copied.getActivatingPlayer().equals(aiPlayer)
-                        && forge.ai.simulation.StackLoops.copyIsTheLoop(aiPlayer, copied)) {
+                        && StackLoops.copyIsTheLoop(aiPlayer, copied)) {
                     return new AiAbilityDecision(100, AiPlayDecision.WillPlay); // Basalt Monolith: the copy is the loop
                 }
                 if (copied.getActivatingPlayer() != null && copied.getActivatingPlayer().equals(aiPlayer)
-                        && !copied.isManaAbility() && copied.getApi() != ApiType.CopySpellAbility
+                        && !copied.isManaAbility() && copied.getApi() != null && copied.getApi() != ApiType.CopySpellAbility
                         && !(SpellApiToAi.Converter.get(copied.getApi()) instanceof CannotPlayAi)
                         && !ComputerUtilCard.isCardRemAIDeck(copied.getHostCard())) {
                     return costsSpellsFromHand(aiPlayer, sa) ? new AiAbilityDecision(0, AiPlayDecision.CantAfford)

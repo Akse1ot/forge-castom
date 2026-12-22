@@ -100,6 +100,7 @@ public class GameSnapshot {
             Player toPlayer = findBy(toGame, p);
             p.copyCommandersToSnapshot(toPlayer, c -> findBy(toGame, c));
             p.copyCustomStateToSnapshot(toPlayer, c -> findBy(toGame, c));
+            p.copyKnownTopCardToSnapshot(toPlayer, c -> findBy(toGame, c));
             if (!restore) {
                 // Only wire these while storing: an effect card created after the
                 // snapshot was taken has no counterpart to map on the way back, and

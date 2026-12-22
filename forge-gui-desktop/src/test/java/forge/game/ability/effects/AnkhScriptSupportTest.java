@@ -12,6 +12,23 @@ import org.testng.annotations.Test;
 
 public class AnkhScriptSupportTest extends AITest {
     @Test
+    public void entryWithNoRemainingReplacementChoicesStillChecksEtbEffects() {
+        final Game game = initAndCreateGame();
+        final Player player = game.getPlayers().get(0);
+        final Card cause = fixture(player, "Entry observer", "Artifact",
+                "R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ Mark | ReplacementResult$ Updated",
+                "SVar:Mark:DB$ PutCounter | Defined$ Self | CounterType$ VOYAGE | CounterNum$ 1 | ETB$ True");
+        final var replacement = cause.getReplacementEffects().get(0);
+        Assert.assertNull(replacement.getOtherChoices());
+        final var params = forge.game.ability.AbilityKey.newMap();
+        params.put(forge.game.ability.AbilityKey.ReplacementEffect, replacement);
+        final Card land = addCardToZone("Azorius Guildgate", player, forge.game.zone.ZoneType.Hand);
+        final Card entered = game.getAction().moveToPlay(land, player, null, params);
+        Assert.assertTrue(entered.isInZone(forge.game.zone.ZoneType.Battlefield));
+        Assert.assertTrue(entered.isTapped());
+    }
+
+    @Test
     public void landPlayFlagIsEventOnlyAndDiffersFromReanimation() {
         for(int mode=0;mode<3;mode++) {
             Game g=initAndCreateGame();Player p=g.getPlayers().get(1);
