@@ -46,6 +46,9 @@ CostRemoveCounter.zone	java.util.List<forge.game.zone.ZoneType>	true	false	defin
 CostRemoveCounter.oneOrMore	java.lang.Boolean	true	false	definition
 CostRemoveCounter.sameKind	boolean	true	false	definition
 CostReveal.revealFrom	java.util.List<forge.game.zone.ZoneType>	false	false	definition
+CostRemoveStoredRoll.mode	java.lang.String	true	false	definition
+CostRemoveStoredRoll.resultSVar	java.lang.String	true	false	definition
+CostRemoveStoredRoll.validResult	java.lang.String	true	false	definition
 CostRollDice.resultSVar	java.lang.String	true	false	definition
 CostTapType.canTapSource	boolean	true	false	definition
 CostUntapType.canUntapSource	boolean	true	false	definition

@@ -8,6 +8,7 @@ import forge.deck.Deck;
 import forge.game.Game;
 import forge.game.GameState;
 import forge.game.card.Card;
+import forge.game.card.CounterEnumType;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.zone.ZoneType;
@@ -60,6 +61,27 @@ public class ActiveClientTest {
                 ai + "battlefield=" + aiBattlefield,
                 ai + "library=Forest;Forest;Forest;Forest;Forest"));
         TestMatch.apply(state, game);
+    }
+
+    @Test(timeOut = 180000)
+    public void taxSpellResolvesFromTheWebSeat() throws Exception {
+        TestMatch.play(plains(), forests(), gui -> TestBrowser.held(gui, 50), (local, gui, browser) -> {
+            Assert.assertTrue(browser.atOwnMain.await(120, TimeUnit.SECONDS));
+            final Game game = local.hostedMatch().getGame();
+            final String knight = "Knight of Diamonds";
+            giveWebSeat(game, knight, "Plains", "Plains;Plains;Plains;Plains;Plains");
+            WebTestSupport.remoteGui(local.hostedMatch()).updateGameView();
+            final int key = cardKey(game, ZoneType.Hand, true, knight, false);
+            WebHubTest.awaitTrue(() -> MatchProbe.objects(browser.model).containsKey(key), "missing Tax spell");
+            final Player seat = game.getPlayers().stream().filter(WebTestSupport::isWebSeat).findFirst().orElseThrow();
+            browser.release("Hand:" + knight);
+            WebHubTest.awaitTrue(() -> seat.getCardsIn(ZoneType.Battlefield).stream()
+                    .anyMatch(c -> knight.equals(c.getName()) && c.getCounters(CounterEnumType.P1P1) == 1),
+                    "Tax did not put a counter on the entering Knight");
+            Assert.assertEquals(seat.getLife(), 17, "Tax must charge the web player exactly once");
+            Assert.assertEquals(MatchProbe.skippedProperties(gui), 0);
+            TestBrowser.command(gui, TestBrowser.action("concede"));
+        });
     }
 
     // Fails if the web seat never gets the Temple's scry or Evolving Wilds' library search, including after a reload while a request is open, or if a property has no JSON form

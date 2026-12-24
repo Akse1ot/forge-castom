@@ -61,6 +61,30 @@ public class CostDefinitionCopyTest extends AITest {
         assertFalse(source.isTapped());
     }
 
+    @Test
+    public void copiedStoredRollCostUsesThePayingCardsResults() {
+        final var player = initAndCreateGame().getPlayers().get(0);
+        final Card source = addCard("Forest", player);
+        final Card other = addCard("Island", player);
+        final String text = "AB$ Draw | Cost$ RemoveStoredRoll<Remove/6/Result/1/4> | NumCards$ 1";
+        final SpellAbility ability = forge.game.ability.AbilityFactory.getAbility(text, source);
+        final SpellAbility second = forge.game.ability.AbilityFactory.getAbility(text, other);
+        ability.setActivatingPlayer(player);
+        second.setActivatingPlayer(player);
+        final Cost original = ability.getPayCosts();
+        final CostRemoveStoredRoll copy = original.copyForDefinition().getCostPartByType(CostRemoveStoredRoll.class);
+        source.addStoredRolls(List.of(4));
+        other.addStoredRolls(List.of(3));
+        assertTrue(copy.canPay(ability, player, false));
+        assertFalse(copy.canPay(second, player, false));
+        assertTrue(copy.payAsDecided(player, PaymentDecision.number(4), ability, false));
+        assertEquals(ability.getSVar("Result"), "4");
+        assertFalse(original.getCostPartByType(CostRemoveStoredRoll.class).canPay(ability, player, false));
+        assertEquals(other.getStoredRolls(), List.of(3));
+        other.replaceStoredRoll(List.of(4));
+        assertTrue(copy.canPay(second, player, false));
+    }
+
     private static final Map<String, String> SCRIPTS = new LinkedHashMap<>();
     static {
         SCRIPTS.put("CostAddMana", "AddMana<2/R>");
@@ -97,6 +121,7 @@ public class CostDefinitionCopyTest extends AITest {
         SCRIPTS.put("CostReturn", "Return<1/Creature/creature>");
         SCRIPTS.put("CostReveal", "RevealOrChoose<1/Creature/creature>");
         SCRIPTS.put("CostRevealChosen", "RevealChosen<Creature/creature>");
+        SCRIPTS.put("CostRemoveStoredRoll", "RemoveStoredRoll<Remove/6/Result/1/4>");
         SCRIPTS.put("CostRollDice", "RollDice<1/6/Result/die>");
         SCRIPTS.put("CostSacrifice", "Sac<1/Creature/creature>");
         SCRIPTS.put("CostScry", "Scry<1>");

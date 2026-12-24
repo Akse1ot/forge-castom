@@ -5,6 +5,8 @@ import forge.gamemodes.limited.BoosterDraft;
 import forge.gamemodes.limited.LimitedPoolType;
 import forge.model.FModel;
 import forge.web.WebTestSupport;
+import forge.web.protocol.FromBrowser.DraftStart;
+import forge.web.protocol.FromBrowser.SealedCreate;
 import forge.web.protocol.ToBrowser.DraftCard;
 import forge.web.protocol.ToBrowser.DraftState;
 import org.testng.Assert;
@@ -35,6 +37,31 @@ public class OfflineDraftTest {
             draft.setPodSize(2);
             return draft;
         }, "Drafter", shown::add, problem -> failed = problem);
+    }
+
+    @Test
+    public void desktopExpansionCannotSilentlyStartAFullPool() {
+        Assert.expectThrows(IllegalArgumentException.class, () -> OfflinePools.draft(
+                new DraftStart(LimitedPoolType.CustomExpansion, null, null, null, null, null, null)));
+        Assert.expectThrows(IllegalArgumentException.class, () -> OfflinePools.generator(
+                new SealedCreate(LimitedPoolType.CustomExpansion, null, null, null, null, null, 6, "Expansion", false)));
+    }
+
+    @Test
+    public void fullPoolUsesTheSharedDraftAndClearsCubeRankings() {
+        final String[] rankings = forge.gamemodes.limited.IBoosterDraft.CUSTOM_RANKINGS_FILE;
+        final String previous = rankings[0];
+        final var land = forge.gamemodes.limited.IBoosterDraft.LAND_SET_CODE[0];
+        try {
+            rankings[0] = "previous-cube.txt";
+            final BoosterDraft draft = OfflinePools.draft(
+                    new DraftStart(LimitedPoolType.Full, null, null, null, null, null, null)).get();
+            Assert.assertNull(rankings[0]);
+            Assert.assertEquals(draft.getAllPlayers().size(), 8);
+        } finally {
+            rankings[0] = previous;
+            forge.gamemodes.limited.IBoosterDraft.LAND_SET_CODE[0] = land;
+        }
     }
 
     private DraftState next() throws InterruptedException {
