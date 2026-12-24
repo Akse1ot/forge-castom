@@ -1086,6 +1086,10 @@ public class CardProperty {
             if (!card.isFaceDown() || !card.getState(CardStateName.Original).getType().hasStringType(property.substring("faceDownOriginalType".length()))) {
                 return false;
             }
+        } else if (property.startsWith("isAbilitySick")) {
+            if (!card.isAbilitySick()) {
+                return false;
+            }
         } else if (property.startsWith("faceDown")) {
             if (!card.isFaceDown()) {
                 return false;
