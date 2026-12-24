@@ -151,6 +151,7 @@ public final class OfflinePools {
     private static Supplier<BoosterDraft> product(final DraftStart d) {
         final LimitedPoolType type = d.product();
         return switch (type) {
+            case CustomExpansion -> throw new IllegalArgumentException("Custom Expansion requires the desktop set picker.");
             case Full -> BoosterDraft::createFullDraft;
             case Block, FantasyBlock -> {
                 final CardBlock block = d.block() == null ? null : block(d.block(), type == LimitedPoolType.FantasyBlock);
@@ -213,6 +214,7 @@ public final class OfflinePools {
     public static SealedCardPoolGenerator generator(final SealedCreate c) {
         final LimitedPoolType type = c.product();
         return switch (type) {
+            case CustomExpansion -> throw new IllegalArgumentException("Custom Expansion requires the desktop set picker.");
             case Full -> SealedCardPoolGenerator.createFull(packs(c.packs()));
             case Prerelease -> {
                 final CardEdition edition = c.edition() == null ? null : StaticData.instance().getEditions().get(c.edition());

@@ -328,9 +328,11 @@ public class SealedCardPoolGenerator {
                 final UnOpenedProduct booster = new UnOpenedProduct(
                         FModel.getMagicDb().getBoosters().get(chosen.getCode())
                 );
-                if (!chooseNumberOfBoosters(booster)) {
+                final Integer expansionPacks = chooseNumberOfBoosters();
+                if (expansionPacks == null) {
                     return;
                 }
+                addBoosters(booster, expansionPacks);
 
                 // 4) Земли: используем код выбранного издания (как в Prerelease)
                 landSetCode = chosen.getCode();
